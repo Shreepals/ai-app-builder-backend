@@ -1064,6 +1064,51 @@ style="background:#10192c;padding:15px;border-radius:12px;margin-top:20px;">
 
 </div> 
    
+<!-- ===== 2D AUDIO PANEL ===== -->
+<div id="audioPanel2d" class="panel">
+  <h3>🔊 2D Sound & Audio Events</h3>
+
+  <label>Background Music Upload</label>
+  <input type="file" id="audioUploadBgm2d" accept="audio/*">
+
+  <button id="playBgm2d" class="btn">▶ Play Music</button>
+  <button id="pauseBgm2d" class="btn">⏸ Pause Music</button>
+
+  <hr>
+
+  <label>Coin Collection Sound</label>
+  <input type="file" id="audioUploadCoin2d" accept="audio/*">
+
+  <label>Player Jump Sound</label>
+  <input type="file" id="audioUploadJump2d" accept="audio/*">
+
+  <label>Enemy Hit Sound</label>
+  <input type="file" id="audioUploadHit2d" accept="audio/*">
+
+  <label>Game Over Sound</label>
+  <input type="file" id="audioUploadGameOver2d" accept="audio/*">
+
+  <label>Level Complete Sound</label>
+  <input type="file" id="audioUploadLevelComplete2d" accept="audio/*">
+
+  <hr>
+
+  <label>🔉 Volume</label>
+  <input
+    type="range"
+    id="audioVolume2d"
+    min="0"
+    max="1"
+    step="0.1"
+    value="0.7"
+  >
+
+  <span id="audioVolumeValue2d">70%</span>
+
+  <p id="audioStatus2d">Audio तैयार है।</p>
+</div>
+<!-- ===== END AUDIO PANEL ===== -->   
+   
 </section>   
   
 <section class="page" id="generator">
