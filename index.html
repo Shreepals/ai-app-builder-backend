@@ -9149,14 +9149,7 @@ document.addEventListener("keydown", event => {
 
     keyMap2d[waitingForKey2d] = event.code;
 
-    try {
-      localStorage.setItem(
-        keyMapStorage2d,
-        JSON.stringify(keyMap2d)
-      );
-    } catch (error) {
-      console.log("Keyboard Mapping Save Error:", error);
-    }
+    saveKeyMap2d();
   
     waitingForKey2d = null;
     updateKeyButtons2d();
