@@ -9714,6 +9714,8 @@ if (typeof enemy.animate === "function") {
 
       if (health2d === 0) {
         clearInterval(eventRunner2d);
+  
+        playAudio2d("gameover");
 
         document.getElementById("eventStatus2d").textContent =
           "Game Over! Player की Health खत्म हो गई।";
