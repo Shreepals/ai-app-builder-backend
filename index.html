@@ -10401,6 +10401,8 @@ setInterval(() => {
 
   const currentIndex = sceneNames.indexOf(activeSceneName2d);
   const nextScene = sceneNames[currentIndex + 1];
+  
+  playAudio2d("levelcomplete");
 
   if (!nextScene) {
     document.getElementById("eventStatus2d").textContent =
