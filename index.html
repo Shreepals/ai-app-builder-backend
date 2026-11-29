@@ -9146,7 +9146,7 @@ document.addEventListener("keydown", event => {
     } catch (error) {
       console.log("Keyboard Mapping Save Error:", error);
     }
-
+  
     waitingForKey2d = null;
     updateKeyButtons2d();
 
@@ -9196,6 +9196,26 @@ window.addEventListener("blur", () => {
 });
 
 updateKeyButtons2d();
+  
+document.getElementById("applyMobileKeyMap2d")
+  .addEventListener("click", () => {
+
+    const direction =
+      document.getElementById("mobileMapDirection2d").value;
+
+    const newKey =
+      document.getElementById("mobileMapKey2d").value;
+
+    keyMap2d[direction] = newKey;
+
+    saveKeyMap2d();
+    updateKeyButtons2d();
+
+    document.getElementById("keyboardStatus2d").textContent =
+      keyLabel2d(newKey) +
+      " अब " + direction +
+      " की Key है। Mapping Save हो गई।";
+  });      
 
 /* ===== KEYBOARD MAPPING END ===== */
   
