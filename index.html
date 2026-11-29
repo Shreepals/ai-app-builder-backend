@@ -9950,13 +9950,11 @@ events: events2d.map(event => ({
 );
 }
   
-// ===== 2D GAME EXPORT PREPARATION =====
+// ===== 2D PLAYABLE HTML EXPORT =====
 document.getElementById("exportGame2d").onclick = () => {
   try {
-    // पहले वर्तमान Scene Save करें
     saveCurrentLevel2d();
 
-    // सभी Saved Scenes प्राप्त करें
     const scenes = getAllScenes2d();
     const sceneNames = Object.keys(scenes);
 
@@ -9965,17 +9963,361 @@ document.getElementById("exportGame2d").onclick = () => {
       return;
     }
 
-    alert(
-      "Export के लिए " +
-      sceneNames.length +
-      " Scene तैयार हैं।"
-    );
+    const gameData = JSON.stringify(scenes)
+      .replace(/</g, "\\u003c");
 
-  } catch (error) {
-    alert("Export तैयारी में गलती: " + error.message);
+    const gameHTML = `<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>My 2D Game</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial;text-align:center}
+h2{margin:10px}
+#game{width:100%;height:65vh;min-height:350px;background:#182b40;display:block;touch-action:none}
+#controls{display:flex;justify-content:center;gap:12px;padding:12px;flex-wrap:wrap}
+button{width:62px;height:58px;border:0;border-radius:12px;font-size:25px;background:#315b91;color:white}
+#info{padding:8px;font-size:17px}
+</style>
+</head>
+<body>
+<h2 id="levelName">My 2D Game</h2>
+<div id="info">Score: 0 | Health: 100</div>
+<canvas id="game"></canvas>
+<div id="controls">
+<button id="left">⬅️</button>
+<button id="jump">⬆️</button>
+<button id="right">➡️</button>
+<button id="fire">🔫</button>
+</div>
+
+<script>
+const SCENES = ${gameData};
+const NAMES = Object.keys(SCENES);
+let levelIndex = 0;
+let sceneName = NAMES[0];
+let scene = SCENES[sceneName];
+
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let score = 0;
+let health = 100;
+let player = null;
+let objects = [];
+let tiles = [];
+let cameraX = 0;
+let velocityY = 0;
+let grounded = false;
+let gameOver = false;
+let keys = {left:false,right:false,jump:false};
+let bullets = [];
+
+function resize(){
+  canvas.width = canvas.clientWidth;
+  canvas.height = canvas.clientHeight;
+}
+window.addEventListener("resize",resize);
+resize();
+
+function loadLevel(name){
+  sceneName = name;
+  scene = SCENES[name];
+  if(!scene) return;
+
+  document.getElementById("levelName").textContent = name;
+
+  objects = (scene.objects || []).map(o => ({
+    ...o,
+    x:parseFloat(o.left)||0,
+    y:parseFloat(o.top)||0,
+    w:parseFloat(o.width)||40,
+    h:parseFloat(o.height)||40,
+    dead:false
+  }));
+
+  tiles = scene.tiles || [];
+  player = objects.find(o => o.type === "Player");
+
+  if(player){
+    player.x = parseFloat(player.left)||0;
+    player.y = parseFloat(player.top)||0;
   }
-};  
-    
+
+  velocityY = 0;
+  bullets = [];
+  gameOver = false;
+}
+
+function overlap(a,b){
+  return a.x < b.x+b.w &&
+    a.x+a.w > b.x &&
+    a.y < b.y+b.h &&
+    a.y+a.h > b.y;
+}
+
+function tileAt(px,py){
+  return tiles.find(t =>
+    px >= t.x*40 && px < t.x*40+40 &&
+    py >= t.y*40 && py < t.y*40+40
+  );
+}
+
+function tileSolid(t){
+  if(!t) return false;
+  if(t.type === "water")
+    return scene.waterCollisionMode2d === "solid";
+  if(t.type === "stone")
+    return scene.stoneCollisionMode2d !== "none";
+  return false;
+}
+
+function move(){
+  if(!player || gameOver) return;
+
+  let dx = 0;
+  if(keys.left) dx = -4;
+  if(keys.right) dx = 4;
+
+  let nextX = player.x + dx;
+  let blocked = false;
+
+  objects.filter(o => o.type === "Wall" && !o.dead)
+    .forEach(w => {
+      const test = {...player,x:nextX};
+      if(overlap(test,w)) blocked = true;
+    });
+
+  const leftTile = tileAt(nextX,player.y+player.h-2);
+  const rightTile = tileAt(nextX+player.w,player.y+player.h-2);
+
+  if(tileSolid(leftTile) || tileSolid(rightTile))
+    blocked = true;
+
+  if(!blocked) player.x = Math.max(0,nextX);
+
+  velocityY += 0.5;
+  let nextY = player.y + velocityY;
+  grounded = false;
+
+  const testY = {...player,y:nextY};
+
+  objects.filter(o => o.type === "Wall" && !o.dead)
+    .forEach(w => {
+      if(overlap(testY,w)){
+        if(velocityY > 0){
+          nextY = w.y-player.h;
+          grounded = true;
+        } else {
+          nextY = w.y+w.h;
+        }
+        velocityY = 0;
+      }
+    });
+
+  const bottomLeft = tileAt(player.x+2,nextY+player.h);
+  const bottomRight = tileAt(player.x+player.w-2,nextY+player.h);
+
+  if(velocityY >= 0 &&
+    (tileSolid(bottomLeft) || tileSolid(bottomRight))){
+    nextY = Math.floor((nextY+player.h)/40)*40-player.h;
+    velocityY = 0;
+    grounded = true;
+  }
+
+  player.y = Math.max(0,nextY);
+
+  if(keys.jump && grounded){
+    velocityY = -10;
+    grounded = false;
+  }
+
+  objects.filter(o => !o.dead).forEach(o => {
+    if(o.type === "Coin" && overlap(player,o)){
+      o.dead = true;
+      score += 10;
+    }
+
+    if(o.type === "Enemy" && overlap(player,o)){
+      health = Math.max(0,health-1);
+      if(health <= 0) gameOver = true;
+    }
+
+    if(o.type === "Exit" && overlap(player,o)){
+      nextLevel();
+    }
+  });
+
+  objects.filter(o => o.type === "Enemy" && !o.dead)
+    .forEach(e => {
+      if(Math.abs(e.x-player.x) < 300){
+        e.x += e.x < player.x ? 1.5 : -1.5;
+      }
+    });
+
+  bullets.forEach(b => {
+    b.x += 8;
+    objects.filter(o => o.type === "Enemy" && !o.dead)
+      .forEach(e => {
+        if(overlap(b,e)) e.dead = true;
+      });
+  });
+  bullets = bullets.filter(b => b.x < player.x+canvas.width+cameraX);
+
+  cameraX = Math.max(0,player.x-canvas.width/3);
+}
+
+function nextLevel(){
+  if(gameOver) return;
+  if(levelIndex+1 < NAMES.length){
+    levelIndex++;
+    loadLevel(NAMES[levelIndex]);
+  }else{
+    gameOver = true;
+    document.getElementById("levelName").textContent =
+      "🎉 Game Complete!";
+  }
+}
+
+function drawObject(o){
+  if(o.dead) return;
+
+  const x = o.x-cameraX;
+  if(x+o.w < 0 || x > canvas.width) return;
+
+  ctx.save();
+  ctx.globalAlpha = (Number(o.opacity)||100)/100;
+
+  if(o.spriteData){
+    const img = new Image();
+    img.src = o.spriteData;
+    try{ctx.drawImage(img,x,o.y,o.w,o.h)}catch(e){}
+  }else{
+    ctx.fillStyle = o.background || "#5577aa";
+    ctx.fillRect(x,o.y,o.w,o.h);
+
+    ctx.font = Math.max(18,o.h*0.7)+"px Arial";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(o.emoji || "",x+o.w/2,o.y+o.h/2);
+  }
+  ctx.restore();
+}
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "#8bd0f0";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  tiles.forEach(t => {
+    const x = t.x*40-cameraX;
+    if(x < -40 || x > canvas.width) return;
+
+    const colors = {
+      grass:"#39864b",
+      sand:"#c9a34d",
+      water:"#287fc4",
+      stone:"#858b96"
+    };
+    ctx.fillStyle = colors[t.type] || "#777777";
+    ctx.fillRect(x,t.y*40,40,40);
+  });
+
+  objects.forEach(drawObject);
+
+  bullets.forEach(b => {
+    ctx.fillStyle = "red";
+    ctx.beginPath();
+    ctx.arc(b.x-cameraX,b.y,7,0,Math.PI*2);
+    ctx.fill();
+  });
+
+  document.getElementById("info").textContent =
+    "Score: "+score+" | Health: "+health;
+
+  if(gameOver){
+    ctx.fillStyle="rgba(0,0,0,.65)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="white";
+    ctx.font="bold 30px Arial";
+    ctx.textAlign="center";
+    ctx.fillText(health<=0?"GAME OVER":"GAME COMPLETE",
+      canvas.width/2,canvas.height/2);
+  }
+}
+
+function loop(){
+  if(!gameOver) move();
+  draw();
+  requestAnimationFrame(loop);
+}
+
+function holdButton(id,key){
+  const b = document.getElementById(id);
+  b.addEventListener("pointerdown",e=>{
+    e.preventDefault();
+    keys[key]=true;
+  });
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>{
+    b.addEventListener(ev,()=>keys[key]=false);
+  });
+}
+
+holdButton("left","left");
+holdButton("right","right");
+holdButton("jump","jump");
+
+document.getElementById("fire").onclick=()=>{
+  if(player && !gameOver){
+    bullets.push({
+      x:player.x+player.w,
+      y:player.y+player.h/2,
+      w:14,h:8
+    });
+  }
+};
+
+document.addEventListener("keydown",e=>{
+  if(["ArrowLeft","a","A"].includes(e.key)) keys.left=true;
+  if(["ArrowRight","d","D"].includes(e.key)) keys.right=true;
+  if(["ArrowUp"," ","w","W"].includes(e.key)) keys.jump=true;
+});
+document.addEventListener("keyup",e=>{
+  if(["ArrowLeft","a","A"].includes(e.key)) keys.left=false;
+  if(["ArrowRight","d","D"].includes(e.key)) keys.right=false;
+  if(["ArrowUp"," ","w","W"].includes(e.key)) keys.jump=false;
+});
+
+loadLevel(sceneName);
+loop();
+<\/script>
+</body>
+</html>`;
+
+    const blob = new Blob([gameHTML], {
+      type: "text/html;charset=utf-8"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "My-2D-Game.html";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+    alert("Playable HTML Game डाउनलोड हो गया!");
+
+  } catch(error) {
+    console.error("2D Export Error:",error);
+    alert("Game Export नहीं हुआ: " + error.message);
+  }
+};    
 function openLevel2d(name) {
   const scenes = getAllScenes2d();
   const data = scenes[name];
