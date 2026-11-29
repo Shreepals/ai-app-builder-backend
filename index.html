@@ -10257,14 +10257,24 @@ function loop(){
 
 function holdButton(id,key){
   const b = document.getElementById(id);
+
   b.addEventListener("pointerdown",e=>{
     e.preventDefault();
-    keys[key]=true;
+    keys[key] = true;
+
+    if (b.setPointerCapture) {
+      b.setPointerCapture(e.pointerId);
+    }
   });
-  ["pointerup","pointerleave","pointercancel"].forEach(ev=>{
-    b.addEventListener(ev,()=>keys[key]=false);
-  });
-}
+
+  function stopMove(){
+    keys[key] = false;
+  }
+
+  b.addEventListener("pointerup",stopMove);
+  b.addEventListener("pointercancel",stopMove);
+  b.addEventListener("lostpointercapture",stopMove);
+  }
 
 holdButton("left","left");
 holdButton("right","right");
