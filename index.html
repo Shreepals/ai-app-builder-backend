@@ -9120,6 +9120,17 @@ function updateKeyButtons2d() {
     button.textContent = keyLabel2d(keyMap2d[direction]);
   });
 }
+  
+function saveKeyMap2d() {
+  try {
+    localStorage.setItem(
+      keyMapStorage2d,
+      JSON.stringify(keyMap2d)
+    );
+  } catch (error) {
+    console.log("Keyboard Mapping Save Error:", error);
+  }
+  }  
 
 document.querySelectorAll("[data-keybind2d]").forEach(button => {
   button.addEventListener("click", () => {
