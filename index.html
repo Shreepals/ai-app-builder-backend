@@ -10084,7 +10084,9 @@ function move(){
   let nextX = player.x + dx;
   let blocked = false;
 
-  objects.filter(o => o.type === "Wall" && !o.dead)
+  objects.filter(o =>
+  (o.type === "Wall" || o.type === "Platform") && !o.dead
+)
     .forEach(w => {
       const test = {...player,x:nextX};
       if(overlap(test,w)) blocked = true;
@@ -10104,7 +10106,9 @@ function move(){
 
   const testY = {...player,y:nextY};
 
-  objects.filter(o => o.type === "Wall" && !o.dead)
+ objects.filter(o =>
+  (o.type === "Wall" || o.type === "Platform") && !o.dead
+) 
     .forEach(w => {
       if(overlap(testY,w)){
         if(velocityY > 0){
