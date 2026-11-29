@@ -9949,6 +9949,32 @@ events: events2d.map(event => ({
   activeSceneName2d
 );
 }
+  
+// ===== 2D GAME EXPORT PREPARATION =====
+document.getElementById("exportGame2d").onclick = () => {
+  try {
+    // पहले वर्तमान Scene Save करें
+    saveCurrentLevel2d();
+
+    // सभी Saved Scenes प्राप्त करें
+    const scenes = getAllScenes2d();
+    const sceneNames = Object.keys(scenes);
+
+    if (sceneNames.length === 0) {
+      alert("पहले कम से कम एक Scene Save करें।");
+      return;
+    }
+
+    alert(
+      "Export के लिए " +
+      sceneNames.length +
+      " Scene तैयार हैं।"
+    );
+
+  } catch (error) {
+    alert("Export तैयारी में गलती: " + error.message);
+  }
+};  
     
 function openLevel2d(name) {
   const scenes = getAllScenes2d();
