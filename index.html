@@ -9010,6 +9010,8 @@ y = nextY;
   if (movement2d.up && isGrounded2d) {
     velocityY2d = jumpPower2d;
     isGrounded2d = false;
+    
+    playAudio2d("jump");
   }
   
   // ===== WALL VERTICAL COLLISION =====
