@@ -10388,40 +10388,49 @@ setInterval(() => {
 
   if (!player || !exit) return;
 
-  const touching =
-    player.offsetLeft < exit.offsetLeft + exit.offsetWidth &&
-    player.offsetLeft + player.offsetWidth > exit.offsetLeft &&
-    player.offsetTop < exit.offsetTop + exit.offsetHeight &&
-    player.offsetTop + player.offsetHeight > exit.offsetTop;
+if (health2d <= 0) return;
 
-  if (!touching) return;
+if (sceneTransitionCooldown2d) return;
 
-  const scenes = getAllScenes2d();
-  const sceneNames = Object.keys(scenes);
+const touching =
+  player.offsetLeft < exit.offsetLeft + exit.offsetWidth &&
+  player.offsetLeft + player.offsetWidth > exit.offsetLeft &&
+  player.offsetTop < exit.offsetTop + exit.offsetHeight &&
+  player.offsetTop + player.offsetHeight > exit.offsetTop;
 
-  const currentIndex = sceneNames.indexOf(activeSceneName2d);
-  const nextScene = sceneNames[currentIndex + 1];
-  
-  playAudio2d("levelcomplete");
+if (!touching) return;
 
-  if (!nextScene) {
-    document.getElementById("eventStatus2d").textContent =
-      "🎉 आखिरी Level पूरा हो गया!";
-    return;
-  }
+sceneTransitionCooldown2d = true;
 
-  sceneTransitionCooldown2d = true;
+const scenes = getAllScenes2d();
+const sceneNames = Object.keys(scenes);
 
-  saveCurrentLevel2d();
-  openLevel2d(nextScene);
-  updateSceneList2d();
+const currentIndex = sceneNames.indexOf(activeSceneName2d);
+const nextScene = sceneNames[currentIndex + 1];
 
+playAudio2d("levelcomplete");
+
+if (!nextScene) {
   document.getElementById("eventStatus2d").textContent =
-    "🎉 Level पूरा! अब " + nextScene + " शुरू हो गया।";
+    "🎉 आखिरी Level पूरा हो गया!";
 
   setTimeout(() => {
     sceneTransitionCooldown2d = false;
   }, 1500);
+
+  return;
+}
+
+saveCurrentLevel2d();
+openLevel2d(nextScene);
+updateSceneList2d();
+
+document.getElementById("eventStatus2d").textContent =
+  "🎉 Level पूरा! अब " + nextScene + " शुरू हो गया।";
+
+setTimeout(() => {
+  sceneTransitionCooldown2d = false;
+}, 1500);
 
 }, 100);  
 
