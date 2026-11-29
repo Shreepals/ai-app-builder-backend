@@ -10419,6 +10419,203 @@ readProjects();
 renderProjects();
 renderPreview();
 updateInfo();
+  
+// ===== 2D AUDIO SYSTEM =====
+
+const audioDBName2d = "AIAppBuilderAudio2D";
+const audioStoreName2d = "audioFiles";
+
+let audioDB2d;
+let audioPlayers2d = {};
+let audioURLs2d = {};
+
+const audioTypes2d = [
+  "bgm",
+  "coin",
+  "jump",
+  "hit",
+  "gameover",
+  "levelcomplete"
+];
+
+function openAudioDB2d() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(audioDBName2d, 1);
+
+    request.onupgradeneeded = function(event) {
+      const db = event.target.result;
+
+      if (!db.objectStoreNames.contains(audioStoreName2d)) {
+        db.createObjectStore(audioStoreName2d);
+      }
+    };
+
+    request.onsuccess = function(event) {
+      audioDB2d = event.target.result;
+      resolve(audioDB2d);
+    };
+
+    request.onerror = function() {
+      reject(request.error);
+    };
+  });
+}
+
+function saveAudioFile2d(type, file) {
+  return new Promise((resolve, reject) => {
+    const transaction = audioDB2d.transaction(
+      audioStoreName2d,
+      "readwrite"
+    );
+
+    transaction.objectStore(audioStoreName2d).put(
+      file,
+      type
+    );
+
+    transaction.oncomplete = resolve;
+    transaction.onerror = () => reject(transaction.error);
+  });
+}
+
+function loadAudioFile2d(type) {
+  return new Promise((resolve, reject) => {
+    const transaction = audioDB2d.transaction(
+      audioStoreName2d,
+      "readonly"
+    );
+
+    const request = transaction.objectStore(
+      audioStoreName2d
+    ).get(type);
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function setAudioFile2d(type, file) {
+  if (audioURLs2d[type]) {
+    URL.revokeObjectURL(audioURLs2d[type]);
+  }
+
+  const url = URL.createObjectURL(file);
+  audioURLs2d[type] = url;
+
+  if (!audioPlayers2d[type]) {
+    audioPlayers2d[type] = new Audio();
+  }
+
+  audioPlayers2d[type].src = url;
+  audioPlayers2d[type].volume =
+    Number(document.getElementById("audioVolume2d")?.value || 0.7);
+
+  if (type === "bgm") {
+    audioPlayers2d[type].loop = true;
+  }
+}
+
+async function playAudio2d(type) {
+  const player = audioPlayers2d[type];
+
+  if (!player || !player.src) return;
+
+  try {
+    player.currentTime = 0;
+    await player.play();
+  } catch (error) {
+    console.log("Audio play नहीं हो पाया:", error);
+  }
+}
+
+async function loadAudioFiles2d() {
+  try {
+    await openAudioDB2d();
+
+    for (const type of audioTypes2d) {
+      const file = await loadAudioFile2d(type);
+
+      if (file) {
+        setAudioFile2d(type, file);
+      }
+    }
+
+    document.getElementById("audioStatus2d").textContent =
+      "Saved Audio Load हो गए!";
+  } catch (error) {
+    console.log("Audio Load Error:", error);
+  }
+}
+
+function setupAudioUploads2d() {
+  const uploadMap = {
+    audioUploadBgm2d: "bgm",
+    audioUploadCoin2d: "coin",
+    audioUploadJump2d: "jump",
+    audioUploadHit2d: "hit",
+    audioUploadGameOver2d: "gameover",
+    audioUploadLevelComplete2d: "levelcomplete"
+  };
+
+  Object.entries(uploadMap).forEach(([id, type]) => {
+    const input = document.getElementById(id);
+
+    if (!input) return;
+
+    input.addEventListener("change", async function() {
+      const file = this.files[0];
+
+      if (!file) return;
+
+      try {
+        await saveAudioFile2d(type, file);
+        setAudioFile2d(type, file);
+
+        document.getElementById("audioStatus2d").textContent =
+          type + " Audio सफलतापूर्वक Save हो गया!";
+      } catch (error) {
+        console.log(error);
+
+        document.getElementById("audioStatus2d").textContent =
+          "Audio Save नहीं हो पाया!";
+      }
+    });
+  });
+}
+
+function setupAudioControls2d() {
+  document.getElementById("playBgm2d")?.addEventListener(
+    "click",
+    () => playAudio2d("bgm")
+  );
+
+  document.getElementById("pauseBgm2d")?.addEventListener(
+    "click",
+    () => audioPlayers2d.bgm?.pause()
+  );
+
+  document.getElementById("audioVolume2d")?.addEventListener(
+    "input",
+    function() {
+      const volume = Number(this.value);
+
+      Object.values(audioPlayers2d).forEach(player => {
+        player.volume = volume;
+      });
+
+      document.getElementById("audioVolumeValue2d").textContent =
+        Math.round(volume * 100) + "%";
+    }
+  );
+}
+
+(async function initializeAudioSystem2d() {
+  await loadAudioFiles2d();
+  setupAudioUploads2d();
+  setupAudioControls2d();
+})();
+
+// ===== END 2D AUDIO SYSTEM =====  
 </script>
 </body>
 </html>
