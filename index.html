@@ -9703,6 +9703,8 @@ if (typeof enemy.animate === "function") {
       health2d = Math.max(0, health2d - 10);
 
       healthDisplay.textContent = "Health: " + health2d;
+      
+      playAudio2d("hit");
 
       enemyHitCooldown2d = true;
 
