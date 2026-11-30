@@ -9038,6 +9038,37 @@ let isGrounded2d = false;
   
 let physicsEnabled2d = false;
   
+// ===== 2D CAMERA SETTINGS =====
+
+let cameraX2d = 0;
+let cameraFollowEnabled2d = true;
+let cameraSmoothness2d = 5;
+
+// Camera ON / OFF
+document.getElementById("cameraFollowControl2d")
+  .addEventListener("change", function() {
+
+    cameraFollowEnabled2d = this.checked;
+
+    document.getElementById("cameraStatus2d").textContent =
+      cameraFollowEnabled2d
+        ? "Camera Follow चालू है।"
+        : "Camera Follow बंद है।";
+});
+
+// Camera Smoothness
+document.getElementById("cameraSmoothness2d")
+  .addEventListener("input", function() {
+
+    cameraSmoothness2d = Number(this.value);
+
+    document.getElementById("cameraSmoothnessValue2d")
+      .textContent = this.value;
+
+    document.getElementById("cameraStatus2d").textContent =
+      "Camera Smoothness अपडेट हो गई।";
+});  
+  
 // ===== PHYSICS EDITOR CONTROLS =====
 
 const gravityControl2d =
