@@ -9556,6 +9556,7 @@ document.getElementById("runEvents2d").onclick = () => {
 
   const hasEnemyEvent = events2d.some(event =>
   event.object === "Player" &&
+  event.target === "Enemy" &&   
   event.action === "touchEnemy"
 );
   
@@ -9677,6 +9678,7 @@ movement2d.left = hasMoveLeftEvent;
 
 const hasEnemyEvent = events2d.some(event =>
   event.object === "Player" &&
+  event.target === "Enemy" &&
   event.action === "touchEnemy"
 );
 
