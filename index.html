@@ -8993,6 +8993,43 @@ let jumpPower2d = -10;
 let isGrounded2d = false;
   
 let physicsEnabled2d = false;
+  
+// ===== PHYSICS EDITOR CONTROLS =====
+
+const gravityControl2d =
+  document.getElementById("gravityControl2d");
+
+const gravityValue2d =
+  document.getElementById("gravityValue2d");
+
+const jumpPowerControl2d =
+  document.getElementById("jumpPowerControl2d");
+
+const jumpPowerValue2d =
+  document.getElementById("jumpPowerValue2d");
+
+// Gravity Control
+gravityControl2d.addEventListener("input", () => {
+  gravity2d = Number(gravityControl2d.value);
+
+  gravityValue2d.textContent = gravity2d.toFixed(1);
+
+  document.getElementById("physicsStatus2d").textContent =
+    "Gravity अपडेट हो गई।";
+});
+
+// Jump Power Control
+jumpPowerControl2d.addEventListener("input", () => {
+  jumpPower2d = -Math.abs(
+    Number(jumpPowerControl2d.value)
+  );
+
+  jumpPowerValue2d.textContent =
+    Math.abs(jumpPower2d);
+
+  document.getElementById("physicsStatus2d").textContent =
+    "Jump Power अपडेट हो गई।";
+});  
 
 // ===== WORLD POSITION CUSTOM HITBOX =====
 function getWorldHitbox2d(obj, x, y) {
