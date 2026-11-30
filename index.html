@@ -9364,6 +9364,7 @@ function renderEventsList2d() {
 
 document.getElementById("addEvent2d").onclick = () => {
   const object = document.getElementById("eventObject2d").value;
+  const target = document.getElementById("eventTarget2d").value;
   const action = document.getElementById("eventAction2d").value;
 
   const actionNames = {
@@ -9376,18 +9377,18 @@ document.getElementById("addEvent2d").onclick = () => {
 
   events2d.push({
     object: object,
+    target: target,
     action: action,
-    name: object + " → " + actionNames[action]
+    name: object + " → " + target + " → " + actionNames[action]
   });
 
   renderEventsList2d();
-
   saveCurrentLevel2d();
 
   document.getElementById("eventStatus2d").textContent =
     "नया Game Rule जोड़कर Save कर दिया गया।";
 };
-          
+            
 // ===== 2D PLAYER COIN COLLISION =====
 
 let score2d = 0;
