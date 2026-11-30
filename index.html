@@ -10448,6 +10448,7 @@ events2d = Array.isArray(data.events)
       )
       .map(event => ({
         object: event.object,
+        target: typeof event.target === "string" ? event.target : "",
         action: event.action,
         name: String(
           event.name || (event.object + " → " + event.action)
