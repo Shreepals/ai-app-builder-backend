@@ -10584,6 +10584,29 @@ loop();
 function openLevel2d(name) {
   const scenes = getAllScenes2d();
   const data = scenes[name];
+  
+// ===== PHYSICS SETTINGS RESTORE =====
+
+if (data.physicsSettings2d) {
+
+  gravity2d =
+    Number(data.physicsSettings2d.gravity ?? 0.5);
+
+  jumpPower2d =
+    Number(data.physicsSettings2d.jumpPower ?? -10);
+
+  document.getElementById("gravityControl2d").value =
+    gravity2d;
+
+  document.getElementById("gravityValue2d").textContent =
+    gravity2d.toFixed(1);
+
+  document.getElementById("jumpPowerControl2d").value =
+    Math.abs(jumpPower2d);
+
+  document.getElementById("jumpPowerValue2d").textContent =
+    Math.abs(jumpPower2d);
+}  
 
   if (!data) return;
   
