@@ -10053,6 +10053,12 @@ function saveCurrentLevel2d() {
 
   scenes[name] = {
     name: name,
+  
+    // Physics Settings Save करें
+    physicsSettings2d: {
+      gravity: gravity2d,
+      jumpPower: jumpPower2d
+    },  
     
    // Tile Collision Settings Save करें
     stoneCollisionMode2d: stoneCollisionMode2d,
