@@ -9942,11 +9942,12 @@ hitboxOffsetY2d: obj.dataset.hitboxOffsetY2d || "0",
 // इस Scene के Visual Events Rules भी Save करें
 events: events2d.map(event => ({
   object: String(event.object || "Player"),
+  target: String(event.target || ""),
   action: String(event.action || ""),
   name: String(
     event.name || (event.object + " → " + event.action)
   )
-})) 
+}))
   
 };
 
