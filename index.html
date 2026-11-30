@@ -1057,8 +1057,52 @@ style="background:#10192c;padding:15px;border-radius:10px;margin-top:15px;">
     Physics Settings तैयार हैं।
   </p>
 
-</div>    
+</div> 
 
+<!-- ===== 2D CAMERA SETTINGS PANEL ===== -->
+
+<div id="cameraSettings2d"
+  style="background:#10192c;padding:15px;border-radius:10px;margin-top:12px;">
+
+  <h3>📷 2D Camera Settings</h3>
+
+  <!-- Camera ON / OFF -->
+  <label style="display:block;margin-top:12px;">
+    <input type="checkbox" id="cameraFollowControl2d" checked>
+    Camera Follow ON / OFF
+  </label>
+
+  <!-- Vertical Follow -->
+  <label style="display:block;margin-top:12px;">
+    <input type="checkbox" id="cameraVerticalFollow2d">
+    Vertical Camera Follow
+  </label>
+
+  <!-- Smoothness -->
+  <label for="cameraSmoothness2d"
+    style="display:block;margin-top:15px;">
+    Camera Smoothness:
+    <span id="cameraSmoothnessValue2d">5</span>
+  </label>
+
+  <input
+    type="range"
+    id="cameraSmoothness2d"
+    min="1"
+    max="20"
+    value="5"
+    step="1"
+    style="width:100%;">
+
+  <p id="cameraStatus2d"
+    style="color:#9eacc5;margin-top:10px;">
+    Camera Settings तैयार हैं।
+  </p>
+
+</div>
+
+<!-- ===== CAMERA SETTINGS PANEL END ===== -->
+    
     <div class="status" id="sceneStatus2d">
       Scene तैयार है। ऊपर दिए बटन से ऑब्जेक्ट जोड़ें।
     </div>
