@@ -10210,10 +10210,55 @@ function drawObject(o){
   ctx.save();
   ctx.globalAlpha = (Number(o.opacity)||100)/100;
 
-  if(o.spriteData){
-    const img = new Image();
-    img.src = o.spriteData;
-    try{ctx.drawImage(img,x,o.y,o.w,o.h)}catch(e){}
+  const frames = Array.isArray(o.animationFrames2d)
+    ? o.animationFrames2d
+    : [];
+
+  let imageData = o.spriteData || "";
+
+  // Animation Frames तैयार करें
+  if(frames.length > 0){
+
+    if(!o._animationImages){
+      o._animationImages = frames.map(src => {
+        const img = new Image();
+        img.src = src;
+        return img;
+      });
+
+      o._animationFrameIndex = 0;
+      o._animationLastTime = 0;
+    }
+
+    const now = performance.now();
+
+    if(now - o._animationLastTime >= 125){
+      o._animationFrameIndex =
+        (o._animationFrameIndex + 1) % frames.length;
+
+      o._animationLastTime = now;
+    }
+
+    imageData = frames[o._animationFrameIndex];
+    
+    const img = o._animationImages[o._animationFrameIndex];
+
+    if(img && img.complete && img.naturalWidth > 0){
+      ctx.drawImage(img,x,o.y,o.w,o.h);
+    }
+
+  }else if(imageData){
+
+    if(!o._exportImage){
+      o._exportImage = new Image();
+      o._exportImage.src = imageData;
+    }
+
+    if(o._exportImage.complete &&
+       o._exportImage.naturalWidth > 0){
+      ctx.drawImage(o._exportImage,x,o.y,o.w,o.h);
+    }
+
   }else{
     ctx.fillStyle = o.background || "#5577aa";
     ctx.fillRect(x,o.y,o.w,o.h);
@@ -10224,6 +10269,7 @@ function drawObject(o){
     ctx.fillStyle = "#ffffff";
     ctx.fillText(o.emoji || "",x+o.w/2,o.y+o.h/2);
   }
+
   ctx.restore();
 }
 
