@@ -9078,6 +9078,31 @@ let cameraX2d = 0;
 let cameraFollowEnabled2d = true;
 let cameraSmoothness2d = 5;
 
+// ===== WORLD HEIGHT SYSTEM =====
+
+let worldHeight2d = 420;
+
+document.getElementById("applyWorldHeight2d")
+  .addEventListener("click", function() {
+
+    let newHeight = Number(
+      document.getElementById("worldHeightControl2d").value
+    );
+
+    newHeight = Math.max(420, Math.min(2000, newHeight));
+
+    worldHeight2d = newHeight;
+
+    world2d.style.height = worldHeight2d + "px";
+
+    document.getElementById("worldHeightControl2d").value =
+      worldHeight2d;
+
+    document.getElementById("worldHeightStatus2d").textContent =
+      "World Height: " + worldHeight2d + "px";
+
+  });
+  
 // Camera ON / OFF
 document.getElementById("cameraFollowControl2d")
   .addEventListener("change", function() {
