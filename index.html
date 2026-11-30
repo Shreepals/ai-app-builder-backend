@@ -8982,21 +8982,33 @@ tilePoints.forEach(point => {
   if (mode === "slow") inWater = true;
 });
 
-// Wall Object Collision
+// ===== CUSTOM HITBOX WALL COLLISION =====
+const playerHitboxX = getWorldHitbox2d(
+  player,
+  testX,
+  y
+);
+
 objects2d.filter(obj =>
   obj.dataset.type === "Wall"
 ).forEach(wall => {
 
+  const wallHitbox = getWorldHitbox2d(
+    wall,
+    wall.offsetLeft,
+    wall.offsetTop
+  );
+
   if (
-    testX + player.offsetWidth > wall.offsetLeft &&
-    testX < wall.offsetLeft + wall.offsetWidth &&
-    y + player.offsetHeight > wall.offsetTop &&
-    y < wall.offsetTop + wall.offsetHeight
+    playerHitboxX.right > wallHitbox.left &&
+    playerHitboxX.left < wallHitbox.right &&
+    playerHitboxX.bottom > wallHitbox.top &&
+    playerHitboxX.top < wallHitbox.bottom
   ) {
     blockedX = true;
   }
 });
-
+  
 if (!blockedX) {
   x += inWater ? moveX * 0.5 : moveX;
 }
