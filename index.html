@@ -7411,7 +7411,33 @@ renderSpriteHitbox2d(obj);
   
   }
 }); 
-  
+
+// ===== PLAYER HITBOX SELECTION =====
+
+scene2d.addEventListener("pointerdown", function(event) {
+
+  const obj = event.target.closest('[data-type="Player"]');
+
+  if (!obj || !scene2d.contains(obj)) return;
+
+  selectedSprite2d = obj;
+
+  document.getElementById("spriteHitboxShape2d").value =
+    obj.dataset.hitboxShape2d || "rectangle";
+
+  document.getElementById("spriteHitboxWidth2d").value =
+    obj.dataset.hitboxWidth2d || obj.offsetWidth;
+
+  document.getElementById("spriteHitboxHeight2d").value =
+    obj.dataset.hitboxHeight2d || obj.offsetHeight;
+
+  document.getElementById("spriteHitboxOffsetX2d").value =
+    obj.dataset.hitboxOffsetX2d || 0;
+
+  document.getElementById("spriteHitboxOffsetY2d").value =
+    obj.dataset.hitboxOffsetY2d || 0;
+});
+    
 function renderAnimationFramesList2d() {
   const list = document.getElementById("animationFramesList2d");
 
