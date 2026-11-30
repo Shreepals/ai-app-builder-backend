@@ -7368,7 +7368,7 @@ document.getElementById("addSpriteToScene2d").onclick = function() {
 let selectedSprite2d = null; 
 
 scene2d.addEventListener("pointerdown", function(event) {
-  const obj = event.target.closest('[data-type="Sprite"]');
+  const obj = event.target.closest('[data-type="Sprite"], [data-type="Player"]');
 
   if (obj && scene2d.contains(obj)) {
     selectedSprite2d = obj;
