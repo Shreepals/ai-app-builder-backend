@@ -9550,6 +9550,7 @@ document.getElementById("runEvents2d").onclick = () => {
 
   const hasCoinEvent = events2d.some(event =>
     event.object === "Player" &&
+    event.target === "Coin" && 
     event.action === "touchCoin"
   );
 
