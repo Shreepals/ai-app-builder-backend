@@ -9077,6 +9077,25 @@ let physicsEnabled2d = false;
 let cameraX2d = 0;
 let cameraFollowEnabled2d = true;
 let cameraSmoothness2d = 5;
+  
+// ===== VERTICAL CAMERA SETTINGS =====
+
+let cameraY2d = 0;
+let cameraVerticalFollowEnabled2d = false;
+
+// Vertical Camera ON / OFF
+
+document.getElementById("cameraVerticalFollow2d")
+  .addEventListener("change", function() {
+
+    cameraVerticalFollowEnabled2d = this.checked;
+
+    document.getElementById("cameraStatus2d").textContent =
+      cameraVerticalFollowEnabled2d
+        ? "Vertical Camera Follow चालू है।"
+        : "Vertical Camera Follow बंद है।";
+
+  });  
 
 // ===== WORLD HEIGHT SYSTEM =====
 
