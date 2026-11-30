@@ -9349,14 +9349,20 @@ objects2d.filter(obj =>
 
   player.style.left = x + "px";
   player.style.top = y + "px";
-  // ===== CAMERA FOLLOW =====
+  
+// ===== SMOOTH CAMERA FOLLOW =====
 
-const cameraX = Math.max(0, Math.min(
-  world2d.clientWidth - scene2d.clientWidth,
-  x - scene2d.clientWidth / 2
-));
+if (cameraFollowEnabled2d) {
 
-world2d.style.left = -cameraX + "px";
+  const targetCameraX = Math.max(0, Math.min(
+    world2d.clientWidth - scene2d.clientWidth,
+    x - scene2d.clientWidth / 2
+  ));
+
+  cameraX2d +=
+    (targetCameraX - cameraX2d) / cameraSmoothness2d;
+
+  world2d.style.left = -cameraX2d + "px";
 }
 
 function setupMoveButton2d(id, direction) {
