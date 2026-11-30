@@ -8908,6 +8908,40 @@ let jumpPower2d = -10;
 let isGrounded2d = false;
   
 let physicsEnabled2d = false;
+
+// ===== WORLD POSITION CUSTOM HITBOX =====
+function getWorldHitbox2d(obj, x, y) {
+  if (!obj) return null;
+
+  const width = Math.max(
+    1,
+    Number(obj.dataset.hitboxWidth2d) || obj.offsetWidth
+  );
+
+  const height = Math.max(
+    1,
+    Number(obj.dataset.hitboxHeight2d) || obj.offsetHeight
+  );
+
+  const offsetX = Number(obj.dataset.hitboxOffsetX2d) || 0;
+  const offsetY = Number(obj.dataset.hitboxOffsetY2d) || 0;
+
+  const left =
+    x + (obj.offsetWidth - width) / 2 + offsetX;
+
+  const top =
+    y + (obj.offsetHeight - height) / 2 + offsetY;
+
+  return {
+    left,
+    top,
+    right: left + width,
+    bottom: top + height,
+    width,
+    height
+  };
+}
+  
 function movePlayer2d() {
 
   const player = objects2d.find(obj =>
