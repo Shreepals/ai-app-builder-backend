@@ -9442,6 +9442,27 @@ if (cameraFollowEnabled2d) {
 
   world2d.style.left = -cameraX2d + "px";
 }
+  
+  // ===== VERTICAL CAMERA FOLLOW =====
+
+if (cameraVerticalFollowEnabled2d) {
+
+  const targetCameraY = Math.max(0, Math.min(
+    worldHeight2d - scene2d.clientHeight,
+    y - scene2d.clientHeight / 2
+  ));
+
+  cameraY2d +=
+    (targetCameraY - cameraY2d) / cameraSmoothness2d;
+
+  world2d.style.top = -cameraY2d + "px";
+
+} else {
+
+  cameraY2d = 0;
+  world2d.style.top = "0px";
+
+    }
 }  
 
 function setupMoveButton2d(id, direction) {
