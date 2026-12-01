@@ -9152,6 +9152,8 @@ document.getElementById("cameraVerticalFollow2d")
   .addEventListener("change", function() {
 
     cameraVerticalFollowEnabled2d = this.checked;
+    
+    saveCameraSettings2d();
 
     document.getElementById("cameraStatus2d").textContent =
       cameraVerticalFollowEnabled2d
@@ -9190,6 +9192,8 @@ document.getElementById("cameraFollowControl2d")
   .addEventListener("change", function() {
 
     cameraFollowEnabled2d = this.checked;
+    
+    saveCameraSettings2d();
 
     document.getElementById("cameraStatus2d").textContent =
       cameraFollowEnabled2d
@@ -9202,6 +9206,8 @@ document.getElementById("cameraSmoothness2d")
   .addEventListener("input", function() {
 
     cameraSmoothness2d = Number(this.value);
+    
+    saveCameraSettings2d();
 
     document.getElementById("cameraSmoothnessValue2d")
       .textContent = this.value;
