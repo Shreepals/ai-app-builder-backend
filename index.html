@@ -10115,6 +10115,24 @@ gameTimerSeconds2d = 0;
 
 gameTimerInterval2d = setInterval(() => {
   gameTimerSeconds2d++;
+  
+const timerLimit2d =
+  Number(document.getElementById("gameTimerLimit2d").value) || 60;
+
+if (gameTimerSeconds2d >= timerLimit2d) {
+
+  clearInterval(gameTimerInterval2d);
+  clearInterval(eventRunner2d);
+
+  gameTimerDisplay2d.textContent = "Time Up!";
+
+  playAudio2d("gameover");
+
+  document.getElementById("eventStatus2d").textContent =
+    "⏰ समय पूरा! Game Over.";
+
+  return;
+  }  
 
   const minutes = Math.floor(gameTimerSeconds2d / 60);
   const seconds = gameTimerSeconds2d % 60;
