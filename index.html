@@ -9234,6 +9234,7 @@ document.getElementById("applyWorldHeight2d")
     newHeight = Math.max(420, Math.min(2000, newHeight));
 
     worldHeight2d = newHeight;
+    localStorage.setItem("savedWorldHeight2d", worldHeight2d);
 
     world2d.style.height = worldHeight2d + "px";
 
