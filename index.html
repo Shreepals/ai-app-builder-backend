@@ -10135,6 +10135,7 @@ clearInterval(gameTimerInterval2d);
 gameTimerSeconds2d = 0;
 
 gameTimerInterval2d = setInterval(() => {
+  if (gamePaused2d) return;  
   gameTimerSeconds2d++;
   
 const timerLimit2d =
