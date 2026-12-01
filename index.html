@@ -10298,6 +10298,22 @@ if (hasExitEvent) {
     "गेम Event चल रहा है! Player को Coin तक ले जाएँ।";
 };
   
+// ===== PAUSE / RESUME BUTTON ACTIONS =====
+
+document.getElementById("pauseGame2d").onclick = () => {
+  gamePaused2d = true;
+
+  document.getElementById("eventStatus2d").textContent =
+    "⏸ गेम Pause हो गया है।";
+};
+
+document.getElementById("resumeGame2d").onclick = () => {
+  gamePaused2d = false;
+
+  document.getElementById("eventStatus2d").textContent =
+    "▶ गेम फिर से चालू हो गया है।";
+};  
+  
 // ===== 2D SCENE SAVE / LOAD SYSTEM =====
 
 document.getElementById("saveScene2d").onclick = () => {
