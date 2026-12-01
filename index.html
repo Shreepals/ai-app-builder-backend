@@ -10067,6 +10067,22 @@ if (!healthDisplay) {
 
 healthDisplay.textContent = "Health: " + health2d;
   
+// ===== GAME TIMER DISPLAY =====
+
+let gameTimerDisplay2d = document.getElementById("gameTimerDisplay2d");
+
+if (!gameTimerDisplay2d) {
+  gameTimerDisplay2d = document.createElement("div");
+  gameTimerDisplay2d.id = "gameTimerDisplay2d";
+
+  gameTimerDisplay2d.style.cssText =
+    "position:absolute;left:50%;top:12px;transform:translateX(-50%);color:white;font-size:18px;font-weight:bold;";
+
+  scene2d.appendChild(gameTimerDisplay2d);
+}
+
+gameTimerDisplay2d.textContent = "Time: 00:00";  
+  
 // ===== ENEMY HEALTH DISPLAY =====
 // हर Enemy का Health Display गोली लगने पर अलग बनेगा।
 
