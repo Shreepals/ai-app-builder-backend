@@ -9206,6 +9206,23 @@ document.getElementById("cameraVerticalFollow2d")
 // ===== WORLD HEIGHT SYSTEM =====
 
 let worldHeight2d = 420;
+  
+// ===== RESTORE WORLD HEIGHT =====
+
+const savedWorldHeight2d =
+  Number(localStorage.getItem("savedWorldHeight2d"));
+
+if (savedWorldHeight2d >= 420 && savedWorldHeight2d <= 2000) {
+  worldHeight2d = savedWorldHeight2d;
+}
+
+world2d.style.height = worldHeight2d + "px";
+
+document.getElementById("worldHeightControl2d").value =
+  worldHeight2d;
+
+document.getElementById("worldHeightStatus2d").textContent =
+  "World Height: " + worldHeight2d + "px";  
 
 document.getElementById("applyWorldHeight2d")
   .addEventListener("click", function() {
