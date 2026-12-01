@@ -11464,6 +11464,21 @@ function setupAudioControls2d() {
     "click",
     () => audioPlayers2d.bgm?.pause()
   );
+  
+    const previewAudioMap2d = {
+    previewCoin2d: "coin",
+    previewJump2d: "jump",
+    previewHit2d: "hit",
+    previewGameOver2d: "gameover",
+    previewLevelComplete2d: "levelcomplete"
+  };
+
+  Object.entries(previewAudioMap2d).forEach(([id, type]) => {
+    document.getElementById(id)?.addEventListener(
+      "click",
+      () => playAudio2d(type)
+    );
+  });
 
   document.getElementById("audioVolume2d")?.addEventListener(
     "input",
