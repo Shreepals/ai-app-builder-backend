@@ -10494,6 +10494,16 @@ function saveCurrentLevel2d() {
 
   scenes[name] = {
     name: name,
+    
+    // ===== 2D PARTICLE SETTINGS SAVE =====
+    particleSettings2d: {
+      type: document.getElementById("particleType2d").value,
+      count: document.getElementById("particleCount2d").value,
+      size: document.getElementById("particleSize2d").value,
+      speed: document.getElementById("particleSpeed2d").value,
+      duration: document.getElementById("particleDuration2d").value,
+      color: document.getElementById("particleColor2d").value
+    },  
   
     // Physics Settings Save करें
     physicsSettings2d: {
