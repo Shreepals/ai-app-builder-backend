@@ -9087,6 +9087,64 @@ let cameraSmoothness2d = 5;
 
 let cameraY2d = 0;
 let cameraVerticalFollowEnabled2d = false;
+  
+// ===== CAMERA SETTINGS SAVE / LOAD =====
+
+function saveCameraSettings2d() {
+  const settings = {
+    follow: cameraFollowEnabled2d,
+    vertical: cameraVerticalFollowEnabled2d,
+    smoothness: cameraSmoothness2d
+  };
+
+  localStorage.setItem(
+    "cameraSettings2d",
+    JSON.stringify(settings)
+  );
+}
+
+function loadCameraSettings2d() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem("cameraSettings2d")
+    );
+
+    if (!saved) return;
+
+    if (typeof saved.follow === "boolean") {
+      cameraFollowEnabled2d = saved.follow;
+    }
+
+    if (typeof saved.vertical === "boolean") {
+      cameraVerticalFollowEnabled2d = saved.vertical;
+    }
+
+    if (
+      Number.isFinite(saved.smoothness) &&
+      saved.smoothness >= 1 &&
+      saved.smoothness <= 20
+    ) {
+      cameraSmoothness2d = saved.smoothness;
+    }
+
+    document.getElementById("cameraFollowControl2d").checked =
+      cameraFollowEnabled2d;
+
+    document.getElementById("cameraVerticalFollow2d").checked =
+      cameraVerticalFollowEnabled2d;
+
+    document.getElementById("cameraSmoothness2d").value =
+      cameraSmoothness2d;
+
+    document.getElementById("cameraSmoothnessValue2d").textContent =
+      cameraSmoothness2d;
+
+  } catch (error) {
+    console.log("Camera Settings Load Error:", error);
+  }
+}
+
+loadCameraSettings2d();  
 
 // Vertical Camera ON / OFF
 
