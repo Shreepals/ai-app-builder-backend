@@ -11792,6 +11792,46 @@ function setupAudioControls2d() {
   setupAudioUploads2d();
   setupAudioControls2d();
 })();
+  
+// ===== 2D PARTICLE PLACEMENT MODE =====
+
+let particlePlaceMode2d = false;
+let particlePosition2d = null;
+
+document.getElementById("placeParticleMode2d")
+.addEventListener("click", function() {
+
+  particlePlaceMode2d = true;
+
+  document.getElementById("particleStatus2d").textContent =
+    "अब Scene में उस जगह क्लिक करें जहाँ Effect लगाना है।";
+
+});
+
+scene2d.addEventListener("pointerdown", function(event) {
+
+  if (!particlePlaceMode2d) return;
+
+  if (event.target.closest("#mobileControls2d")) return;
+
+  event.preventDefault();
+  event.stopImmediatePropagation();
+
+  const rect = world2d.getBoundingClientRect();
+
+  particlePosition2d = {
+    x: (event.clientX - rect.left) / zoom2d,
+    y: (event.clientY - rect.top) / zoom2d
+  };
+
+  particlePlaceMode2d = false;
+
+  document.getElementById("particleStatus2d").textContent =
+    "Effect की जगह चुन ली गई है।";
+
+}, true);
+
+// ===== END PARTICLE PLACEMENT MODE =====  
 
 // ===== 2D PARTICLE PREVIEW SYSTEM =====
 
