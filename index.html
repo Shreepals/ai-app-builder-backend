@@ -10175,6 +10175,7 @@ enemyHealthDisplay2d = null;
   clearInterval(eventRunner2d);
      
   eventRunner2d = setInterval(() => {
+  if (gamePaused2d) return;  
     
  // ===== EVENT PLAYER MOVEMENT =====
 
