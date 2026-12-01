@@ -11756,6 +11756,110 @@ function setupAudioControls2d() {
   setupAudioControls2d();
 })();
 
+// ===== 2D PARTICLE PREVIEW SYSTEM =====
+
+document.getElementById("previewParticle2d")
+?.addEventListener("click", function() {
+
+  const scene = document.getElementById("scene2d");
+  const type = document.getElementById("particleType2d").value;
+
+  const count = Math.max(1, Math.min(200,
+    Number(document.getElementById("particleCount2d").value) || 30
+  ));
+
+  const size = Math.max(1, Math.min(100,
+    Number(document.getElementById("particleSize2d").value) || 8
+  ));
+
+  const speed = Math.max(1, Math.min(20,
+    Number(document.getElementById("particleSpeed2d").value) || 5
+  ));
+
+  const duration = Math.max(100, Math.min(10000,
+    Number(document.getElementById("particleDuration2d").value) || 1500
+  ));
+
+  const color = document.getElementById("particleColor2d").value;
+  const status = document.getElementById("particleStatus2d");
+
+  if (!scene) return;
+
+  const centerX = scene.clientWidth / 2;
+  const centerY = scene.clientHeight / 2;
+
+  const colors = {
+    explosion: ["#ff3300", "#ff9900", "#ffff00", color],
+    fire: ["#ff3300", "#ff6600", "#ffcc00", color],
+    smoke: ["#777777", "#aaaaaa", "#dddddd", color],
+    spark: ["#ffff00", "#ffffff", "#00ccff", color],
+    confetti: ["#ff3366", "#33ccff", "#ffff00", "#33dd88"],
+    dust: ["#aa8866", "#ccaa88", "#eeeecc", color]
+  };
+
+  status.textContent = type + " Effect चल रहा है...";
+
+  for (let i = 0; i < count; i++) {
+
+    const particle = document.createElement("div");
+
+    const angle = Math.random() * Math.PI * 2;
+    const distance = (30 + Math.random() * 70) * speed;
+
+    const moveX = Math.cos(angle) * distance;
+    const moveY = Math.sin(angle) * distance;
+
+    const particleColor =
+      colors[type][Math.floor(Math.random() * colors[type].length)];
+
+    const particleSize = size * (0.5 + Math.random());
+
+    particle.style.cssText = `
+      position:absolute;
+      left:${centerX}px;
+      top:${centerY}px;
+      width:${particleSize}px;
+      height:${particleSize}px;
+      background:${particleColor};
+      border-radius:${type === "confetti" ? "2px" : "50%"};
+      pointer-events:none;
+      z-index:30;
+      opacity:1;
+      transform:translate(-50%,-50%) scale(1);
+      transition:transform ${duration}ms ease-out,
+                 opacity ${duration}ms ease-out;
+    `;
+
+    if (type === "smoke" || type === "dust") {
+      particle.style.filter = "blur(2px)";
+    }
+
+    if (type === "fire" || type === "explosion") {
+      particle.style.boxShadow = "0 0 8px " + particleColor;
+    }
+
+    scene.appendChild(particle);
+
+    requestAnimationFrame(() => {
+      particle.style.transform =
+        `translate(${moveX - particleSize / 2}px,${moveY - particleSize / 2}px) scale(0.2)`;
+
+      particle.style.opacity = "0";
+    });
+
+    setTimeout(() => {
+      particle.remove();
+    }, duration + 100);
+  }
+
+  setTimeout(() => {
+    status.textContent = type + " Preview पूरा हुआ।";
+  }, duration + 150);
+
+});
+
+// ===== END 2D PARTICLE PREVIEW SYSTEM =====
+      
 // ===== END 2D AUDIO SYSTEM =====  
 </script>
 </body>
