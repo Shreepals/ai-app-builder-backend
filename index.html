@@ -7217,7 +7217,7 @@ function move(e) {
   const newTop = Math.max(
     0,
     Math.min(
-      rect.height - obj.offsetHeight,
+      world2d.clientHeight - obj.offsetHeight,
       top + e.clientY - startY
     )
   );
