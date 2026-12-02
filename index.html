@@ -12068,10 +12068,21 @@ document.getElementById("deleteScene2d").onclick = async () => {
   const scenes = getAllScenes2d();
   delete scenes[name];
 
-  localStorage.setItem(
+  try {
+
+  await window.gameStorageMigrationReady2d;
+
+  await window.GameStorage2d.set(
     "aiAppBuilderScenes2d",
     JSON.stringify(scenes)
   );
+
+} catch (error) {
+
+  alert("Level Delete Save नहीं हुआ: " + error.message);
+  return;
+
+}
 
   objects2d.forEach(obj => obj.remove());
   objects2d = [];
