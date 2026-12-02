@@ -10853,11 +10853,24 @@ let activeSceneName2d =
   document.getElementById("sceneName2d").value ||
   "Main Scene";
 
-function getAllScenes2d() {
-  return JSON.parse(
+// ===== 2D SCENE MEMORY CACHE =====
+
+let scenesCache2d = {};
+
+try {
+  scenesCache2d = JSON.parse(
     localStorage.getItem("aiAppBuilderScenes2d") || "{}"
   );
+} catch (error) {
+  console.error("Scene Cache Error:", error);
+  scenesCache2d = {};
 }
+
+function getAllScenes2d() {
+  return scenesCache2d;
+}
+
+// ===== SCENE CACHE END =====
 
 function updateSceneList2d() {
   const scenes = getAllScenes2d();
