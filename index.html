@@ -10507,7 +10507,19 @@ function saveCurrentLevel2d() {
       speed: document.getElementById("particleSpeed2d").value,
       duration: document.getElementById("particleDuration2d").value,
       color: document.getElementById("particleColor2d").value
-    },  
+    }, 
+    
+    // ===== 2D PARTICLE EMITTERS SAVE =====
+    particleEmitters2d: particleEmitters2d.map(emitter => ({
+      x: emitter.x,
+      y: emitter.y,
+      type: emitter.type,
+      count: emitter.count,
+      size: emitter.size,
+      speed: emitter.speed,
+      duration: emitter.duration,
+      color: emitter.color
+    })),
   
     // Physics Settings Save करें
     physicsSettings2d: {
