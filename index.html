@@ -11192,6 +11192,7 @@ loop();
 function openLevel2d(name) {
   const scenes = getAllScenes2d();
   const data = scenes[name];
+  if (!data) return;
   
 // ===== PHYSICS SETTINGS RESTORE =====
 
