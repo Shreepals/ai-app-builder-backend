@@ -914,6 +914,49 @@ style="background:#10192c;padding:14px;border-radius:10px;margin:12px 0;">
 
 <!-- ===== END 2D PARTICLE PANEL ===== -->
     
+<!-- ===== 2D BACKGROUND SYSTEM ===== -->
+
+<div id="backgroundPanel2d"
+style="background:#10192c;padding:12px;border-radius:10px;margin:10px 0;">
+
+  <h3>🌄 Background System</h3>
+
+  <label>Background Image चुनें:</label>
+
+  <input
+    type="file"
+    id="backgroundUpload2d"
+    accept="image/*"
+    style="width:100%;padding:10px;margin:8px 0;"
+  >
+
+  <label>Background Size:</label>
+
+  <select id="backgroundSize2d"
+  style="width:100%;padding:10px;margin:8px 0;">
+
+    <option value="cover">Cover</option>
+    <option value="contain">Contain</option>
+    <option value="100% 100%">Stretch</option>
+    <option value="auto">Original Size</option>
+
+  </select>
+
+  <button class="btn" id="applyBackground2d">
+    🖼️ Apply Background
+  </button>
+
+  <button class="btn secondary" id="removeBackground2d">
+    ❌ Remove Background
+  </button>
+
+  <p id="backgroundStatus2d" style="color:#9eacc5;">
+    Background Image तैयार करें।
+  </p>
+
+</div>
+
+<!-- ===== END 2D BACKGROUND SYSTEM ===== -->    
         
 <div id="scene2d"
 style="height:420px;background:#17243b;border:2px dashed #527cff;border-radius:12px;position:relative;overflow:hidden;">
