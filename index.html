@@ -11862,8 +11862,13 @@ document.getElementById("previewParticle2d")
 
   if (!scene) return;
 
-  const centerX = scene.clientWidth / 2;
-  const centerY = scene.clientHeight / 2;
+  const centerX = particlePosition2d
+  ? particlePosition2d.x
+  : scene.clientWidth / 2;
+
+  const centerY = particlePosition2d
+  ? particlePosition2d.y
+  : scene.clientHeight / 2;
 
   const colors = {
     explosion: ["#ff3300", "#ff9900", "#ffff00", color],
