@@ -11824,6 +11824,22 @@ scene2d.addEventListener("pointerdown", function(event) {
     x: (event.clientX - rect.left) / zoom2d,
     y: (event.clientY - rect.top) / zoom2d
   };
+  
+ particlePosition2d = {
+  x: (event.clientX - rect.left) / zoom2d,
+  y: (event.clientY - rect.top) / zoom2d
+};
+
+particleEmitters2d.push({
+  x: particlePosition2d.x,
+  y: particlePosition2d.y,
+  type: document.getElementById("particleType2d").value,
+  count: document.getElementById("particleCount2d").value,
+  size: document.getElementById("particleSize2d").value,
+  speed: document.getElementById("particleSpeed2d").value,
+  duration: document.getElementById("particleDuration2d").value,
+  color: document.getElementById("particleColor2d").value
+}); 
 
   particlePlaceMode2d = false;
 
