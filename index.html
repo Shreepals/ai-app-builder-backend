@@ -11030,15 +11030,36 @@ events: events2d.map(event => ({
   
 };
 
-  localStorage.setItem(
+  // ===== SAVE SCENES IN INDEXED DB =====
+
+try {
+
+  await window.gameStorageMigrationReady2d;
+
+  await window.GameStorage2d.set(
     "aiAppBuilderScenes2d",
     JSON.stringify(scenes)
   );
-  
+
   localStorage.setItem(
-  "activeSceneName2d",
-  activeSceneName2d
-);
+    "activeSceneName2d",
+    activeSceneName2d
+  );
+
+  console.log("Scene IndexedDB में Save हो गया।");
+
+} catch (error) {
+
+  console.error("IndexedDB Scene Save Error:", error);
+
+  document.getElementById("sceneManagerStatus2d").textContent =
+    "Scene Save नहीं हुआ: " + error.message;
+
+  alert("Scene Save नहीं हुआ। " + error.message);
+
+}
+
+// ===== END INDEXED DB SAVE =====
 }
   
 // ===== 2D PLAYABLE HTML EXPORT =====
