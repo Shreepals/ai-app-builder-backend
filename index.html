@@ -10636,7 +10636,9 @@ function saveCurrentLevel2d() {
   }));
 
   scenes[name] = {
-    name: name,
+    name: name,  
+ backgroundImage2d: backgroundImageData2d,
+ backgroundSize2d: document.getElementById("backgroundSize2d").value,   
     
     // ===== 2D PARTICLE SETTINGS SAVE =====
     particleSettings2d: {
