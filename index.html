@@ -11991,7 +11991,7 @@ renderAnimationFramesList2d();
   }
                     
 // नया Level बनाएँ
-document.getElementById("newScene2d").onclick = () => {
+document.getElementById("newScene2d").onclick = async () => {
 
   const name = prompt("नए Level का नाम लिखें:");
 
@@ -11999,32 +11999,41 @@ document.getElementById("newScene2d").onclick = () => {
 
   const levelName = name.trim();
 
-saveCurrentLevel2d();
+  await saveCurrentLevel2d();
 
-const scenes = getAllScenes2d();
+  const scenes = getAllScenes2d();
 
-if (scenes[levelName]) {
-  alert("इस नाम का Level पहले से मौजूद है।");
-  return;
-}
+  if (scenes[levelName]) {
+    alert("इस नाम का Level पहले से मौजूद है।");
+    return;
+  }
 
   scenes[levelName] = {
-  name: levelName,
-  objects: [],
-  tiles: [],
-  events: []
-};
+    name: levelName,
+    objects: [],
+    tiles: [],
+    events: []
+  };
 
-  localStorage.setItem(
-    "aiAppBuilderScenes2d",
-    JSON.stringify(scenes)
-  );
+  try {
 
-  openLevel2d(levelName);
-  updateSceneList2d();
+    await window.GameStorage2d.set(
+      "aiAppBuilderScenes2d",
+      JSON.stringify(scenes)
+    );
 
-  document.getElementById("sceneManagerStatus2d").textContent =
-    levelName + " बनाया गया।";
+    openLevel2d(levelName);
+    updateSceneList2d();
+
+    document.getElementById("sceneManagerStatus2d").textContent =
+      levelName + " बनाया गया।";
+
+  } catch (error) {
+
+    alert("Level Save नहीं हुआ: " + error.message);
+
+  }
+
 };
 
 // Level बदलें
