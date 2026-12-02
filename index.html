@@ -10787,6 +10787,13 @@ function saveCurrentLevel2d() {
  backgroundImage2d: backgroundImageData2d,
  backgroundSize2d: document.getElementById("backgroundSize2d").value,   
     
+// ===== PARALLAX SETTINGS SAVE =====
+
+parallaxLayers2d: {
+  images: parallaxImages2d.slice(),
+  speeds: parallaxSpeeds2d.map(speed => speed.value)
+},
+    
     // ===== 2D PARTICLE SETTINGS SAVE =====
     particleSettings2d: {
       type: document.getElementById("particleType2d").value,
