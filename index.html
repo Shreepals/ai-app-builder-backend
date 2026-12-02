@@ -12085,21 +12085,56 @@ document.getElementById("deleteScene2d").onclick = () => {
 
 updateSceneList2d();
   
-// ===== RESTORE SAVED SCENE AFTER PAGE RELOAD =====
+// ===== RESTORE SAVED SCENE FROM INDEXED DB =====
 
-const savedScenesOnStart2d = getAllScenes2d();
+let sceneStorageReady2d = false;
 
-if (savedScenesOnStart2d[activeSceneName2d]) {
-  openLevel2d(activeSceneName2d);
-} else {
-  const availableScenes2d = Object.keys(savedScenesOnStart2d);
+(async function restoreSavedSceneAfterReload2d() {
 
-  if (availableScenes2d.length > 0) {
-    openLevel2d(availableScenes2d[0]);
+  try {
+
+    await window.gameStorageMigrationReady2d;
+
+    const savedSceneData =
+      await window.GameStorage2d.get("aiAppBuilderScenes2d");
+
+    if (savedSceneData) {
+      scenesCache2d = JSON.parse(savedSceneData);
+    }
+
+    const savedScenesOnStart2d = getAllScenes2d();
+
+    if (savedScenesOnStart2d[activeSceneName2d]) {
+
+      openLevel2d(activeSceneName2d);
+
+    } else {
+
+      const availableScenes2d = Object.keys(savedScenesOnStart2d);
+
+      if (availableScenes2d.length > 0) {
+        openLevel2d(availableScenes2d[0]);
+      }
+
+    }
+
+    updateSceneList2d();
+
+    console.log("Scene IndexedDB से Load हो गया।");
+
+  } catch (error) {
+
+    console.error("Scene Load Error:", error);
+
+  } finally {
+
+    sceneStorageReady2d = true;
+
   }
-}
 
-updateSceneList2d();  
+})();
+
+// ===== END SCENE RESTORE =====
   
 // ===== AUTOMATIC SCENE TRANSITION =====
 
