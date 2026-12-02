@@ -1744,6 +1744,119 @@ style="background:#10192c;padding:15px;border-radius:12px;margin-top:20px;">
 <script>
 const API="https://ai-app-builder-backend-1.onrender.com";
 const STORAGE_KEY="aiAppStudioProjectsV3";
+// ===== INDEXED DB PROJECT STORAGE =====
+window.GameStorage2d = (() => {
+  const DB_NAME = "AIAppBuilderProjectStorage";
+  const DB_VERSION = 1;
+  const STORE_NAME = "records";
+
+  function openDB() {
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+      request.onupgradeneeded = () => {
+        const db = request.result;
+
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME, {
+            keyPath: "key"
+          });
+        }
+      };
+
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  async function get(key) {
+    const db = await openDB();
+
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, "readonly");
+      const request = tx.objectStore(STORE_NAME).get(key);
+
+      request.onsuccess = () => {
+        resolve(request.result ? request.result.value : null);
+        db.close();
+      };
+
+      request.onerror = () => {
+        reject(request.error);
+        db.close();
+      };
+    });
+  }
+
+  async function set(key, value) {
+    const db = await openDB();
+
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, "readwrite");
+
+      tx.objectStore(STORE_NAME).put({
+        key: key,
+        value: value
+      });
+
+      tx.oncomplete = () => {
+        db.close();
+        resolve(true);
+      };
+
+      tx.onerror = () => {
+        db.close();
+        reject(tx.error);
+      };
+    });
+  }
+
+  async function migrateLegacyData() {
+    const db = await openDB();
+
+    const keys = [];
+
+    for (let i = 0; i < localStorage.length; i++) {
+      keys.push(localStorage.key(i));
+    }
+
+    for (const key of keys) {
+      if (!key) continue;
+
+      const oldData = localStorage.getItem(key);
+      if (oldData === null) continue;
+
+      const existing = await get(key);
+
+      if (existing === null) {
+        await set(key, oldData);
+      }
+    }
+
+    db.close();
+    return true;
+  }
+
+  return {
+    get,
+    set,
+    migrateLegacyData
+  };
+})();
+
+// पुराने डेटा को सुरक्षित IndexedDB में कॉपी करें
+window.gameStorageMigrationReady2d =
+  window.GameStorage2d.migrateLegacyData()
+    .then(() => {
+      console.log("पुराना डेटा सुरक्षित कॉपी हो गया।");
+      return true;
+    })
+    .catch(error => {
+      console.error("Storage Migration Error:", error);
+      return false;
+    });
+
+// ===== STORAGE CODE END =====  
 const $=id=>document.getElementById(id);
 let projects=[];
 let currentApp=null;
