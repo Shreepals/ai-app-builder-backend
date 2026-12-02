@@ -11394,6 +11394,43 @@ if (backgroundImageData2d) {
 
 // ===== END RESTORE BACKGROUND =====  
   
+// ===== RESTORE PARALLAX SETTINGS =====
+
+const savedParallax = data.parallaxLayers2d || {};
+
+parallaxImages2d = Array.isArray(savedParallax.images)
+  ? [0, 1, 2].map(i => savedParallax.images[i] || "")
+  : ["", "", ""];
+
+const defaultSpeeds2d = [0.2, 0.5, 0.8];
+
+parallaxSpeeds2d.forEach((speed, index) => {
+  const savedSpeed = Number(savedParallax.speeds?.[index]);
+
+  speed.value = Number.isFinite(savedSpeed)
+    ? savedSpeed
+    : defaultSpeeds2d[index];
+});
+
+parallaxLayers2d.forEach((layer, index) => {
+
+  if (parallaxImages2d[index]) {
+    layer.style.backgroundImage =
+      `url("${parallaxImages2d[index]}")`;
+
+    layer.style.display = "block";
+  } else {
+    layer.style.backgroundImage = "none";
+    layer.style.display = "none";
+  }
+
+  layer.style.transform =
+    `translateX(${-cameraX2d * Number(parallaxSpeeds2d[index].value)}px)`;
+
+});
+
+// ===== END RESTORE PARALLAX =====  
+  
 // ===== PHYSICS SETTINGS RESTORE =====
 
 if (data.physicsSettings2d) {
