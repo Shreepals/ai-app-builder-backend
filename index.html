@@ -9902,6 +9902,19 @@ if (cameraFollowEnabled2d) {
   world2d.style.left = -cameraX2d + "px";
 }
   
+// ===== PARALLAX CAMERA MOVEMENT =====
+
+parallaxLayers2d.forEach((layer, index) => {
+
+  const speed = Number(
+    parallaxSpeeds2d[index].value
+  );
+
+  layer.style.transform =
+    `translateX(${-cameraX2d * speed}px)`;
+
+});  
+  
   // ===== VERTICAL CAMERA FOLLOW =====
 
 if (cameraVerticalFollowEnabled2d) {
