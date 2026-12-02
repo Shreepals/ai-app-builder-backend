@@ -11100,6 +11100,27 @@ if (data.physicsSettings2d) {
   document.getElementById("particleColor2d").value =
     particleSettings.color || "#ff6600";
   
+   // ===== 2D PARTICLE EMITTERS RESTORE =====
+
+  particleEmitters2d = Array.isArray(data.particleEmitters2d)
+    ? data.particleEmitters2d
+        .filter(emitter =>
+          Number.isFinite(Number(emitter.x)) &&
+          Number.isFinite(Number(emitter.y))
+        )
+        .map(emitter => ({
+          x: Number(emitter.x),
+          y: Number(emitter.y),
+          type: ["explosion", "fire", "smoke", "spark", "confetti", "dust"]
+            .includes(emitter.type) ? emitter.type : "explosion",
+          count: emitter.count ?? 30,
+          size: emitter.size ?? 8,
+          speed: emitter.speed ?? 5,
+          duration: emitter.duration ?? 1500,
+          color: emitter.color || "#ff6600"
+        }))
+    : [];
+  
   // ===== TILE COLLISION SETTINGS RESTORE =====
 
   stoneCollisionMode2d =
