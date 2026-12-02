@@ -10479,6 +10479,8 @@ function updateSceneList2d() {
     select.value = activeSceneName2d;
   }
 }
+  
+let particleEmitters2d = [];  
 
 function saveCurrentLevel2d() {
   const name = activeSceneName2d;
@@ -11830,8 +11832,7 @@ function setupAudioControls2d() {
 
 let particlePlaceMode2d = false;
 let particlePosition2d = null;
-let particleEmitters2d = [];  
-
+ 
 document.getElementById("placeParticleMode2d")
 .addEventListener("click", function() {
 
