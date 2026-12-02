@@ -11819,11 +11819,6 @@ scene2d.addEventListener("pointerdown", function(event) {
   event.stopImmediatePropagation();
 
   const rect = world2d.getBoundingClientRect();
-
-  particlePosition2d = {
-    x: (event.clientX - rect.left) / zoom2d,
-    y: (event.clientY - rect.top) / zoom2d
-  };
   
  particlePosition2d = {
   x: (event.clientX - rect.left) / zoom2d,
