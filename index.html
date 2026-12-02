@@ -6448,6 +6448,100 @@ onresize=()=>{
 const scene2d = document.getElementById("scene2d");
 const world2d = document.getElementById("world2d");
   
+// ===== 2D BACKGROUND IMAGE SYSTEM =====
+
+let backgroundImageData2d = "";
+let backgroundLayer2d = null;
+
+// Background Image चुनें
+document.getElementById("backgroundUpload2d")
+.addEventListener("change", function() {
+
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("कृपया Image File चुनें।");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(event) {
+
+    backgroundImageData2d = event.target.result;
+
+    document.getElementById("backgroundStatus2d").textContent =
+      "Background Image चुन ली गई है। अब Apply दबाएँ।";
+
+  };
+
+  reader.readAsDataURL(file);
+
+});
+
+// Background Apply करें
+document.getElementById("applyBackground2d")
+.addEventListener("click", function() {
+
+  if (!backgroundImageData2d) {
+    alert("पहले Background Image चुनें।");
+    return;
+  }
+
+  if (!backgroundLayer2d) {
+
+    backgroundLayer2d = document.createElement("div");
+
+    backgroundLayer2d.style.cssText = `
+      position:absolute;
+      left:0;
+      top:0;
+      width:100%;
+      height:100%;
+      z-index:0;
+      pointer-events:none;
+      background-repeat:no-repeat;
+    `;
+
+    world2d.insertBefore(
+      backgroundLayer2d,
+      world2d.firstChild
+    );
+  }
+
+  backgroundLayer2d.style.backgroundImage =
+    `url("${backgroundImageData2d}")`;
+
+  backgroundLayer2d.style.backgroundSize =
+    document.getElementById("backgroundSize2d").value;
+
+  document.getElementById("backgroundStatus2d").textContent =
+    "Background Image Scene में लग गई है!";
+
+});
+
+// Background Remove करें
+document.getElementById("removeBackground2d")
+.addEventListener("click", function() {
+
+  if (backgroundLayer2d) {
+    backgroundLayer2d.remove();
+    backgroundLayer2d = null;
+  }
+
+  backgroundImageData2d = "";
+
+  document.getElementById("backgroundUpload2d").value = "";
+
+  document.getElementById("backgroundStatus2d").textContent =
+    "Background Image हटा दी गई है।";
+
+});
+
+// ===== END BACKGROUND IMAGE SYSTEM =====  
+  
 // ===== CENTRAL TILEMAP AUTO SAVE =====
 
 const tilemapAutoSaveObserver2d = new MutationObserver(() => {
