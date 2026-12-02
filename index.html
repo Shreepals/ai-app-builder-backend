@@ -956,7 +956,51 @@ style="background:#10192c;padding:12px;border-radius:10px;margin:10px 0;">
 
 </div>
 
-<!-- ===== END 2D BACKGROUND SYSTEM ===== -->    
+<!-- ===== END 2D BACKGROUND SYSTEM ===== -->   
+    
+<!-- ===== 2D PARALLAX SCROLLING PANEL ===== -->
+
+<div id="parallaxPanel2d"
+style="background:#10192c;padding:12px;border-radius:10px;margin:10px 0;">
+
+  <h3>🏞️ Parallax Scrolling</h3>
+
+  <p style="color:#9eacc5;">
+    अलग-अलग Background Layers लगाएँ और उनकी गति चुनें।
+  </p>
+
+  <label>🌤️ दूर का Background</label>
+  <input type="file" id="parallaxImage1_2d" accept="image/*">
+
+  <label>Background Speed</label>
+  <input type="range" id="parallaxSpeed1_2d"
+  min="0" max="1" step="0.1" value="0.2">
+
+  <hr>
+
+  <label>⛰️ बीच का Background</label>
+  <input type="file" id="parallaxImage2_2d" accept="image/*">
+
+  <label>Background Speed</label>
+  <input type="range" id="parallaxSpeed2_2d"
+  min="0" max="1" step="0.1" value="0.5">
+
+  <hr>
+
+  <label>🌳 सामने का Background</label>
+  <input type="file" id="parallaxImage3_2d" accept="image/*">
+
+  <label>Background Speed</label>
+  <input type="range" id="parallaxSpeed3_2d"
+  min="0" max="1" step="0.1" value="0.8">
+
+  <p id="parallaxStatus2d" style="color:#9eacc5;">
+    Parallax Layers तैयार करें।
+  </p>
+
+</div>
+
+<!-- ===== END PARALLAX PANEL ===== -->    
         
 <div id="scene2d"
 style="height:420px;background:#17243b;border:2px dashed #527cff;border-radius:12px;position:relative;overflow:hidden;">
