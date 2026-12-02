@@ -10791,19 +10791,28 @@ document.getElementById("resumeGame2d").onclick = () => {
   
 // ===== 2D SCENE SAVE / LOAD SYSTEM =====
 
-document.getElementById("saveScene2d").onclick = () => {
+document.getElementById("saveScene2d").onclick = async () => {
+
   const sceneName =
     document.getElementById("sceneName2d").value.trim() || "Main Scene";
 
   activeSceneName2d = sceneName;
 
   try {
-    saveCurrentLevel2d();
+
+    await saveCurrentLevel2d();
 
     const savedScenes = getAllScenes2d();
 
-    if (!savedScenes[sceneName]) {
-      throw new Error("Scene localStorage में नहीं मिला।");
+    const savedData =
+      await window.GameStorage2d.get("aiAppBuilderScenes2d");
+
+    const verifiedScenes = savedData
+      ? JSON.parse(savedData)
+      : {};
+
+    if (!verifiedScenes[sceneName]) {
+      throw new Error("Scene IndexedDB में नहीं मिला।");
     }
 
     updateSceneList2d();
@@ -10813,22 +10822,17 @@ document.getElementById("saveScene2d").onclick = () => {
     document.getElementById("sceneManagerStatus2d").textContent =
       sceneName + " सफलतापूर्वक Save हुआ।";
 
-    alert(
-      "Scene Save हो गया!\n" +
-      "Layers: " + (savedScenes[sceneName].layers || []).length
-    );
+    alert("Scene IndexedDB में सफलतापूर्वक Save हो गया!");
 
   } catch (error) {
+
     console.error("Scene Save Error:", error);
+    alert("Scene Save नहीं हुआ: " + error.message);
 
-    alert(
-      "Scene Save नहीं हुआ!\n\n" +
-      error.message +
-      "\n\nसंभव है Browser Storage भर गया हो।"
-    );
   }
-};
 
+};
+    
 document.getElementById("loadScene2d").onclick = () => {
   const sceneName =
     document.getElementById("sceneName2d").value.trim() || "Main Scene";
