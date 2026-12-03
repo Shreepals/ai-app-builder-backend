@@ -12032,41 +12032,15 @@ renderAnimationFramesList2d();
     "कोई Object चुना नहीं गया।";
   
   // ===== RESTORE PARTICLE EMITTER EFFECTS =====
+ // Effects सुरक्षित रहेंगे, लेकिन Load पर अपने-आप नहीं चलेंगे।
 
-  setTimeout(() => {
+document.getElementById("particleStatus2d").textContent =
+  particleEmitters2d.length > 0
+    ? particleEmitters2d.length +
+      " Particle Effects सुरक्षित हैं। Preview बटन दबाकर देखें।"
+    : "इस Scene में कोई Particle Effect नहीं है।";
 
-    particleEmitters2d.forEach(emitter => {
-
-      document.getElementById("particleType2d").value =
-        emitter.type;
-
-      document.getElementById("particleCount2d").value =
-        emitter.count;
-
-      document.getElementById("particleSize2d").value =
-        emitter.size;
-
-      document.getElementById("particleSpeed2d").value =
-        emitter.speed;
-
-      document.getElementById("particleDuration2d").value =
-        emitter.duration;
-
-      document.getElementById("particleColor2d").value =
-        emitter.color;
-
-      particlePosition2d = {
-        x: emitter.x,
-        y: emitter.y
-      };
-
-      document.getElementById("previewParticle2d").click();
-
-    });
-
-  }, 300);
-
-  // ===== END PARTICLE EMITTER RESTORE =====
+// ===== END PARTICLE EMITTER RESTORE =====
   }
                     
 // नया Level बनाएँ
