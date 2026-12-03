@@ -12068,6 +12068,8 @@ document.getElementById("deleteScene2d").onclick = async () => {
   }
 
   if (!confirm(name + " को Delete करना चाहते हैं?")) return;
+  
+  tilemapAutoSaveObserver2d.disconnect();
 
   const scenes = getAllScenes2d();
   delete scenes[name];
