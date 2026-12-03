@@ -111,31 +111,9 @@ ${isGame ? "GAME" : "APP OR WEBSITE"}
 REQUESTED ENGINE:
 ${chosenEngine}
 
-==================================================
-OUTPUT FORMAT
-==================================================
-
-Return ONLY valid JSON with these fields:
-
-{
-  "appName": "string",
-  "summary": "string",
-  "features": ["string"],
-  "engine": "string",
-  "html": "complete standalone HTML document",
-  "scene3d": [
-    {
-      "name": "Player",
-      "kind": "cube",
-      "color": 5660927,
-      "position": [0, 0.5, 0],
-      "rotation": [0, 0, 0],
-      "scale": [1, 1, 1]
-    }
-  ]
-}
-
-For every game, scene3d must contain the actual 3D game objects needed for its initial scene.
+${chosenEngine === "threejs" ? `
+For every 3D game, scene3d must contain
+the actual 3D game objects needed for its initial scene.
 
 Use only these kind values:
 "cube", "sphere", "ground", "wall".
@@ -143,40 +121,19 @@ Use only these kind values:
 Every scene3d object must include:
 name, kind, color, position, rotation, scale.
 
-Color must be a decimal integer, not a hex string.
-
 The first object must be the Player.
-Add Enemy objects when the game requires enemies.
-Create a detailed 3D game scene based on the user's exact game idea.
-
-Do not create only Player, Ground and one Wall.
-
-For every 3D game, generate at least 12 to 20 scene objects whenever appropriate.
-
-For a Zombie Survival game, include:
-- 1 Player
-- At least 3 Zombie enemies
-- 1 large Ground
-- Multiple buildings and houses made from cubes
-- Trees made from cubes and spheres
-- Walls and fences
-- Roads and obstacles
-- Additional environment objects
-
-For racing games, create roads, vehicles, barriers and track objects.
-For shooting games, create enemies, buildings, cover walls and obstacles.
-For adventure games, create terrain, trees, rocks, buildings and objects.
-
-Give every object a meaningful unique name, suitable color, position, rotation and scale.
-
-Place objects at different positions so they do not overlap.
-Create a playable environment that matches the user's game idea.
+Create a detailed 3D game scene.
+Generate at least 12 to 20 scene objects whenever appropriate.
+` : `
+For Phaser 2D games:
+- Create a genuine playable 2D game.
+- Use HTML Canvas or DOM.
+- Implement 2D movement, collision and game mechanics.
+- Do not create any 3D objects.
+- Return scene3d as an empty array.
+`}
 
 For non-game apps, return an empty scene3d array.
-
-The html field must contain the complete standalone HTML document.
-Do not return a partial page, explanation, Markdown, or code fences.
-Escape JSON strings correctly.
 
 ==================================================
 1. BUILD THE ACTUAL USER IDEA
