@@ -12087,6 +12087,8 @@ document.getElementById("deleteScene2d").onclick = async () => {
   return;
 
 }
+  
+  tilemapAutoSaveObserver2d.disconnect();
 
   objects2d.forEach(obj => obj.remove());
   objects2d = [];
