@@ -10894,7 +10894,27 @@ function updateSceneList2d() {
   }
 }
   
-let particleEmitters2d = [];  
+let particleEmitters2d = [];
+  
+// ===== SCENE SAVE QUEUE =====
+let sceneStorageWriteQueue2d = Promise.resolve();
+
+function saveScenesToIndexedDB2d(scenes) {
+  const data = JSON.stringify(scenes);
+
+  sceneStorageWriteQueue2d =
+    sceneStorageWriteQueue2d
+      .catch(() => {})
+      .then(() =>
+        window.GameStorage2d.set(
+          "aiAppBuilderScenes2d",
+          data
+        )
+      );
+
+  return sceneStorageWriteQueue2d;
+}
+// ===== END SCENE SAVE QUEUE =====  
 
 async function saveCurrentLevel2d() {
   const name = activeSceneName2d;
