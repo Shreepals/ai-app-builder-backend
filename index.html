@@ -11176,6 +11176,7 @@ resize();
 function loadLevel(name){
   sceneName = name;
   scene = SCENES[name];
+  loadExportBackground();
   if(!scene) return;
 
   document.getElementById("levelName").textContent = name;
