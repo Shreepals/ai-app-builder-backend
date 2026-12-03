@@ -70,8 +70,11 @@ function isGameIdea(idea) {
 }
 
 function selectedEngine(idea, engine) {
-  if (isGameIdea(idea)) return "threejs";
-  if (engine === "auto") return "html";
+  if (engine === "phaser") return "phaser";
+  if (engine === "threejs") return "threejs";
+  if (engine === "auto") {
+    return isGameIdea(idea) ? "threejs" : "html";
+  }
   return engine;
 }
 
