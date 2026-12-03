@@ -622,9 +622,11 @@ app.post("/api/generate", async (req, res) => {
         : [],
       engine: actualEngine,
       html,
-      scene3d: Array.isArray(generated.scene3d)
-        ? generated.scene3d
-        : []
+      scene3d:
+        actualEngine === "threejs" &&
+        Array.isArray(generated.scene3d)
+          ? generated.scene3d
+          : []
     });
   } catch (error) {
     console.error("Generate error:", error);
