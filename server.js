@@ -84,10 +84,10 @@ function makePrompt({ idea, appName, theme = "Modern", engine = "auto" }) {
   const design = String(theme || "Modern");
 
   const gamePattern =
-    /\b(game|gaming|3d|2d|racing|race|car game|bike game|football|soccer|cricket|shooting|shooter|adventure|open world|platformer|runner|puzzle|chess|cards|survival|horror|fighting|battle|simulation|tycoon)\b|गेम|खेल|रेसिंग|क्रिकेट|फुटबॉल|शूटिंग|एडवेंचर/i;
+  /\b(game|gaming|3d|2d|racing|race|car game|bike game|football|soccer|cricket|shooting|shooter|adventure|open world|platformer|runner|puzzle|chess|cards|survival|horror|fighting|battle|simulation|tycoon)\b|गेम|खेल|रेसिंग|क्रिकेट|फुटबॉल|शूटिंग|एडवेंचर/i;
 
-  const isGame = gamePattern.test(userIdea);
-  const chosenEngine = isGame ? "threejs" : engine;
+const isGame = gamePattern.test(userIdea);
+const chosenEngine = engine;
 
   return `
 You are a senior product designer, UI/UX expert,
