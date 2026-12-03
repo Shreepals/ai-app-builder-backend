@@ -11414,6 +11414,44 @@ function draw(){
   ctx.fillStyle = "#8bd0f0";
   ctx.fillRect(0,0,canvas.width,canvas.height);
 
+if (exportBackgroundImage &&
+    exportBackgroundImage.complete &&
+    exportBackgroundImage.naturalWidth > 0) {
+
+  const img = exportBackgroundImage;
+  const mode = scene.backgroundSize2d || "cover";
+
+  let w = canvas.width;
+  let h = canvas.height;
+
+  if (mode === "cover") {
+    const scale = Math.max(
+      canvas.width / img.naturalWidth,
+      canvas.height / img.naturalHeight
+    );
+    w = img.naturalWidth * scale;
+    h = img.naturalHeight * scale;
+  } else if (mode === "contain") {
+    const scale = Math.min(
+      canvas.width / img.naturalWidth,
+      canvas.height / img.naturalHeight
+    );
+    w = img.naturalWidth * scale;
+    h = img.naturalHeight * scale;
+  } else if (mode === "original") {
+    w = img.naturalWidth;
+    h = img.naturalHeight;
+  }
+
+  ctx.drawImage(
+    img,
+    (canvas.width - w) / 2,
+    (canvas.height - h) / 2,
+    w,
+    h
+  );
+}
+
   tiles.forEach(t => {
     const x = t.x*40-cameraX;
     if(x < -40 || x > canvas.width) return;
