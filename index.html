@@ -7629,8 +7629,10 @@ document.getElementById("deleteLayer2d").onclick = function() {
   updateLayerObjects2d();
   updateLayerZOrder2d();
 
-  document.getElementById("layerStatus2d").textContent =
+    document.getElementById("layerStatus2d").textContent =
     "Current Layer: Gameplay";
+
+  saveCurrentLevel2d();
 };
 
 let hiddenLayers2d = [];
