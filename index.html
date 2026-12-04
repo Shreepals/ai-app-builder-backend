@@ -7539,6 +7539,9 @@ document.getElementById("addLayer2d").onclick = function() {
     "Current Layer: " + name;
 
   input.value = "";
+      
+  // Add Layer के बाद Auto Save
+  saveCurrentLevel2d();
 };
 
 document.getElementById("renameLayer2d").onclick = function() {
@@ -7585,6 +7588,9 @@ document.getElementById("renameLayer2d").onclick = function() {
 
   document.getElementById("layerStatus2d").textContent =
     "Current Layer: " + cleanName;
+  
+    // Rename Layer के बाद Auto Save
+    saveCurrentLevel2d();
 };
 
 document.getElementById("deleteLayer2d").onclick = function() {
