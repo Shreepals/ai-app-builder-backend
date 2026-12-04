@@ -181,6 +181,60 @@ header{
   }
 }
   
+/* ===== 2D EDITOR LEFT TOOLS PANEL ===== */
+
+#editor2d .editor2d-workspace {
+  display: grid;
+  grid-template-columns:
+    minmax(230px, 270px)
+    minmax(360px, 1fr)
+    minmax(250px, 300px);
+  gap: 14px;
+  align-items: start;
+  margin-top: 14px;
+  width: 100%;
+}
+
+#editor2d .editor2d-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#editor2d .editor2d-column > .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+}
+
+#editor2d .editor2d-column > .actions .btn {
+  flex: 1 1 100px;
+}
+
+#editor2d .editor2d-column h2,
+#editor2d .editor2d-column h3 {
+  margin-top: 4px;
+}
+
+@media(max-width:1050px) {
+  #editor2d .editor2d-workspace {
+    grid-template-columns:
+      minmax(210px, 240px)
+      minmax(0, 1fr);
+  }
+}
+
+@media(max-width:700px) {
+  #editor2d .editor2d-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+/* ===== END LEFT TOOLS PANEL CSS ===== */  
+  
 </style>
 </head>
 <body>
