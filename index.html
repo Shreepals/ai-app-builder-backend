@@ -1916,6 +1916,93 @@ let projects=[];
 let currentApp=null;
 let buildTimer=null;
 let buildBusy=false;
+  
+// ===== 2D EDITOR LEFT TOOLS PANEL =====
+(function arrange2dEditorPanels(){
+
+  const editor = document.getElementById("editor2d");
+
+  if (!editor || editor.dataset.workspaceReady === "true") return;
+
+  const card = editor.querySelector(":scope > .card");
+  if (!card) return;
+
+  const intro = card.querySelector("p");
+
+  const workspace = document.createElement("div");
+  workspace.className = "editor2d-workspace";
+
+  workspace.innerHTML = `
+    <aside class="editor2d-column editor2d-left"
+      aria-label="2D Tools Panel"></aside>
+
+    <div class="editor2d-column editor2d-center"
+      aria-label="Game Scene Workspace"></div>
+
+    <aside class="editor2d-column editor2d-right"
+      aria-label="Object Properties Panel"></aside>
+  `;
+
+  if (intro && intro.nextSibling) {
+    card.insertBefore(workspace, intro.nextSibling);
+  } else {
+    card.appendChild(workspace);
+  }
+
+  const left = workspace.querySelector(".editor2d-left");
+  const center = workspace.querySelector(".editor2d-center");
+  const right = workspace.querySelector(".editor2d-right");
+
+  const move = (id, target) => {
+    const element = document.getElementById(id);
+    if (element) target.appendChild(element);
+  };
+
+  // Left: Tools Panel
+  const addButtons = card.querySelector(":scope > .actions");
+
+  if (addButtons) {
+    left.appendChild(addButtons);
+  }
+
+  [
+    "multipleScenes2d",
+    "layersPanel2d",
+    "layerObjectListPanel2d",
+    "spriteImportPanel2d",
+    "tilemapEditor2d",
+    "particlePanel2d",
+    "backgroundPanel2d",
+    "parallaxPanel2d"
+  ].forEach(id => move(id, left));
+
+  // Center: Game Scene
+  [
+    "sceneToolbar2d",
+    "scene2d",
+    "keyboardControls2d"
+  ].forEach(id => move(id, center));
+
+  const sceneHeading = Array.from(
+    card.querySelectorAll("h2")
+  ).find(el => el.textContent.trim() === "Game Scene");
+
+  if (sceneHeading) {
+    center.insertBefore(sceneHeading, center.firstChild);
+  }
+
+  // Right: Object Properties
+  [
+    "properties2d",
+    "physicsEditor2d",
+    "worldHeightSettings2d",
+    "cameraSettings2d"
+  ].forEach(id => move(id, right));
+
+  editor.dataset.workspaceReady = "true";
+
+})();
+// ===== END 2D EDITOR LEFT TOOLS PANEL =====  
 
 function status(id,message){const el=$(id);if(el)el.textContent=message}
 
