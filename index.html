@@ -2000,12 +2000,23 @@ let buildBusy=false;
     "parallaxPanel2d"
   ].forEach(id => move(id, left));
 
-  // Center: Game Scene
-  [
-    "sceneToolbar2d",
-    "scene2d",
-    "keyboardControls2d"
-  ].forEach(id => move(id, center));
+// Mobile Game Controls को Scene के नीचे रखें
+const gameScene = document.getElementById("scene2d");
+const mobileControls = document.getElementById("mobileControls2d");
+
+if (gameScene && mobileControls) {
+  center.insertBefore(mobileControls, gameScene.nextSibling);
+
+  mobileControls.style.position = "relative";
+  mobileControls.style.bottom = "auto";
+  mobileControls.style.left = "auto";
+  mobileControls.style.right = "auto";
+  mobileControls.style.width = "100%";
+  mobileControls.style.padding = "12px";
+  mobileControls.style.marginTop = "8px";
+  mobileControls.style.background = "#17243b";
+  mobileControls.style.borderRadius = "10px";
+  }
 
   const sceneHeading = Array.from(
     card.querySelectorAll("h2")
