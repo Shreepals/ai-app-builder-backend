@@ -12243,10 +12243,7 @@ document.getElementById("newScene2d").onclick = async () => {
 
   try {
 
-    await window.GameStorage2d.set(
-      "aiAppBuilderScenes2d",
-      JSON.stringify(scenes)
-    );
+    await saveScenesToIndexedDB2d(scenes);
 
     openLevel2d(levelName);
     updateSceneList2d();
