@@ -12300,10 +12300,7 @@ document.getElementById("deleteScene2d").onclick = async () => {
 
   await window.gameStorageMigrationReady2d;
 
-  await window.GameStorage2d.set(
-    "aiAppBuilderScenes2d",
-    JSON.stringify(scenes)
-  );
+  await saveScenesToIndexedDB2d(scenes);
 
 } catch (error) {
 
