@@ -11228,17 +11228,14 @@ events: events2d.map(event => ({
 }))
   
 };
-
+ 
   // ===== SAVE SCENES IN INDEXED DB =====
 
 try {
 
   await window.gameStorageMigrationReady2d;
 
-  await window.GameStorage2d.set(
-    "aiAppBuilderScenes2d",
-    JSON.stringify(scenes)
-  );
+  await saveScenesToIndexedDB2d(scenes);
 
   localStorage.setItem(
     "activeSceneName2d",
@@ -11259,6 +11256,7 @@ try {
 }
 
 // ===== END INDEXED DB SAVE =====
+  
 }
   
 // ===== 2D PLAYABLE HTML EXPORT =====
