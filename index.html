@@ -11317,7 +11317,21 @@ objects2d.filter(obj =>
   }
 
 }, 30);
-};  
+}; 
+  
+// ===== MULTIPLE ACTIONS CHECK =====
+
+function eventHasAction2d(event, actionName) {
+
+  const actions = Array.isArray(event.actions2d)
+    && event.actions2d.length
+    ? event.actions2d
+    : [event.action];
+
+  return actions.includes(actionName);
+}
+
+// ===== MULTIPLE ACTIONS CHECK END =====  
 
 document.getElementById("runEvents2d").onclick = () => {
 
