@@ -11490,21 +11490,21 @@ enemyHealthDisplay2d = null;
 
 movement2d.right = events2d.some(event =>
   event.object === "Player" &&
-  event.action === "moveRight" &&
+  eventHasAction2d(event, "moveRight") &&
   isEventConditionMet2d(event)
 );
 
 movement2d.left = events2d.some(event =>
   event.object === "Player" &&
-  event.action === "moveLeft" &&
+  eventHasAction2d(event, "moveLeft") &&
   isEventConditionMet2d(event)
-);   
+); 
 
     const playerRect = getSpriteHitboxRect2d(player);
 
    if (events2d.some(event =>
   event.object === "Player" &&
-  event.action === "touchCoin" &&
+  eventHasAction2d(event, "touchCoin") &&
   isEventConditionMet2d(event)
 )) {
 
@@ -11534,7 +11534,7 @@ movement2d.left = events2d.some(event =>
 const hasEnemyEvent = events2d.some(event =>
   event.object === "Player" &&
   event.target === "Enemy" &&
-  event.action === "touchEnemy" &&
+  eventHasAction2d(event, "touchEnemy") &&
   isEventConditionMet2d(event)
 );
 
@@ -11601,7 +11601,7 @@ if (typeof enemy.animate === "function") {
 
 if (events2d.some(event =>
   event.object === "Player" &&
-  event.action === "touchExit" &&
+  eventHasAction2d(event, "touchExit") &&
   isEventConditionMet2d(event)
 )) {
   const exit = objects2d.find(obj =>
