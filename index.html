@@ -10897,7 +10897,77 @@ document.getElementById("eventCondition2d").addEventListener(
 );
 
 updateEventConditionControls2d();
+  
+// ===== MULTIPLE CONDITIONS STAGING =====
 
+let stagedConditions2d = [];
+
+function renderStagedConditions2d() {
+
+  const list = document.getElementById("stagedConditionsList2d");
+
+  if (stagedConditions2d.length === 0) {
+    list.textContent = "अभी कोई अतिरिक्त Condition नहीं जोड़ी।";
+    return;
+  }
+
+  list.innerHTML = stagedConditions2d.map((item, index) => {
+
+    return `
+      <div style="background:#24344f;padding:8px;margin:6px 0;border-radius:6px;">
+        ${index + 1}. ${item.condition.toUpperCase()}
+        ${["score", "health", "timer"].includes(item.condition)
+          ? item.operator + " " + item.value
+          : ""}
+        <button
+          type="button"
+          data-remove-condition2d="${index}"
+          style="margin-left:8px;background:#dc3545;color:white;border:0;padding:5px 9px;border-radius:5px;">
+          हटाएँ
+        </button>
+      </div>
+    `;
+
+  }).join("");
+
+  list.querySelectorAll("[data-remove-condition2d]").forEach(button => {
+
+    button.onclick = () => {
+
+      const index = Number(button.dataset.removeCondition2d);
+
+      stagedConditions2d.splice(index, 1);
+
+      renderStagedConditions2d();
+    };
+
+  });
+}
+
+
+document.getElementById("stageCondition2d").onclick = () => {
+
+  const condition =
+    document.getElementById("eventCondition2d").value;
+
+  const operator =
+    document.getElementById("eventConditionOperator2d").value;
+
+  const value =
+    Number(document.getElementById("eventConditionValue2d").value) || 0;
+
+  stagedConditions2d.push({
+    condition,
+    operator,
+    value,
+    object: document.getElementById("eventObject2d").value,
+    target: document.getElementById("eventTarget2d").value
+  });
+
+  renderStagedConditions2d();
+};
+
+// ===== MULTIPLE CONDITIONS STAGING END =====
 
 // ===== RENDER EVENTS LIST =====
 
