@@ -10789,24 +10789,20 @@ renderVariables2d();
 
 // ===== CONDITION CHECK SYSTEM =====
 
-function isEventConditionMet2d(event) {
+function isSingleEventConditionMet2d(event, conditionData) {
 
-  const condition = event.condition || "always";
+  const condition = conditionData.condition || "always";
 
-  // बिना किसी अतिरिक्त शर्त के
-  if (condition === "always") {
-    return true;
-  }
+  if (condition === "always") return true;
 
-  // Object Collision Condition
   if (condition === "collision") {
 
     const firstObjects = objects2d.filter(obj =>
-      obj.dataset.type === event.object
+      obj.dataset.type === (conditionData.object || event.object)
     );
 
     const targetObjects = objects2d.filter(obj =>
-      obj.dataset.type === event.target
+      obj.dataset.type === (conditionData.target || event.target)
     );
 
     return firstObjects.some(first =>
@@ -10822,47 +10818,55 @@ function isEventConditionMet2d(event) {
   if (condition === "score") {
     currentValue = Number(score2d) || 0;
   }
-
   else if (condition === "health") {
     currentValue = Number(health2d) || 0;
   }
-
   else if (condition === "timer") {
     currentValue = Number(gameTimerSeconds2d) || 0;
   }
-
   else {
-    return true;
+    return false;
   }
 
-  const targetValue = Number(event.value) || 0;
-  const operator = event.operator || ">=";
+  const targetValue = Number(conditionData.value) || 0;
+  const operator = conditionData.operator || ">=";
 
   switch (operator) {
-
-    case ">":
-      return currentValue > targetValue;
-
-    case "<":
-      return currentValue < targetValue;
-
-    case ">=":
-      return currentValue >= targetValue;
-
-    case "<=":
-      return currentValue <= targetValue;
-
-    case "==":
-      return currentValue === targetValue;
-
-    case "!=":
-      return currentValue !== targetValue;
-
-    default:
-      return false;
+    case ">": return currentValue > targetValue;
+    case "<": return currentValue < targetValue;
+    case ">=": return currentValue >= targetValue;
+    case "<=": return currentValue <= targetValue;
+    case "==": return currentValue === targetValue;
+    case "!=": return currentValue !== targetValue;
+    default: return false;
   }
 }
 
+
+function isEventConditionMet2d(event) {
+
+  const conditions = Array.isArray(event.conditions2d)
+    && event.conditions2d.length
+    ? event.conditions2d
+    : [{
+        condition: event.condition || "always",
+        operator: event.operator || ">=",
+        value: event.value,
+        object: event.object,
+        target: event.target
+      }];
+
+  const results = conditions.map(condition =>
+    isSingleEventConditionMet2d(event, condition)
+  );
+
+  const logic = event.conditionLogic2d || "AND";
+
+  return logic === "OR"
+    ? results.some(Boolean)
+    : results.every(Boolean);
+  }
+  
 
 // ===== CONDITION CONTROLS =====
 
