@@ -11337,30 +11337,30 @@ function eventHasAction2d(event, actionName) {
 document.getElementById("runEvents2d").onclick = () => {
 
   // Event मौजूद है या नहीं, यह जाँचें
-  const hasCoinEvent = events2d.some(event =>
+   const hasCoinEvent = events2d.some(event =>
     event.object === "Player" &&
-    event.action === "touchCoin"
+    eventHasAction2d(event, "touchCoin")
   );
 
   const hasEnemyEvent = events2d.some(event =>
     event.object === "Player" &&
-    event.action === "touchEnemy"
+    eventHasAction2d(event, "touchEnemy")
   );
 
   const hasExitEvent = events2d.some(event =>
     event.object === "Player" &&
-    event.action === "touchExit"
+    eventHasAction2d(event, "touchExit")
   );
 
   const hasMoveRightEvent = events2d.some(event =>
     event.object === "Player" &&
-    event.action === "moveRight"
+    eventHasAction2d(event, "moveRight")
   );
 
   const hasMoveLeftEvent = events2d.some(event =>
     event.object === "Player" &&
-    event.action === "moveLeft"
-  ); 
+    eventHasAction2d(event, "moveLeft")
+  );
 
 const hasExit2d = objects2d.some(obj =>
   obj.dataset.type === "Exit"
