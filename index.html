@@ -1441,6 +1441,82 @@ style="background:#10192c;padding:15px;border-radius:12px;margin-top:20px;">
   </div>
 
   <!-- ===== EVENT CONDITIONS END ===== -->
+  
+<!-- ===== CUSTOM VARIABLES SYSTEM ===== -->
+
+<div id="variablesPanel2d" style="background:#17243b;padding:12px;border-radius:10px;margin:12px 0;">
+
+  <h3>🔢 Game Variables</h3>
+
+  <p style="color:#cbd5e1;font-size:13px;">
+    अपने गेम के Coins, Lives, Keys आदि के Numeric Variables बनाएँ।
+  </p>
+
+  <label>Variable Name</label>
+  <input
+    id="newVariableName2d"
+    type="text"
+    placeholder="जैसे Coins, Lives"
+    style="width:100%;padding:10px;box-sizing:border-box;"
+  >
+
+  <label style="display:block;margin-top:8px;">Starting Value</label>
+  <input
+    id="newVariableValue2d"
+    type="number"
+    value="0"
+    style="width:100%;padding:10px;box-sizing:border-box;"
+  >
+
+  <button class="btn" id="addVariable2d" style="width:100%;margin-top:10px;">
+    ＋ Create Variable
+  </button>
+
+  <hr style="border-color:#334155;margin:14px 0;">
+
+  <label>Variable चुनें</label>
+  <select id="manageVariableSelect2d" style="width:100%;padding:10px;"></select>
+
+  <label style="display:block;margin-top:8px;">Value / Amount</label>
+  <input
+    id="manageVariableValue2d"
+    type="number"
+    value="1"
+    style="width:100%;padding:10px;box-sizing:border-box;"
+  >
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+
+    <button class="btn" id="setVariable2d" style="flex:1;">
+      Set Value
+    </button>
+
+    <button class="btn" id="addVariableValue2d" style="flex:1;">
+      ＋ Add
+    </button>
+
+    <button class="btn" id="subtractVariableValue2d" style="flex:1;">
+      － Subtract
+    </button>
+
+    <button class="btn secondary" id="deleteVariable2d" style="flex:1;">
+      🗑 Delete
+    </button>
+
+  </div>
+
+  <div id="variablesList2d" style="margin-top:12px;color:#cbd5e1;">
+    अभी कोई Variable नहीं है।
+  </div>
+
+  <div id="variableStatus2d" class="status" style="margin-top:10px;">
+    Variable बनाएँ या उसकी Value बदलें।
+  </div>
+
+</div>
+
+<!-- ===== CUSTOM VARIABLES SYSTEM END ===== -->
+      
 
   <div class="actions">
     <button class="btn" id="addEvent2d">+ Add Event</button>
