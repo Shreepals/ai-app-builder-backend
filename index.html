@@ -10972,33 +10972,31 @@ objects2d.filter(obj =>
 
 document.getElementById("runEvents2d").onclick = () => {
 
+  // Event मौजूद है या नहीं, यह जाँचें
   const hasCoinEvent = events2d.some(event =>
     event.object === "Player" &&
-    event.target === "Coin" && 
     event.action === "touchCoin"
   );
 
   const hasEnemyEvent = events2d.some(event =>
-  event.object === "Player" &&
-  event.target === "Enemy" &&   
-  event.action === "touchEnemy"
-);
-  
-  const hasExitEvent = events2d.some(event =>
-  event.object === "Player" &&
-  event.target === "Exit" &&  
-  event.action === "touchExit"
-);
-  
-  const hasMoveRightEvent = events2d.some(event =>
-  event.object === "Player" &&
-  event.action === "moveRight"
-);
+    event.object === "Player" &&
+    event.action === "touchEnemy"
+  );
 
-const hasMoveLeftEvent = events2d.some(event =>
-  event.object === "Player" &&
-  event.action === "moveLeft"
-);
+  const hasExitEvent = events2d.some(event =>
+    event.object === "Player" &&
+    event.action === "touchExit"
+  );
+
+  const hasMoveRightEvent = events2d.some(event =>
+    event.object === "Player" &&
+    event.action === "moveRight"
+  );
+
+  const hasMoveLeftEvent = events2d.some(event =>
+    event.object === "Player" &&
+    event.action === "moveLeft"
+  ); 
 
 const hasExit2d = objects2d.some(obj =>
   obj.dataset.type === "Exit"
