@@ -11611,7 +11611,11 @@ async function saveCurrentLevel2d() {
   }));
 
   scenes[name] = {
-    name: name,  
+    name: name,
+  
+    // Game Variables Save करें
+    variables2d: { ...gameVariables2d },
+  
  backgroundImage2d: backgroundImageData2d,
  backgroundSize2d: document.getElementById("backgroundSize2d").value,   
     
