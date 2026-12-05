@@ -11029,22 +11029,41 @@ function renderEventsList2d() {
 
   list.innerHTML = events2d.map((event, index) => {
 
-    const condition = event.condition || "always";
+    const conditions = Array.isArray(event.conditions2d)
+      ? event.conditions2d
+      : [{
+          condition: event.condition || "always",
+          operator: event.operator || ">=",
+          value: event.value
+        }];
 
-    let conditionText = "हमेशा";
+    const logic = event.conditionLogic2d || "AND";
 
-    if (condition === "collision") {
-      conditionText = "Object Collision";
-    }
+    const conditionText = conditions.map((item, i) => {
 
-    else if (
-      ["score", "health", "timer"].includes(condition)
-    ) {
-      conditionText =
-        condition.toUpperCase() + " " +
-        (event.operator || ">=") + " " +
-        (Number(event.value) || 0);
-    }
+      let text = item.condition || "always";
+
+      if (["score", "health", "timer"].includes(text)) {
+        text = text.toUpperCase() + " " +
+          (item.operator || ">=") + " " +
+          (Number(item.value) || 0);
+      }
+
+      if (text === "always") text = "हमेशा";
+      if (text === "collision") text = "Object Collision";
+
+      return (i + 1) + ". " + text;
+
+    }).join("<br>");
+
+    const actions = Array.isArray(event.actions2d) &&
+      event.actions2d.length
+        ? event.actions2d
+        : [event.action];
+
+    const actionText = actions.map((action, i) =>
+      (i + 1) + ". " + action
+    ).join("<br>");
 
     return `
       <div style="
@@ -11061,9 +11080,19 @@ function renderEventsList2d() {
         <div style="
           color:#9eacc5;
           font-size:13px;
-          margin-top:5px;
+          margin-top:8px;
         ">
-          Condition: ${conditionText}
+          <b>Conditions (${logic}):</b><br>
+          ${conditionText}
+        </div>
+
+        <div style="
+          color:#8fd3a8;
+          font-size:13px;
+          margin-top:8px;
+        ">
+          <b>Actions:</b><br>
+          ${actionText}
         </div>
 
         <button
@@ -11096,9 +11125,8 @@ function renderEventsList2d() {
     };
 
   });
-}
-
-
+  }
+                                         
 // ===== ADD EVENT =====
 
 document.getElementById("addEvent2d").onclick = () => {
