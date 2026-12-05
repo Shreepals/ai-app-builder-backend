@@ -10968,6 +10968,53 @@ document.getElementById("stageCondition2d").onclick = () => {
 };
 
 // ===== MULTIPLE CONDITIONS STAGING END =====
+  
+// ===== MULTIPLE ACTIONS STAGING =====
+
+let stagedActions2d = [];
+
+function renderStagedActions2d() {
+
+  const list = document.getElementById("stagedActionsList2d");
+
+  if (stagedActions2d.length === 0) {
+    list.textContent = "अभी कोई अतिरिक्त Action नहीं जोड़ा।";
+    return;
+  }
+
+  list.innerHTML = stagedActions2d.map((action, index) => `
+    <div style="background:#24344f;padding:8px;margin:6px 0;border-radius:6px;">
+      ${index + 1}. ${action}
+      <button
+        type="button"
+        data-remove-action2d="${index}"
+        style="margin-left:8px;background:#dc3545;color:white;border:0;padding:5px 9px;border-radius:5px;">
+        हटाएँ
+      </button>
+    </div>
+  `).join("");
+
+  list.querySelectorAll("[data-remove-action2d]").forEach(button => {
+    button.onclick = () => {
+      const index = Number(button.dataset.removeAction2d);
+      stagedActions2d.splice(index, 1);
+      renderStagedActions2d();
+    };
+  });
+}
+
+document.getElementById("stageAction2d").onclick = () => {
+
+  const action = document.getElementById("eventAction2d").value;
+
+  if (!stagedActions2d.includes(action)) {
+    stagedActions2d.push(action);
+  }
+
+  renderStagedActions2d();
+};
+
+// ===== MULTIPLE ACTIONS STAGING END =====  
 
 // ===== RENDER EVENTS LIST =====
 
