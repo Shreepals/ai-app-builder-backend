@@ -10578,6 +10578,178 @@ setInterval(moveEnemies2d, 30);
 
 let events2d = [];
 
+// ===== GAME VARIABLES SYSTEM =====
+
+let gameVariables2d = {};
+
+// Variables की सूची दिखाएँ
+function renderVariables2d() {
+
+  const select = document.getElementById("manageVariableSelect2d");
+  const list = document.getElementById("variablesList2d");
+
+  if (!select || !list) return;
+
+  const selectedValue = select.value;
+
+  select.innerHTML = "";
+  list.innerHTML = "";
+
+  const names = Object.keys(gameVariables2d);
+
+  if (names.length === 0) {
+    select.innerHTML = '<option value="">कोई Variable नहीं</option>';
+    list.textContent = "अभी कोई Variable नहीं है।";
+    return;
+  }
+
+  names.forEach(name => {
+
+    const option = document.createElement("option");
+    option.value = name;
+    option.textContent = name;
+
+    select.appendChild(option);
+
+    const item = document.createElement("div");
+
+    item.style.padding = "8px";
+    item.style.marginBottom = "6px";
+    item.style.background = "#263650";
+    item.style.borderRadius = "6px";
+
+    item.textContent = name + " = " + gameVariables2d[name];
+
+    list.appendChild(item);
+  });
+
+  if (names.includes(selectedValue)) {
+    select.value = selectedValue;
+  }
+}
+
+
+// Variable बनाएँ
+function createVariable2d() {
+
+  const name = document.getElementById("newVariableName2d").value.trim();
+
+  const value = Number(document.getElementById("newVariableValue2d").value);
+
+  const status = document.getElementById("variableStatus2d");
+
+  if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) {
+    status.textContent = "गलत नाम! केवल English अक्षर, नंबर और _ इस्तेमाल करें।";
+    return;
+  }
+
+  if (Object.prototype.hasOwnProperty.call(gameVariables2d, name)) {
+    status.textContent = "यह Variable पहले से मौजूद है।";
+    return;
+  }
+
+  if (!Number.isFinite(value)) {
+    status.textContent = "कृपया सही Starting Value डालें।";
+    return;
+  }
+
+  gameVariables2d[name] = value;
+
+  document.getElementById("newVariableName2d").value = "";
+  document.getElementById("newVariableValue2d").value = "0";
+
+  renderVariables2d();
+
+  status.textContent = "Variable " + name + " बनाया गया।";
+}
+
+
+// Variable की Value बदलें
+function changeVariable2d(operation) {
+
+  const name = document.getElementById("manageVariableSelect2d").value;
+
+  const value = Number(document.getElementById("manageVariableValue2d").value);
+
+  const status = document.getElementById("variableStatus2d");
+
+  if (!name || !Object.prototype.hasOwnProperty.call(gameVariables2d, name)) {
+    status.textContent = "पहले Variable चुनें।";
+    return;
+  }
+
+  if (!Number.isFinite(value)) {
+    status.textContent = "कृपया सही Value डालें।";
+    return;
+  }
+
+  if (operation === "set") {
+    gameVariables2d[name] = value;
+  }
+
+  else if (operation === "add") {
+    gameVariables2d[name] += value;
+  }
+
+  else if (operation === "subtract") {
+    gameVariables2d[name] -= value;
+  }
+
+  renderVariables2d();
+
+  status.textContent =
+    name + " की नई Value = " + gameVariables2d[name];
+}
+
+
+// Variable Delete करें
+function deleteVariable2d() {
+
+  const name = document.getElementById("manageVariableSelect2d").value;
+
+  const status = document.getElementById("variableStatus2d");
+
+  if (!name || !Object.prototype.hasOwnProperty.call(gameVariables2d, name)) {
+    status.textContent = "पहले Variable चुनें।";
+    return;
+  }
+
+  if (!confirm("क्या आप " + name + " Variable Delete करना चाहते हैं?")) {
+    return;
+  }
+
+  delete gameVariables2d[name];
+
+  renderVariables2d();
+
+  status.textContent = name + " Variable Delete हो गया।";
+}
+
+
+// Buttons को काम से जोड़ें
+document.getElementById("addVariable2d").onclick = createVariable2d;
+
+document.getElementById("setVariable2d").onclick = function() {
+  changeVariable2d("set");
+};
+
+document.getElementById("addVariableValue2d").onclick = function() {
+  changeVariable2d("add");
+};
+
+document.getElementById("subtractVariableValue2d").onclick = function() {
+  changeVariable2d("subtract");
+};
+
+document.getElementById("deleteVariable2d").onclick = deleteVariable2d;
+
+
+// शुरुआत में Variables दिखाएँ
+renderVariables2d();
+
+// ===== GAME VARIABLES SYSTEM END =====
+  
+
 // ===== CONDITION CHECK SYSTEM =====
 
 function isEventConditionMet2d(event) {
