@@ -11129,9 +11129,7 @@ document.getElementById("addEvent2d").onclick = () => {
     ...stagedConditions2d
   ];
 
-  events2d.push({
-  stagedActions2d = [];
-  renderStagedActions2d();  
+  events2d.push({ 
     object,
     target,
     action,
@@ -11144,6 +11142,9 @@ document.getElementById("addEvent2d").onclick = () => {
     actions2d: [action, ...stagedActions2d],
     name: object + " → " + target + " → " + actionNames[action]
   });
+      
+  stagedActions2d = [];
+  renderStagedActions2d();
 
   stagedConditions2d = [];
   renderStagedConditions2d();
