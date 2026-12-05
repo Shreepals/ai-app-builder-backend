@@ -11516,12 +11516,33 @@ hitboxOffsetY2d: obj.dataset.hitboxOffsetY2d || "0",
       
 // इस Scene के Visual Events Rules भी Save करें
 events: events2d.map(event => ({
+
   object: String(event.object || "Player"),
   target: String(event.target || ""),
   action: String(event.action || ""),
+
+  condition: [
+    "always",
+    "score",
+    "health",
+    "timer",
+    "collision"
+  ].includes(event.condition)
+    ? event.condition
+    : "always",
+
+  operator: [
+    ">", "<", ">=", "<=", "==", "!="
+  ].includes(event.operator)
+    ? event.operator
+    : ">=",
+
+  value: Number(event.value) || 0,
+
   name: String(
     event.name || (event.object + " → " + event.action)
   )
+
 }))
   
 };
