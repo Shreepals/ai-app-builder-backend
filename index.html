@@ -1400,6 +1400,47 @@ style="background:#10192c;padding:15px;border-radius:12px;margin-top:20px;">
     <option value="moveRight">Right बटन दबाने पर</option>
     <option value="moveLeft">Left बटन दबाने पर</option>
   </select>
+  
+   <!-- ===== EVENT CONDITIONS SYSTEM ===== -->
+
+  <div style="background:#17243b;padding:12px;border-radius:10px;margin:12px 0;">
+
+    <h3>⚙️ Event Conditions</h3>
+
+    <label>Condition चुनें</label>
+    <select id="eventCondition2d" style="width:100%;padding:10px;">
+      <option value="always">हमेशा (Always)</option>
+      <option value="score">Score की शर्त</option>
+      <option value="health">Health की शर्त</option>
+      <option value="timer">Timer की शर्त</option>
+      <option value="collision">Object Collision</option>
+    </select>
+
+    <label style="display:block;margin-top:10px;">तुलना (Operator)</label>
+    <select id="eventConditionOperator2d" style="width:100%;padding:10px;">
+      <option value=">">बड़ा हो (&gt;)</option>
+      <option value="<">छोटा हो (&lt;)</option>
+      <option value=">=">बड़ा या बराबर हो (&gt;=)</option>
+      <option value="<=">छोटा या बराबर हो (&lt;=)</option>
+      <option value="==">बराबर हो (=)</option>
+      <option value="!=">बराबर न हो (!=)</option>
+    </select>
+
+    <label style="display:block;margin-top:10px;">संख्या (Value)</label>
+    <input
+      type="number"
+      id="eventConditionValue2d"
+      value="10"
+      style="width:100%;padding:10px;"
+    >
+
+    <p style="color:#9eacc5;font-size:13px;">
+      उदाहरण: Score &gt;= 10 होने पर Event चलेगा।
+    </p>
+
+  </div>
+
+  <!-- ===== EVENT CONDITIONS END ===== -->
 
   <div class="actions">
     <button class="btn" id="addEvent2d">+ Add Event</button>
