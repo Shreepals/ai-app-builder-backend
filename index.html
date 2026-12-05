@@ -12269,12 +12269,39 @@ loop();
     console.error("2D Export Error:",error);
     alert("Game Export नहीं हुआ: " + error.message);
   }
-};    
+}; 
+          
 function openLevel2d(name) {
   const scenes = getAllScenes2d();
   const data = scenes[name];
   if (!data) return;
-  
+
+// ===== RESTORE GAME VARIABLES =====
+
+gameVariables2d = {};
+
+if (
+  data.variables2d &&
+  typeof data.variables2d === "object" &&
+  !Array.isArray(data.variables2d)
+) {
+  Object.entries(data.variables2d).forEach(([name, value]) => {
+
+    if (
+      /^[A-Za-z_][A-Za-z0-9_]*$/.test(name) &&
+      typeof value === "number" &&
+      Number.isFinite(value)
+    ) {
+      gameVariables2d[name] = value;
+    }
+
+  });
+}
+
+renderVariables2d();
+
+// ===== END RESTORE GAME VARIABLES =====
+    
 // ===== RESTORE BACKGROUND IMAGE =====
 
 backgroundImageData2d = data.backgroundImage2d || "";
