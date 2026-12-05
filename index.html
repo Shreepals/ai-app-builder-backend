@@ -12314,13 +12314,39 @@ events2d = Array.isArray(data.events)
         typeof event.action === "string"
       )
       .map(event => ({
-        object: event.object,
-        target: typeof event.target === "string" ? event.target : "",
-        action: event.action,
-        name: String(
-          event.name || (event.object + " → " + event.action)
-        )
-      }))
+
+  object: event.object,
+
+  target:
+    typeof event.target === "string"
+      ? event.target
+      : "",
+
+  action: event.action,
+
+  condition: [
+    "always",
+    "score",
+    "health",
+    "timer",
+    "collision"
+  ].includes(event.condition)
+    ? event.condition
+    : "always",
+
+  operator: [
+    ">", "<", ">=", "<=", "==", "!="
+  ].includes(event.operator)
+    ? event.operator
+    : ">=",
+
+  value: Number(event.value) || 0,
+
+  name: String(
+    event.name || (event.object + " → " + event.action)
+  )
+
+}))
   : [];
 
 renderEventsList2d();
