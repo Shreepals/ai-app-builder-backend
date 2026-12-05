@@ -10501,6 +10501,254 @@ setInterval(moveEnemies2d, 30);
 // ===== 2D VISUAL EVENTS EDITOR =====
 
 let events2d = [];
+
+// ===== CONDITION CHECK SYSTEM =====
+
+function isEventConditionMet2d(event) {
+
+  const condition = event.condition || "always";
+
+  // बिना किसी अतिरिक्त शर्त के
+  if (condition === "always") {
+    return true;
+  }
+
+  // Object Collision Condition
+  if (condition === "collision") {
+
+    const firstObjects = objects2d.filter(obj =>
+      obj.dataset.type === event.object
+    );
+
+    const targetObjects = objects2d.filter(obj =>
+      obj.dataset.type === event.target
+    );
+
+    return firstObjects.some(first =>
+      targetObjects.some(target =>
+        first !== target &&
+        areSpriteHitboxesColliding2d(first, target)
+      )
+    );
+  }
+
+  let currentValue = 0;
+
+  if (condition === "score") {
+    currentValue = Number(score2d) || 0;
+  }
+
+  else if (condition === "health") {
+    currentValue = Number(health2d) || 0;
+  }
+
+  else if (condition === "timer") {
+    currentValue = Number(gameTimerSeconds2d) || 0;
+  }
+
+  else {
+    return true;
+  }
+
+  const targetValue = Number(event.value) || 0;
+  const operator = event.operator || ">=";
+
+  switch (operator) {
+
+    case ">":
+      return currentValue > targetValue;
+
+    case "<":
+      return currentValue < targetValue;
+
+    case ">=":
+      return currentValue >= targetValue;
+
+    case "<=":
+      return currentValue <= targetValue;
+
+    case "==":
+      return currentValue === targetValue;
+
+    case "!=":
+      return currentValue !== targetValue;
+
+    default:
+      return false;
+  }
+}
+
+
+// ===== CONDITION CONTROLS =====
+
+function updateEventConditionControls2d() {
+
+  const condition =
+    document.getElementById("eventCondition2d").value;
+
+  const operator =
+    document.getElementById("eventConditionOperator2d");
+
+  const value =
+    document.getElementById("eventConditionValue2d");
+
+  const needsNumber =
+    ["score", "health", "timer"].includes(condition);
+
+  operator.disabled = !needsNumber;
+  value.disabled = !needsNumber;
+
+  operator.style.opacity = needsNumber ? "1" : "0.5";
+  value.style.opacity = needsNumber ? "1" : "0.5";
+}
+
+document.getElementById("eventCondition2d").addEventListener(
+  "change",
+  updateEventConditionControls2d
+);
+
+updateEventConditionControls2d();
+
+
+// ===== RENDER EVENTS LIST =====
+
+function renderEventsList2d() {
+
+  const list = document.getElementById("eventList2d");
+
+  if (events2d.length === 0) {
+    list.innerHTML = "अभी कोई Event नहीं है।";
+    return;
+  }
+
+  list.innerHTML = events2d.map((event, index) => {
+
+    const condition = event.condition || "always";
+
+    let conditionText = "हमेशा";
+
+    if (condition === "collision") {
+      conditionText = "Object Collision";
+    }
+
+    else if (
+      ["score", "health", "timer"].includes(condition)
+    ) {
+      conditionText =
+        condition.toUpperCase() + " " +
+        (event.operator || ">=") + " " +
+        (Number(event.value) || 0);
+    }
+
+    return `
+      <div style="
+        background:#17243b;
+        padding:10px;
+        margin:8px 0;
+        border-radius:8px;
+      ">
+
+        <div>
+          ${index + 1}. ${event.name}
+        </div>
+
+        <div style="
+          color:#9eacc5;
+          font-size:13px;
+          margin-top:5px;
+        ">
+          Condition: ${conditionText}
+        </div>
+
+        <button
+          class="btn secondary"
+          data-delete-event2d="${index}"
+          style="margin-top:8px;"
+        >
+          🗑️ Delete
+        </button>
+
+      </div>
+    `;
+
+  }).join("");
+
+  list.querySelectorAll("[data-delete-event2d]").forEach(button => {
+
+    button.onclick = () => {
+
+      const index = Number(button.dataset.deleteEvent2d);
+
+      events2d.splice(index, 1);
+
+      renderEventsList2d();
+
+      saveCurrentLevel2d();
+
+      document.getElementById("eventStatus2d").textContent =
+        "Event Rule Delete और Save हो गया।";
+    };
+
+  });
+}
+
+
+// ===== ADD EVENT =====
+
+document.getElementById("addEvent2d").onclick = () => {
+
+  const object =
+    document.getElementById("eventObject2d").value;
+
+  const target =
+    document.getElementById("eventTarget2d").value;
+
+  const action =
+    document.getElementById("eventAction2d").value;
+
+  const condition =
+    document.getElementById("eventCondition2d").value;
+
+  const operator =
+    document.getElementById("eventConditionOperator2d").value;
+
+  const value =
+    Number(document.getElementById("eventConditionValue2d").value) || 0;
+
+  const actionNames = {
+    touchCoin: "Coin को छूने पर",
+    touchEnemy: "Enemy को छूने पर",
+    touchExit: "Exit को छूने पर",
+    moveRight: "Right बटन दबाने पर",
+    moveLeft: "Left बटन दबाने पर"
+  };
+
+  events2d.push({
+
+    object: object,
+    target: target,
+    action: action,
+
+    condition: condition,
+    operator: operator,
+    value: value,
+
+    name:
+      object + " → " +
+      target + " → " +
+      actionNames[action]
+
+  });
+
+  renderEventsList2d();
+
+  saveCurrentLevel2d();
+
+  document.getElementById("eventStatus2d").textContent =
+    "नया Event और उसकी Condition Save हो गई।";
+};
+
+// ===== END VISUAL EVENTS EDITOR =====
   
 function renderEventsList2d() {
   const list = document.getElementById("eventList2d");
