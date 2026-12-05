@@ -11056,23 +11056,12 @@ function renderEventsList2d() {
 
 document.getElementById("addEvent2d").onclick = () => {
 
-  const object =
-    document.getElementById("eventObject2d").value;
-
-  const target =
-    document.getElementById("eventTarget2d").value;
-
-  const action =
-    document.getElementById("eventAction2d").value;
-
-  const condition =
-    document.getElementById("eventCondition2d").value;
-
-  const operator =
-    document.getElementById("eventConditionOperator2d").value;
-
-  const value =
-    Number(document.getElementById("eventConditionValue2d").value) || 0;
+  const object = document.getElementById("eventObject2d").value;
+  const target = document.getElementById("eventTarget2d").value;
+  const action = document.getElementById("eventAction2d").value;
+  const condition = document.getElementById("eventCondition2d").value;
+  const operator = document.getElementById("eventConditionOperator2d").value;
+  const value = Number(document.getElementById("eventConditionValue2d").value) || 0;
 
   const actionNames = {
     touchCoin: "Coin को छूने पर",
@@ -11082,29 +11071,39 @@ document.getElementById("addEvent2d").onclick = () => {
     moveLeft: "Left बटन दबाने पर"
   };
 
+  const conditions2d = [
+    {
+      condition,
+      operator,
+      value,
+      object,
+      target
+    },
+    ...stagedConditions2d
+  ];
+
   events2d.push({
-
-    object: object,
-    target: target,
-    action: action,
-
-    condition: condition,
-    operator: operator,
-    value: value,
-
-    name:
-      object + " → " +
-      target + " → " +
-      actionNames[action]
-
+    object,
+    target,
+    action,
+    condition,
+    operator,
+    value,
+    conditions2d,
+    conditionLogic2d:
+      document.getElementById("eventConditionLogic2d").value,
+    actions2d: [action],
+    name: object + " → " + target + " → " + actionNames[action]
   });
 
-  renderEventsList2d();
+  stagedConditions2d = [];
+  renderStagedConditions2d();
 
+  renderEventsList2d();
   saveCurrentLevel2d();
 
   document.getElementById("eventStatus2d").textContent =
-    "नया Event और उसकी Condition Save हो गई।";
+    "Event सफलतापूर्वक जोड़ दिया गया।";
 };
 
 // ===== END VISUAL EVENTS EDITOR =====
