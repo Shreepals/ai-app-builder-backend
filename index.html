@@ -10904,7 +10904,6 @@ function isEventConditionMet2d(event) {
     : results.every(Boolean);
   }
   
-
 // ===== CONDITION CONTROLS =====
 
 function updateEventConditionControls2d() {
@@ -10918,14 +10917,32 @@ function updateEventConditionControls2d() {
   const value =
     document.getElementById("eventConditionValue2d");
 
+  const variableLabel =
+    document.getElementById("eventVariableLabel2d");
+
+  const variableSelect =
+    document.getElementById("eventVariableSelect2d");
+
   const needsNumber =
-    ["score", "health", "timer"].includes(condition);
+    ["score", "health", "timer", "variable"].includes(condition);
+
+  const needsVariable = condition === "variable";
 
   operator.disabled = !needsNumber;
   value.disabled = !needsNumber;
 
   operator.style.opacity = needsNumber ? "1" : "0.5";
   value.style.opacity = needsNumber ? "1" : "0.5";
+
+  if (variableLabel) {
+    variableLabel.style.display =
+      needsVariable ? "block" : "none";
+  }
+
+  if (variableSelect) {
+    variableSelect.style.display =
+      needsVariable ? "block" : "none";
+  }
 }
 
 document.getElementById("eventCondition2d").addEventListener(
@@ -10934,7 +10951,7 @@ document.getElementById("eventCondition2d").addEventListener(
 );
 
 updateEventConditionControls2d();
-  
+    
 // ===== MULTIPLE CONDITIONS STAGING =====
 
 let stagedConditions2d = [];
