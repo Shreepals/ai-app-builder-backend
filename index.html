@@ -12887,6 +12887,7 @@ events2d = Array.isArray(data.events)
     "health",
     "timer",
     "collision"
+    "variable"
   ].includes(event.condition)
     ? event.condition
     : "always",
@@ -12902,7 +12903,7 @@ events2d = Array.isArray(data.events)
     conditions2d: Array.isArray(event.conditions2d) && event.conditions2d.length
     ? event.conditions2d.map(item => ({
         condition: [
-          "always", "score", "health", "timer", "collision"
+          "always", "score", "health", "timer", "collision", "variable"
         ].includes(item.condition)
           ? item.condition
           : "always",
