@@ -10634,30 +10634,52 @@ function renderVariables2d() {
 
   const select = document.getElementById("manageVariableSelect2d");
   const list = document.getElementById("variablesList2d");
+  const eventSelect = document.getElementById("eventVariableSelect2d");
 
   if (!select || !list) return;
 
   const selectedValue = select.value;
+  const selectedEventValue = eventSelect ? eventSelect.value : "";
 
   select.innerHTML = "";
   list.innerHTML = "";
 
+  if (eventSelect) {
+    eventSelect.innerHTML = "";
+  }
+
   const names = Object.keys(gameVariables2d);
 
   if (names.length === 0) {
+
     select.innerHTML = '<option value="">कोई Variable नहीं</option>';
     list.textContent = "अभी कोई Variable नहीं है।";
+
+    if (eventSelect) {
+      eventSelect.innerHTML =
+        '<option value="">कोई Variable नहीं</option>';
+    }
+
     return;
   }
 
   names.forEach(name => {
 
+    // Manage Variables Select
     const option = document.createElement("option");
     option.value = name;
     option.textContent = name;
-
     select.appendChild(option);
 
+    // Events Editor Variable Select
+    if (eventSelect) {
+      const eventOption = document.createElement("option");
+      eventOption.value = name;
+      eventOption.textContent = name;
+      eventSelect.appendChild(eventOption);
+    }
+
+    // Variables की सूची
     const item = document.createElement("div");
 
     item.style.padding = "8px";
@@ -10673,7 +10695,12 @@ function renderVariables2d() {
   if (names.includes(selectedValue)) {
     select.value = selectedValue;
   }
-}
+
+  if (eventSelect && names.includes(selectedEventValue)) {
+    eventSelect.value = selectedEventValue;
+  }
+  }
+  
 
 
 // Variable बनाएँ
