@@ -12923,6 +12923,7 @@ events2d = Array.isArray(data.events)
         condition: event.condition || "always",
         operator: event.operator || ">=",
         value: Number(event.value) || 0,
+        variableName: String(event.variableName || ""),
         object: event.object,
         target: event.target
       }],
