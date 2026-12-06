@@ -10985,8 +10985,10 @@ function renderStagedConditions2d() {
     return `
       <div style="background:#24344f;padding:8px;margin:6px 0;border-radius:6px;">
         ${index + 1}. ${item.condition.toUpperCase()}
-        ${["score", "health", "timer"].includes(item.condition)
-          ? item.operator + " " + item.value
+        ${["score", "health", "timer", "variable"].includes(item.condition)
+          ? (item.condition === "variable"
+              ? (item.variableName || "Variable") + " "
+              : "") + item.operator + " " + item.value
           : ""}
         <button
           type="button"
