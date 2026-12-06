@@ -12916,6 +12916,7 @@ events2d = Array.isArray(data.events)
           : ">=",
 
         value: Number(item.value) || 0,
+        variableName: String(item.variableName || ""),
         object: String(item.object || event.object || "Player"),
         target: String(item.target || event.target || "")
       }))
