@@ -11034,17 +11034,33 @@ document.getElementById("stageCondition2d").onclick = () => {
     return;
   }
 
-  stagedConditions2d.push({
-    condition,
-    operator,
-    value,
-    variableName,
-    object: document.getElementById("eventObject2d").value,
-    target: document.getElementById("eventTarget2d").value
-  });
-
-  renderStagedConditions2d();
+  const newCondition = {
+  condition,
+  operator,
+  value,
+  variableName: condition === "variable" ? variableName : "",
+  object: document.getElementById("eventObject2d").value,
+  target: document.getElementById("eventTarget2d").value
 };
+
+// एक जैसी Condition दोबारा जोड़ने से रोकें
+const alreadyExists = stagedConditions2d.some(item =>
+  item.condition === newCondition.condition &&
+  item.operator === newCondition.operator &&
+  item.value === newCondition.value &&
+  item.variableName === newCondition.variableName &&
+  item.object === newCondition.object &&
+  item.target === newCondition.target
+);
+
+if (alreadyExists) {
+  alert("यह Condition पहले से जुड़ी हुई है।");
+  return;
+}
+
+stagedConditions2d.push(newCondition);
+
+renderStagedConditions2d();
   
 // ===== MULTIPLE CONDITIONS STAGING END =====
   
