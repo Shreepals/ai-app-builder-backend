@@ -12054,6 +12054,7 @@ events: events2d.map(event => ({
           : ">=",
 
         value: Number(item.value) || 0,
+        variableName: String(item.variableName || ""),
         object: String(item.object || event.object || "Player"),
         target: String(item.target || event.target || "")
       }))
