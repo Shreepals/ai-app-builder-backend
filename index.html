@@ -11015,7 +11015,6 @@ function renderStagedConditions2d() {
   });
 }
 
-
 document.getElementById("stageCondition2d").onclick = () => {
 
   const condition =
@@ -11024,10 +11023,18 @@ document.getElementById("stageCondition2d").onclick = () => {
   const operator =
     document.getElementById("eventConditionOperator2d").value;
 
+  const value =
+    Number(document.getElementById("eventConditionValue2d").value) || 0;
+
   const variableName =
     document.getElementById("eventVariableSelect2d").value;
 
-    stagedConditions2d.push({
+  if (condition === "variable" && !variableName) {
+    alert("पहले Game Variable चुनें।");
+    return;
+  }
+
+  stagedConditions2d.push({
     condition,
     operator,
     value,
@@ -11038,7 +11045,7 @@ document.getElementById("stageCondition2d").onclick = () => {
 
   renderStagedConditions2d();
 };
-
+  
 // ===== MULTIPLE CONDITIONS STAGING END =====
   
 // ===== MULTIPLE ACTIONS STAGING =====
