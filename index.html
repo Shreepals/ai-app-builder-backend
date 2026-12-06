@@ -10858,8 +10858,23 @@ function isSingleEventConditionMet2d(event, conditionData) {
   else if (condition === "health") {
     currentValue = Number(health2d) || 0;
   }
-  else if (condition === "timer") {
+    else if (condition === "timer") {
     currentValue = Number(gameTimerSeconds2d) || 0;
+  }
+  else if (condition === "variable") {
+
+    const variableName = conditionData.variableName;
+
+    if (!variableName ||
+        !Object.prototype.hasOwnProperty.call(gameVariables2d, variableName)) {
+      return false;
+    }
+
+    currentValue = Number(gameVariables2d[variableName]);
+
+    if (!Number.isFinite(currentValue)) {
+      return false;
+    }
   }
   else {
     return false;
