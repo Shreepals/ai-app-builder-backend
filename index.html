@@ -11143,16 +11143,47 @@ function renderStagedActions2d() {
 
   const list = document.getElementById("stagedActionsList2d");
 
-  if (stagedActions2d.length === 0) {
-    list.textContent = "अभी कोई अतिरिक्त Action नहीं जोड़ा।";
-    return;
-  }
+  const actionNames = {
+    setVariable: "Game Variable Set करें",
+    addVariable: "Game Variable में जोड़ें",
+    subtractVariable: "Game Variable घटाएँ",
+    hideObject: "Object छिपाएँ",
+    showObject: "Object दिखाएँ",
+    playCoinSound: "Coin Sound चलाएँ",
+    playHitSound: "Hit Sound चलाएँ",
+    playGameOverSound: "Game Over Sound चलाएँ",
+    pauseGame: "Game Pause करें",
+    resumeGame: "Game Resume करें"
+  };
 
-  list.innerHTML = stagedActions2d.map((action, index) => `
+  const advancedHTML = stagedAdvancedActions2d.map((item, index) => {
+
+    let details = actionNames[item.type] || item.type;
+
+    if (item.variableName) {
+      details += " — " + item.variableName + " = " + item.value;
+    }
+
+    if (item.objectType) {
+      details += " — " + item.objectType;
+    }
+
+    return `
+      <div style="background:#24344f;padding:8px;margin:6px 0;border-radius:6px;">
+        ${stagedActions2d.length + index + 1}. ${details}
+        <button type="button"
+          data-remove-advanced-action2d="${index}"
+          style="margin-left:8px;background:#dc3545;color:white;border:0;padding:5px 9px;border-radius:5px;">
+          हटाएँ
+        </button>
+      </div>
+    `;
+  }).join("");
+
+  const normalHTML = stagedActions2d.map((action, index) => `
     <div style="background:#24344f;padding:8px;margin:6px 0;border-radius:6px;">
       ${index + 1}. ${action}
-      <button
-        type="button"
+      <button type="button"
         data-remove-action2d="${index}"
         style="margin-left:8px;background:#dc3545;color:white;border:0;padding:5px 9px;border-radius:5px;">
         हटाएँ
@@ -11160,10 +11191,26 @@ function renderStagedActions2d() {
     </div>
   `).join("");
 
+  if (stagedActions2d.length === 0 &&
+      stagedAdvancedActions2d.length === 0) {
+    list.textContent = "अभी कोई अतिरिक्त Action नहीं जोड़ा।";
+    return;
+  }
+
+  list.innerHTML = normalHTML + advancedHTML;
+
   list.querySelectorAll("[data-remove-action2d]").forEach(button => {
     button.onclick = () => {
       const index = Number(button.dataset.removeAction2d);
       stagedActions2d.splice(index, 1);
+      renderStagedActions2d();
+    };
+  });
+
+  list.querySelectorAll("[data-remove-advanced-action2d]").forEach(button => {
+    button.onclick = () => {
+      const index = Number(button.dataset.removeAdvancedAction2d);
+      stagedAdvancedActions2d.splice(index, 1);
       renderStagedActions2d();
     };
   });
@@ -11173,8 +11220,52 @@ document.getElementById("stageAction2d").onclick = () => {
 
   const action = document.getElementById("eventAction2d").value;
 
-  if (!stagedActions2d.includes(action)) {
-    stagedActions2d.push(action);
+  const advancedTypes = [
+    "setVariable",
+    "addVariable",
+    "subtractVariable",
+    "hideObject",
+    "showObject",
+    "playCoinSound",
+    "playHitSound",
+    "playGameOverSound",
+    "pauseGame",
+    "resumeGame"
+  ];
+
+  if (advancedTypes.includes(action)) {
+
+    const variableName =
+      document.getElementById("advancedActionVariable2d").value;
+
+    const value =
+      Number(document.getElementById("advancedActionValue2d").value);
+
+    const objectType =
+      document.getElementById("advancedActionObject2d").value;
+
+    if (
+      ["setVariable", "addVariable", "subtractVariable"].includes(action) &&
+      !variableName
+    ) {
+      alert("पहले Game Variable चुनें।");
+      return;
+    }
+
+    const advancedAction = {
+      type: action,
+      variableName,
+      value,
+      objectType
+    };
+
+    stagedAdvancedActions2d.push(advancedAction);
+
+  } else {
+
+    if (!stagedActions2d.includes(action)) {
+      stagedActions2d.push(action);
+    }
   }
 
   renderStagedActions2d();
