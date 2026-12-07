@@ -11232,6 +11232,78 @@ function renderEventsList2d() {
     };
 
   });
+  
+    // ===== EDIT EVENT BUTTON =====
+
+  list.querySelectorAll("[data-edit-event2d]").forEach(button => {
+
+    button.onclick = () => {
+
+      const index = Number(button.dataset.editEvent2d);
+      const event = events2d[index];
+
+      if (!event) return;
+
+      editingEventIndex2d = index;
+
+      // पुराने Event की मुख्य जानकारी वापस भरें
+      document.getElementById("eventObject2d").value =
+        event.object || "";
+
+      document.getElementById("eventTarget2d").value =
+        event.target || "";
+
+      document.getElementById("eventAction2d").value =
+        event.action || "";
+
+      // पुरानी Conditions वापस भरें
+      const conditions = Array.isArray(event.conditions2d)
+        ? event.conditions2d
+        : [event];
+
+      const firstCondition = conditions[0] || {};
+
+      document.getElementById("eventCondition2d").value =
+        firstCondition.condition || "always";
+
+      document.getElementById("eventConditionOperator2d").value =
+        firstCondition.operator || ">=";
+
+      document.getElementById("eventConditionValue2d").value =
+        firstCondition.value ?? 0;
+
+      document.getElementById("eventVariableSelect2d").value =
+        firstCondition.variableName || "";
+
+      document.getElementById("eventConditionLogic2d").value =
+        event.conditionLogic2d || "AND";
+
+      // अतिरिक्त Conditions और Actions वापस भरें
+      stagedConditions2d = conditions.slice(1);
+
+      stagedActions2d = Array.isArray(event.actions2d)
+        ? event.actions2d.slice(1)
+        : [];
+
+      renderStagedConditions2d();
+      renderStagedActions2d();
+
+      // Add बटन को Update मोड में बदलें
+      document.getElementById("addEvent2d").textContent =
+        "Update Event";
+
+      const cancelButton =
+        document.getElementById("cancelEventEdit2d");
+
+      if (cancelButton) {
+        cancelButton.style.display = "inline-block";
+      }
+
+      document.getElementById("eventStatus2d").textContent =
+        "Event Edit Mode में खुल गया है।";
+    };
+
+  });
   }
                                          
 // ===== ADD EVENT =====
