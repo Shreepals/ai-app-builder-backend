@@ -10962,7 +10962,67 @@ function isSingleEventConditionMet2d(event, conditionData) {
     default: return false;
   }
 }
+  
+function runAdvancedActions2d(event) {
 
+  if (!Array.isArray(event.advancedActions2d)) return;
+
+  event.advancedActions2d.forEach(action => {
+
+    switch (action.type) {
+
+      case "setVariable":
+        gameVariables2d[action.variableName] = Number(action.value) || 0;
+        renderVariables2d();
+        break;
+
+      case "addVariable":
+        gameVariables2d[action.variableName] =
+          (Number(gameVariables2d[action.variableName]) || 0) +
+          (Number(action.value) || 0);
+        renderVariables2d();
+        break;
+
+      case "subtractVariable":
+        gameVariables2d[action.variableName] =
+          (Number(gameVariables2d[action.variableName]) || 0) -
+          (Number(action.value) || 0);
+        renderVariables2d();
+        break;
+
+      case "hideObject":
+      case "showObject":
+        objects2d
+          .filter(obj => obj.dataset.type === action.objectType)
+          .forEach(obj => {
+            obj.style.display =
+              action.type === "hideObject" ? "none" : "";
+          });
+        break;
+
+      case "playCoinSound":
+        playAudio2d("coin");
+        break;
+
+      case "playHitSound":
+        playAudio2d("hit");
+        break;
+
+      case "playGameOverSound":
+        playAudio2d("gameover");
+        break;
+
+      case "pauseGame":
+        gamePaused2d = true;
+        break;
+
+      case "resumeGame":
+        gamePaused2d = false;
+        break;
+    }
+
+  });
+  }
 
 function isEventConditionMet2d(event) {
 
