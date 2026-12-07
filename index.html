@@ -11137,6 +11137,7 @@ renderStagedConditions2d();
 // ===== MULTIPLE ACTIONS STAGING =====
 
 let stagedActions2d = [];
+stagedAdvancedActions2d = [];  
 let stagedAdvancedActions2d = [];  
 
 function renderStagedActions2d() {
@@ -11540,6 +11541,7 @@ document.getElementById("addEvent2d").onclick = () => {
     conditionLogic2d:
       document.getElementById("eventConditionLogic2d").value,
     actions2d: [action, ...stagedActions2d],
+    advancedActions2d: [...stagedAdvancedActions2d],
     name: object + " → " + target + " → " +
       (actionNames[action] || action)
   };
