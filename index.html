@@ -11600,6 +11600,8 @@ document.getElementById("addEvent2d").onclick = () => {
 
 let score2d = 0;
 let eventRunner2d = null;
+// Advanced Events की Trigger Memory
+let advancedEventTriggerState2d = new WeakMap();  
 // ===== GAME PAUSE SYSTEM =====
 
 let gamePaused2d = false;  
