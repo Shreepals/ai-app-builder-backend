@@ -13268,7 +13268,16 @@ events2d = Array.isArray(data.events)
         ["touchCoin", "touchEnemy", "touchExit", "moveRight", "moveLeft"]
           .includes(actionName)
       )
-    : [event.action],      
+    : [event.action], 
+  
+advancedActions2d: Array.isArray(event.advancedActions2d)
+  ? event.advancedActions2d.map(item => ({
+      type: item.type,
+      variableName: item.variableName || "",
+      value: Number(item.value) || 0,
+      objectType: item.objectType || ""
+    }))
+  : [],        
 
   name: String(
     event.name || (event.object + " → " + event.action)
