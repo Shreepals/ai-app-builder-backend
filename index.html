@@ -11305,6 +11305,29 @@ function renderEventsList2d() {
 
   });
   }
+  
+ // ===== CANCEL EVENT EDIT =====
+
+document.getElementById("cancelEventEdit2d").onclick = () => {
+
+  editingEventIndex2d = -1;
+
+  stagedActions2d = [];
+  stagedConditions2d = [];
+
+  renderStagedActions2d();
+  renderStagedConditions2d();
+
+  document.getElementById("addEvent2d").textContent =
+    "Add Event";
+
+  document.getElementById("cancelEventEdit2d").style.display =
+    "none";
+
+  document.getElementById("eventStatus2d").textContent =
+    "Event Edit Cancel कर दिया गया।";
+
+}; 
                                          
 // ===== ADD / UPDATE EVENT =====
 
