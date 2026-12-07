@@ -11446,6 +11446,10 @@ function renderEventsList2d() {
       stagedActions2d = Array.isArray(event.actions2d)
         ? event.actions2d.slice(1)
         : [];
+                      
+      stagedAdvancedActions2d = Array.isArray(event.advancedActions2d)
+        ? event.advancedActions2d.map(item => ({ ...item }))
+        : [];
 
       renderStagedConditions2d();
       renderStagedActions2d();
