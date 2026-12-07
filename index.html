@@ -10702,6 +10702,22 @@ function renderVariables2d() {
   }
 
   const names = Object.keys(gameVariables2d);
+  
+// Advanced Actions के लिए Variables की सूची
+const advancedActionSelect2d =
+  document.getElementById("advancedActionVariable2d");
+
+if (advancedActionSelect2d) {
+  advancedActionSelect2d.innerHTML =
+    '<option value="">Variable चुनें</option>';
+
+  names.forEach(name => {
+    const option = document.createElement("option");
+    option.value = name;
+    option.textContent = name;
+    advancedActionSelect2d.appendChild(option);
+  });
+  }
 
   if (names.length === 0) {
 
