@@ -11306,7 +11306,7 @@ function renderEventsList2d() {
   });
   }
                                          
-// ===== ADD EVENT =====
+// ===== ADD / UPDATE EVENT =====
 
 document.getElementById("addEvent2d").onclick = () => {
 
@@ -11316,12 +11316,13 @@ document.getElementById("addEvent2d").onclick = () => {
   const condition = document.getElementById("eventCondition2d").value;
   const operator = document.getElementById("eventConditionOperator2d").value;
   const value = Number(document.getElementById("eventConditionValue2d").value) || 0;
-  const variableName =
-  document.getElementById("eventVariableSelect2d").value;
 
-if (condition === "variable" && !variableName) {
-  alert("पहले Game Variable चुनें।");
-  return;
+  const variableName =
+    document.getElementById("eventVariableSelect2d").value;
+
+  if (condition === "variable" && !variableName) {
+    alert("पहले Game Variable चुनें।");
+    return;
   }
 
   const actionNames = {
@@ -11333,18 +11334,18 @@ if (condition === "variable" && !variableName) {
   };
 
   const conditions2d = [
-  {
-    condition,
-    operator,
-    value,
-    variableName,
-    object,
-    target
-  },
-  ...stagedConditions2d
-];
+    {
+      condition,
+      operator,
+      value,
+      variableName,
+      object,
+      target
+    },
+    ...stagedConditions2d
+  ];
 
-  events2d.push({ 
+  const eventData = {
     object,
     target,
     action,
@@ -11355,20 +11356,51 @@ if (condition === "variable" && !variableName) {
     conditionLogic2d:
       document.getElementById("eventConditionLogic2d").value,
     actions2d: [action, ...stagedActions2d],
-    name: object + " → " + target + " → " + actionNames[action]
-  });
-      
-  stagedActions2d = [];
-  renderStagedActions2d();
+    name: object + " → " + target + " → " +
+      (actionNames[action] || action)
+  };
 
+  // Edit Mode में पुराना Event Update करें
+  if (editingEventIndex2d >= 0) {
+
+    events2d[editingEventIndex2d] = eventData;
+
+    document.getElementById("eventStatus2d").textContent =
+      "Event सफलतापूर्वक Update हो गया।";
+
+  } else {
+
+    // नया Event जोड़ें
+    events2d.push(eventData);
+
+    document.getElementById("eventStatus2d").textContent =
+      "Event सफलतापूर्वक जोड़ दिया गया।";
+  }
+
+  // Edit Mode बंद करें
+  editingEventIndex2d = -1;
+
+  // अतिरिक्त Conditions और Actions खाली करें
+  stagedActions2d = [];
   stagedConditions2d = [];
+
+  renderStagedActions2d();
   renderStagedConditions2d();
+
+  // बटन वापस Add Event करें
+  document.getElementById("addEvent2d").textContent =
+    "Add Event";
+
+  const cancelButton =
+    document.getElementById("cancelEventEdit2d");
+
+  if (cancelButton) {
+    cancelButton.style.display = "none";
+  }
 
   renderEventsList2d();
   saveCurrentLevel2d();
 
-  document.getElementById("eventStatus2d").textContent =
-    "Event सफलतापूर्वक जोड़ दिया गया।";
 };
 
 // ===== END VISUAL EVENTS EDITOR =====
