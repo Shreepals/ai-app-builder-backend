@@ -11872,14 +11872,16 @@ if (events2d.length === 0) {
   return;
   }
 
-  const player = objects2d.find(obj =>
+    let player = objects2d.find(obj =>
     obj.dataset.type === "Player"
   );
 
   if (!player) {
-    document.getElementById("eventStatus2d").textContent =
-      "पहले Scene में Player जोड़ें।";
-    return;
+    player = world2d.querySelector('[data-type="Player"]');
+
+    if (player) {
+      objects2d.push(player);
+    }
   }
 
   score2d = 0;
