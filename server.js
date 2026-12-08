@@ -63,6 +63,113 @@ function isCompleteHtml(html) {
   );
 }
 
+function sanitizeScene2d(scene, appName = "AI Game") {
+  if (!scene || typeof scene !== "object") {
+    return null;
+  }
+
+  const allowedTypes = [
+    "Player",
+    "Enemy",
+    "Platform",
+    "Coin",
+    "Exit",
+    "Wall"
+  ];
+
+  const defaultLayers = [
+    "Background",
+    "Gameplay",
+    "Foreground",
+    "UI"
+  ];
+
+  const layers = Array.isArray(scene.layers)
+    ? [...new Set(
+        scene.layers
+          .filter(layer =>
+            typeof layer === "string" &&
+            layer.trim().length > 0
+          )
+          .map(layer => layer.trim().slice(0, 40))
+      )].slice(0, 10)
+    : defaultLayers;
+
+  const safeLayers = layers.length
+    ? layers
+    : defaultLayers;
+
+  const objects = Array.isArray(scene.objects)
+    ? scene.objects
+        .filter(item =>
+          item &&
+          allowedTypes.includes(item.type)
+        )
+        .slice(0, 150)
+        .map(item => {
+          const number = (value, fallback, min, max) => {
+            const n = Number(value);
+            return Number.isFinite(n)
+              ? Math.max(min, Math.min(max, n))
+              : fallback;
+          };
+
+          const layer = safeLayers.includes(item.layer)
+            ? item.layer
+            : "Gameplay";
+
+          const background =
+            typeof item.background === "string" &&
+            /^#[0-9a-f]{3,8}$/i.test(item.background)
+              ? item.background
+              : "#5577aa";
+
+          return {
+            type: item.type,
+            emoji: String(item.emoji || "").slice(0, 8),
+            name: String(item.name || item.type).slice(0, 60),
+            layer,
+            left: number(item.left, 100, 0, 100000) + "px",
+            top: number(item.top, 100, 0, 100000) + "px",
+            width: number(item.width, 40, 10, 2000) + "px",
+            height: number(item.height, 40, 10, 2000) + "px",
+            background
+          };
+        })
+    : [];
+
+  const tiles = Array.isArray(scene.tiles)
+    ? scene.tiles
+        .filter(tile =>
+          tile &&
+          ["grass", "sand", "water", "stone"].includes(tile.type)
+        )
+        .slice(0, 3000)
+        .map(tile => ({
+          x: Math.max(0, Math.min(100000, Number(tile.x) || 0)),
+          y: Math.max(0, Math.min(100000, Number(tile.y) || 0)),
+          type: tile.type,
+          layer: safeLayers.includes(tile.layer)
+            ? tile.layer
+            : "Gameplay"
+        }))
+    : [];
+
+  return {
+    name: String(scene.name || appName).slice(0, 80),
+    objects,
+    tiles,
+    events: [],
+    layers: safeLayers,
+    currentLayer: safeLayers.includes(scene.currentLayer)
+      ? scene.currentLayer
+      : "Gameplay",
+    hiddenLayers: [],
+    lockedLayers: [],
+    layerOpacities: {}
+  };
+}
+                         
 function isGameIdea(idea) {
   return /\b(game|gaming|3d|2d|racing|car race|football|soccer|cricket|shooting|shooter|runner|platformer|basketball|bike race|driving|fight|fighting|adventure|arcade|गेम|खेल|रेसिंग|क्रिकेट|फुटबॉल)\b/i.test(
     String(idea || "")
