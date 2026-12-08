@@ -751,6 +751,13 @@ app.post("/api/generate", async (req, res) => {
         Array.isArray(generated.scene3d)
           ? generated.scene3d
           : []
+      
+     ,
+     scene2d:
+       actualEngine === "phaser"
+         ? sanitizeScene2d(generated.scene2d, appName)
+         : null
+      
     });
   } catch (error) {
     console.error("Generate error:", error);
