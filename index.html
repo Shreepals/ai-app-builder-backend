@@ -11866,21 +11866,11 @@ const hasExit2d = objects2d.some(obj =>
   obj.dataset.type === "Exit"
 );
 
-if (
-  !hasCoinEvent &&
-  !hasEnemyEvent &&
-  !hasExitEvent &&
-  !hasMoveRightEvent &&
-  !hasMoveLeftEvent &&
-  !events2d.some(event =>
-    Array.isArray(event.advancedActions2d) &&
-    event.advancedActions2d.length > 0
-  )
-) {
+if (events2d.length === 0) {
   document.getElementById("eventStatus2d").textContent =
-    "पहले Scene में Exit / Goal जोड़ें।";
+    "पहले कम से कम एक Event जोड़ें।";
   return;
-}
+  }
 
   const player = objects2d.find(obj =>
     obj.dataset.type === "Player"
