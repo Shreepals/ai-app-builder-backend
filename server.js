@@ -155,7 +155,7 @@ function sanitizeScene2d(scene, appName = "AI Game") {
           type: tile.type,
           layer: safeLayers.includes(tile.layer)
             ? tile.layer
-            : "Gameplay"
+            : fallbackLayer
         }))
     : [];
 
@@ -167,7 +167,7 @@ function sanitizeScene2d(scene, appName = "AI Game") {
     layers: safeLayers,
     currentLayer: safeLayers.includes(scene.currentLayer)
       ? scene.currentLayer
-      : "Gameplay",
+      : fallbackLayer,
     hiddenLayers: [],
     lockedLayers: [],
     layerOpacities: {}
