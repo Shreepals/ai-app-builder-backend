@@ -98,6 +98,10 @@ function sanitizeScene2d(scene, appName = "AI Game") {
   const safeLayers = layers.length
     ? layers
     : defaultLayers;
+  
+  const fallbackLayer = safeLayers.includes("Gameplay")
+    ? "Gameplay"
+    : safeLayers[0];
 
   const objects = Array.isArray(scene.objects)
     ? scene.objects
@@ -116,7 +120,7 @@ function sanitizeScene2d(scene, appName = "AI Game") {
 
           const layer = safeLayers.includes(item.layer)
             ? item.layer
-            : "Gameplay";
+            : fallbackLayer;
 
           const background =
             typeof item.background === "string" &&
