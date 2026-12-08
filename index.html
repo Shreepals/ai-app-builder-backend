@@ -11986,6 +11986,24 @@ enemyHealthDisplay2d = null;
   eventRunner2d = setInterval(() => {
   if (gamePaused2d) return;  
     
+  // ===== ADVANCED EVENTS RUNTIME =====
+
+  events2d.forEach(event => {
+
+  const conditionMet = isEventConditionMet2d(event);
+  const wasTriggered =
+    advancedEventTriggerState2d.get(event) || false;
+
+  if (conditionMet && !wasTriggered) {
+    runAdvancedActions2d(event);
+  }
+
+  advancedEventTriggerState2d.set(event, conditionMet);
+
+});
+
+// ===== ADVANCED EVENTS RUNTIME END =====  
+                           
  // ===== EVENT PLAYER MOVEMENT =====
 
 movement2d.right = events2d.some(event =>
