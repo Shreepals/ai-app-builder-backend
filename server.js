@@ -240,6 +240,23 @@ For Phaser 2D games:
 - Return scene3d as an empty array.
 `}
 
+- Also return a scene2d object for the existing 2D Editor.
+- scene2d must contain:
+  name, objects, tiles, events, layers, currentLayer.
+- Each object must contain:
+  type, emoji, name, layer, left, top, width, height, background.
+- Allowed object types:
+  Player, Enemy, Platform, Coin, Exit, Wall.
+- Use pixel strings for left, top, width and height, for example "120px".
+- Use only these tile types:
+  grass, sand, water, stone.
+- Tile x and y must be numeric pixel positions.
+- Use layers:
+  Background, Gameplay, Foreground, UI.
+- Put the Player object first.
+- Create a complete initial game scene with suitable objects and tiles.
+- Return events as an empty array for this first integration step.
+
 For non-game apps, return an empty scene3d array.
 
 ==================================================
