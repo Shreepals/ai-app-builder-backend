@@ -2347,53 +2347,19 @@ $("previewFrame").srcdoc=currentApp.html;
 status("previewInfo","Preview: "+currentApp.appName);
 }
 
-$("generateForm").addEventListener("submit",async event=>{
-event.preventDefault();
-const btn=$("generateBtn");btn.disabled=true;
-status("generateStatus","AI आपका ऐप बना रहा है। कृपया प्रतीक्षा करें…");
-const appName=$("appName").value.trim();
-const idea=$("idea").value.trim();
-const theme=$("theme").value;
-const engine=document.querySelector('input[name="engine"]:checked')?.value||"auto";
-try{
-const data=await request("/api/generate",{appName,idea,theme,engine});
-const html=extractHtml(data);
-if(!html||!html.includes("<"))throw new Error("AI ने पूरा HTML ऐप नहीं लौटाया।");
-currentApp={id:Date.now().toString(),appName:data.appName||appName,idea,theme,engine,html,summary:data.summary||"",features:data.features||[],scene3d:Array.isArray(data.scene3d)?data.scene3d:[],createdAt:new Date().toISOString()};
-projects.unshift(currentApp);
-saveProjects();
-renderPreview();
-
-if(Array.isArray(data.scene3d) && data.scene3d.length > 0){
-  console.log("AI SCENE DATA:", data.scene3d);
-  await loadSceneData3d(data.scene3d);
-  status("generateStatus","AI ने 3D गेम और Scene बना दिया!");
-  navigate("editor3d");
-}else{
-  status("generateStatus","ऐप बन गया! Preview पेज खोलकर देखें।");
-  navigate("preview");
-}
-}catch(error){status("generateStatus","ऐप नहीं बना: "+error.message)}
-finally{btn.disabled=false}
-});
-
 $("generateForm").addEventListener("submit", async event => {
   event.preventDefault();
 
   const btn = $("generateBtn");
   btn.disabled = true;
 
-  status(
-    "generateStatus",
-    "AI आपका ऐप बना रहा है। कृपया प्रतीक्षा करें…"
-  );
+  status("generateStatus", "AI आपका गेम बना रहा है। कृपया प्रतीक्षा करें…");
 
   const appName = $("appName").value.trim();
   const idea = $("idea").value.trim();
   const theme = $("theme").value;
   const engine =
-    document.querySelector('input[name="engine"]:checked')?.value ||
-    "auto";
+    document.querySelector('input[name="engine"]:checked')?.value || "auto";
 
   try {
     const data = await request("/api/generate", {
@@ -2404,9 +2370,14 @@ $("generateForm").addEventListener("submit", async event => {
     });
 
     const html = extractHtml(data);
+    const scene2d = data.scene2d;
 
-    if (!html || !html.includes("<")) {
-      throw new Error("AI ने पूरा HTML ऐप नहीं लौटाया।");
+    // 2D Scene मौजूद है तो HTML अनिवार्य नहीं
+    if (
+      (!html || !html.includes("<")) &&
+      !(scene2d && Array.isArray(scene2d.objects))
+    ) {
+      throw new Error("AI ने HTML या 2D Scene डेटा नहीं लौटाया।");
     }
 
     currentApp = {
@@ -2415,136 +2386,171 @@ $("generateForm").addEventListener("submit", async event => {
       idea,
       theme,
       engine,
-      html,
+      html: html || "",
       summary: data.summary || "",
       features: data.features || [],
-      scene3d: Array.isArray(data.scene3d)
-        ? data.scene3d
-        : [],
-      scene2d: data.scene2d || null,
+      scene2d: scene2d || null,
+      scene3d: Array.isArray(data.scene3d) ? data.scene3d : [],
       createdAt: new Date().toISOString()
     };
 
     projects.unshift(currentApp);
     saveProjects();
-    renderPreview();
 
-    // ===== AI 3D SCENE =====
-
+    // ===== AI 2D SCENE IMPORT =====
     if (
-      Array.isArray(data.scene3d) &&
-      data.scene3d.length > 0
+      (engine === "phaser" || data.engine === "phaser") &&
+      scene2d &&
+      Array.isArray(scene2d.objects)
     ) {
-      console.log("AI SCENE DATA:", data.scene3d);
-
-      await loadSceneData3d(data.scene3d);
-
-      status(
-        "generateStatus",
-        "AI ने 3D गेम और Scene बना दिया!"
-      );
-
-      navigate("editor3d");
-    }
-
-    // ===== AI 2D SCENE =====
-
-    else if (
-      data.scene2d &&
-      typeof data.scene2d === "object" &&
-      !Array.isArray(data.scene2d)
-    ) {
-      const sceneData = data.scene2d;
+      status("generateStatus", "AI का 2D Scene Editor में Import हो रहा है…");
 
       await window.gameStorageMigrationReady2d;
 
-      const scenes = getAllScenes2d();
-
-      const baseName = String(
-        sceneData.name || currentApp.appName || "AI Scene"
-      ).trim() || "AI Scene";
-
-      let sceneName = baseName;
-      let suffix = 2;
-
-      // पहले से मौजूद Scene को Replace नहीं करेंगे
-      while (
-        Object.prototype.hasOwnProperty.call(
-          scenes,
-          sceneName
-        )
-      ) {
-        sceneName = baseName + " (" + suffix + ")";
-        suffix++;
-      }
-
-      // AI Scene को मौजूदा Scene Manager में जोड़ें
-      scenes[sceneName] = {
-        ...sceneData,
-        name: sceneName,
-        objects: Array.isArray(sceneData.objects)
-          ? sceneData.objects
-          : [],
-        tiles: Array.isArray(sceneData.tiles)
-          ? sceneData.tiles
-          : [],
-        events: Array.isArray(sceneData.events)
-          ? sceneData.events
-          : [],
-        layers: Array.isArray(sceneData.layers) &&
-          sceneData.layers.length
-            ? sceneData.layers
-            : ["Background", "Gameplay", "Foreground", "UI"]
-      };
-
-      // मौजूदा IndexedDB Save Queue से Save करें
-      await saveScenesToIndexedDB2d(scenes);
-
-      // उसी मौजूदा Editor में Scene खोलें
-      openLevel2d(sceneName);
-
-      updateSceneList2d();
-
-      document.getElementById("sceneList2d").value =
-        sceneName;
-
-      // Editor के मौजूदा Save System से भी सुरक्षित करें
+      // पहले वर्तमान Scene सुरक्षित करें
       await saveCurrentLevel2d();
 
+      const scenes = getAllScenes2d();
+
+      // नया और अलग Scene नाम बनाएँ
+      const baseName =
+        String(scene2d.name || appName || "AI Game Scene").trim();
+
+      let sceneName = baseName;
+      let count = 2;
+
+      while (scenes[sceneName]) {
+        sceneName = baseName + " " + count;
+        count++;
+      }
+
+      const allowedTypes = [
+        "Player",
+        "Enemy",
+        "Platform",
+        "Coin",
+        "Exit",
+        "Wall"
+      ];
+
+      const validLayers =
+        Array.isArray(scene2d.layers) && scene2d.layers.length
+          ? scene2d.layers
+          : ["Background", "Gameplay", "Foreground", "UI"];
+
+      const importedObjects = scene2d.objects
+        .filter(item =>
+          item && allowedTypes.includes(item.type)
+        )
+        .map(item => ({
+          type: item.type,
+          emoji: String(item.emoji || "🟩"),
+          name: String(item.name || item.type),
+          layer: validLayers.includes(item.layer)
+            ? item.layer
+            : "Gameplay",
+          left: typeof item.left === "number"
+            ? item.left + "px"
+            : String(item.left || "0px"),
+          top: typeof item.top === "number"
+            ? item.top + "px"
+            : String(item.top || "0px"),
+          width: typeof item.width === "number"
+            ? item.width + "px"
+            : String(item.width || "40px"),
+          height: typeof item.height === "number"
+            ? item.height + "px"
+            : String(item.height || "40px"),
+          background: String(item.background || "")
+        }));
+
+      const allowedTiles = ["grass", "sand", "water", "stone"];
+
+      const importedTiles = (Array.isArray(scene2d.tiles)
+        ? scene2d.tiles
+        : []
+      )
+        .filter(tile =>
+          tile &&
+          allowedTiles.includes(tile.type) &&
+          Number.isFinite(Number(tile.x)) &&
+          Number.isFinite(Number(tile.y))
+        )
+        .map(tile => ({
+          x: Number(tile.x),
+          y: Number(tile.y),
+          type: tile.type,
+          layer: validLayers.includes(tile.layer)
+            ? tile.layer
+            : "Gameplay"
+        }));
+
+      scenes[sceneName] = {
+        name: sceneName,
+        objects: importedObjects,
+        tiles: importedTiles,
+        events: Array.isArray(scene2d.events)
+          ? scene2d.events
+          : [],
+        layers: validLayers,
+        currentLayer: validLayers.includes(scene2d.currentLayer)
+          ? scene2d.currentLayer
+          : "Gameplay",
+        hiddenLayers: Array.isArray(scene2d.hiddenLayers)
+          ? scene2d.hiddenLayers
+          : [],
+        lockedLayers: Array.isArray(scene2d.lockedLayers)
+          ? scene2d.lockedLayers
+          : [],
+        layerOpacities: scene2d.layerOpacities || {}
+      };
+
+      await saveScenesToIndexedDB2d(scenes);
+
+      openLevel2d(sceneName);
       updateSceneList2d();
 
+      document.getElementById("sceneList2d").value = sceneName;
+
       document.getElementById("sceneManagerStatus2d").textContent =
-        "AI का Scene खुल गया: " + sceneName;
+        "AI Scene सफलतापूर्वक Import हो गया।";
 
       status(
         "generateStatus",
-        "AI ने 2D गेम बनाया और Scene Editor में खोल दिया!"
+        "AI का 2D Game Scene Editor में Import हो गया!"
       );
 
       navigate("editor2d");
     }
 
+    // ===== AI 3D SCENE =====
+    else if (
+      Array.isArray(data.scene3d) &&
+      data.scene3d.length > 0
+    ) {
+      await loadSceneData3d(data.scene3d);
+
+      status("generateStatus", "AI ने 3D गेम और Scene बना दिया!");
+      navigate("editor3d");
+    }
+
     // ===== NORMAL APP PREVIEW =====
-
     else {
-      status(
-        "generateStatus",
-        "ऐप बन गया! Preview पेज खोलकर देखें।"
-      );
+      renderPreview();
 
+      status("generateStatus", "ऐप बन गया! Preview पेज खोलकर देखें।");
       navigate("preview");
     }
 
   } catch (error) {
-    status(
-      "generateStatus",
-      "ऐप नहीं बना: " + error.message
-    );
+    console.error("AI Generate Error:", error);
+    status("generateStatus", "ऐप नहीं बना: " + error.message);
+
   } finally {
     btn.disabled = false;
   }
 });
-  
+    
 $("editBtn").addEventListener("click",async()=>{
 if(!currentApp){status("editStatus","पहले ऐप बनाएँ या Projects से खोलें।");return}
 const instruction=$("editInstruction").value.trim();
