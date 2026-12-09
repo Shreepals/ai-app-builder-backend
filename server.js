@@ -601,7 +601,19 @@ CONTROL DESIGN:
 - Do not create decorative or non-functional buttons.
 - Choose button names according to the game mechanics.
 - Do not add irrelevant buttons.
-
+VISUAL BUTTON DESIGN:
+- Use premium gaming-style buttons.
+- LEFT and RIGHT buttons should use a blue color theme.
+- JUMP button should use a bright green or orange theme.
+- Add a subtle outer glow and soft shadow.
+- Use bold, clearly readable button labels.
+- Add a small suitable icon with each label.
+- Add smooth press animation using transform: scale(0.92).
+- Change button brightness while pressed.
+- Add a smooth transition when released.
+- Keep buttons visible against the game background.
+- Use rounded rectangular or circular button shapes.
+- Do not change the existing game movement speed or actions.
 
 Do not make every game a car racing game.
 
