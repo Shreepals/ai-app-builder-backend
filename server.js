@@ -528,6 +528,81 @@ resources, upgrades and progression.
 For other genres, infer mechanics from the idea itself.
 For games combining genres, combine suitable mechanics.
 
+==================================================
+GAME-SPECIFIC MOBILE CONTROL BUTTONS
+==================================================
+
+For every generated game, create visible mobile touch
+buttons based on the actual game genre and mechanics.
+
+Do not use the same buttons for every game.
+
+Examples:
+
+PLATFORMER / ADVENTURE:
+- LEFT
+- RIGHT
+- JUMP
+- ATTACK when needed
+
+SHOOTING:
+- MOVE
+- AIM
+- FIRE
+- RELOAD
+- JUMP when needed
+
+RACING:
+- LEFT
+- RIGHT
+- ACCELERATE
+- BRAKE
+
+FOOTBALL:
+- MOVE
+- PASS
+- SHOOT
+- SPRINT
+
+CRICKET:
+- LEFT
+- RIGHT
+- SHOT
+- RUN
+
+FIGHTING:
+- LEFT
+- RIGHT
+- PUNCH
+- KICK
+- BLOCK
+
+SURVIVAL:
+- MOVE
+- JUMP
+- ATTACK
+- INTERACT
+
+PUZZLE:
+- Use buttons relevant to the actual puzzle.
+
+CONTROL DESIGN:
+- Write a clear visible name on every button.
+- Use attractive colored buttons with suitable icons.
+- Make buttons large enough for mobile touch.
+- Place controls without covering important gameplay.
+- Use responsive positioning for portrait and landscape.
+- Support holding movement buttons continuously.
+- Support pointerdown, pointerup, pointercancel
+  and pointerleave events.
+- Prevent page scrolling while touching controls.
+- Keep keyboard controls working on desktop.
+- Every button must operate its actual game action.
+- Do not create decorative or non-functional buttons.
+- Choose button names according to the game mechanics.
+- Do not add irrelevant buttons.
+
+
 Do not make every game a car racing game.
 
 ==================================================
