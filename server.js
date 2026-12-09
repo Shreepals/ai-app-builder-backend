@@ -277,6 +277,24 @@ For Phaser 2D games:
 - Create a genuine playable 2D game.
 - Use HTML Canvas or DOM.
 - Implement 2D movement, collision and game mechanics.
+- Every 2D game MUST include visible mobile touch controls
+  inside the generated HTML game preview.
+- Add three large on-screen buttons:
+  LEFT, RIGHT and JUMP.
+- Place LEFT and RIGHT at the bottom-left of the game.
+- Place JUMP at the bottom-right of the game.
+- Keep controls visible on mobile screens.
+- Hold LEFT or RIGHT to keep moving the player.
+- Press JUMP to make the player jump.
+- Use pointerdown and pointerup events.
+- Also handle pointercancel and pointerleave.
+- Prevent touch controls from scrolling the page.
+- Use touch-action: none on control buttons.
+- Keep keyboard controls working on desktop:
+  ArrowLeft, ArrowRight and Space.
+- Make controls responsive and easy to use on Android.
+- Do not show controls outside the game preview.
+- Ensure touch controls actually operate the game character.
 - Do not create any 3D objects.
 - Return scene3d as an empty array.
 - Also return a scene2d object for the existing 2D Editor.
