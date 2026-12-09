@@ -602,7 +602,7 @@ async function callGemini(prompt) {
       generationConfig: {
         responseMimeType: "application/json",
         temperature: 0.35,
-        maxOutputTokens: 16000
+        maxOutputTokens: 32768
       }
     })
   });
