@@ -222,6 +222,43 @@ ${isGame ? "GAME" : "APP OR WEBSITE"}
 REQUESTED ENGINE:
 ${chosenEngine}
 
+==================================================
+REQUIRED JSON OUTPUT FORMAT
+==================================================
+
+Return ONLY valid JSON with ALL these fields:
+
+{
+  "appName": "string",
+  "summary": "string",
+  "features": ["string"],
+  "engine": "phaser",
+  "html": "<!DOCTYPE html>...complete HTML...</html>",
+  "scene3d": [],
+  "scene2d": {
+    "name": "Game Scene",
+    "objects": [],
+    "tiles": [],
+    "events": [],
+    "layers": [
+      "Background",
+      "Gameplay",
+      "Foreground",
+      "UI"
+    ],
+    "currentLayer": "Gameplay"
+  }
+}
+
+IMPORTANT:
+- The html field is REQUIRED and must never be omitted.
+- Always return a complete playable HTML game.
+- For Phaser, scene3d must be an empty array.
+- For Phaser, scene2d must contain the generated 2D scene.
+- Never return only scene2d or scene3d.
+- Return all fields in the same JSON response.
+- Escape all HTML characters correctly for JSON.
+
 ${chosenEngine === "threejs" ? `
 For every 3D game, scene3d must contain
 the actual 3D game objects needed for its initial scene.
