@@ -736,6 +736,12 @@ app.post("/api/generate", async (req, res) => {
     const html = cleanHtml(generated.html);
 
     if (!isCompleteHtml(html)) {
+      console.error("GENERATE HTML ERROR:", {
+        engine: actualEngine,
+        htmlLength: html.length,
+        generatedKeys: Object.keys(generated || {})
+      });
+
       return res.status(502).json({
         ok: false,
         error:
