@@ -529,6 +529,26 @@ For other genres, infer mechanics from the idea itself.
 For games combining genres, combine suitable mechanics.
 
 ==================================================
+SINGLE PLAYER CHARACTER RULE
+==================================================
+
+- Every game must have exactly ONE playable Player character.
+- Never create multiple copies of the Player.
+- Never spawn duplicate Player characters.
+- Never render the same Player sprite multiple times.
+- Keep one Player instance throughout the entire game.
+- All LEFT, RIGHT and JUMP controls must control that same Player.
+- If using sprite sheet animation, display only the
+  currently selected animation frame for the Player.
+- Never display all sprite sheet frames as separate characters.
+- Animation must happen inside the same Player object.
+- Enemies and NPCs must be separate from the Player.
+- In the initial 2D scene, create exactly one object
+  with type Player.
+- Before returning the game, check that only one
+  playable Player is visible.
+
+==================================================
 GAME-SPECIFIC MOBILE CONTROL BUTTONS
 ==================================================
 
