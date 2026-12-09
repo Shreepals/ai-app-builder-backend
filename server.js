@@ -614,6 +614,21 @@ VISUAL BUTTON DESIGN:
 - Keep buttons visible against the game background.
 - Use rounded rectangular or circular button shapes.
 - Do not change the existing game movement speed or actions.
+MOVEMENT SPEED AND RESPONSIVENESS:
+- Use a continuous game update loop for player movement.
+- LEFT and RIGHT must keep moving the player while held.
+- Use boolean input states such as leftPressed and rightPressed.
+- Set the input state to true on pointerdown.
+- Set it to false on pointerup, pointercancel and pointerleave.
+- Apply movement continuously inside requestAnimationFrame.
+- Use delta time for smooth and consistent movement.
+- Define player movement speed in one clear variable.
+- Do not reduce movement speed because of button styling.
+- Do not use CSS transitions or animations for player movement.
+- Do not use click-only movement for LEFT and RIGHT.
+- Do not add unnecessary delays, debounce or throttling.
+- Keep movement smooth and responsive on Android.
+- Ensure releasing a button stops the player immediately.
 
 Do not make every game a car racing game.
 
