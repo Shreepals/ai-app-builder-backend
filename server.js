@@ -814,7 +814,11 @@ async function callGemini(prompt) {
   }
 }
 
-async function githubRequest(path, options = {}) {
+async function githubRequest(
+  path,
+  options = {},
+  readJsonBody = true
+) {
   if (!GH_ACTIONS_TOKEN) {
     throw new Error(
       "GH_ACTIONS_TOKEN is missing in Render environment."
@@ -829,6 +833,31 @@ async function githubRequest(path, options = {}) {
     }
   });
 
+  // APK ZIP download: Body को पहले मत पढ़ें
+  if (!readJsonBody) {
+    if (!response.ok) {
+      const errorText = await response.text().catch(() => "");
+
+      let errorData = {};
+
+      try {
+        errorData = errorText
+          ? JSON.parse(errorText)
+          : {};
+      } catch {
+        errorData = { message: errorText };
+      }
+
+      throw new Error(
+        errorData?.message ||
+        `GitHub request failed with HTTP ${response.status}`
+      );
+    }
+
+    return { response, data: {} };
+  }
+
+  // सामान्य JSON requests
   const text = await response.text();
   let data = {};
 
@@ -847,7 +876,7 @@ async function githubRequest(path, options = {}) {
 
   return { response, data };
 }
-
+  
 app.get("/", (_req, res) => {
   res.json({
     ok: true,
