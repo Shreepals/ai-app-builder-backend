@@ -1265,7 +1265,7 @@ app.get("/api/apk-download", async (req, res) => {
       `/repos/${OWNER}/${REPO}/actions/artifacts/` +
       `${artifact.id}/zip`;
 
-    const { response } = await githubRequest(zipPath);
+    const { response } = await githubRequest(zipPath, {}, false);
 
     const zipBuffer = Buffer.from(
       await response.arrayBuffer()
