@@ -1095,30 +1095,99 @@ app.post("/api/generate", async (req, res) => {
 
     const actualEngine = selectedEngine(idea, engine);
 
-    const generated = await callGemini(
-      makePrompt({
-        idea,
-        appName,
-        theme,
-        engine: actualEngine
-      })
-    );
+let generated = await callGemini(
+  makePrompt({
+    idea,
+    appName,
+    theme,
+    engine: actualEngine
+  })
+);
 
-    const html = cleanHtml(generated.html);
+let html = cleanHtml(generated.html);
 
-    if (!isCompleteHtml(html)) {
-      console.error("GENERATE HTML ERROR:", {
-        engine: actualEngine,
-        htmlLength: html.length,
-        generatedKeys: Object.keys(generated || {})
-      });
+if (!isCompleteHtml(html)) {
+  console.error("GENERATE HTML ERROR:", {
+    engine: actualEngine,
+    htmlLength: html.length,
+    generatedKeys: Object.keys(generated || {})
+  });
 
+  return res.status(502).json({
+    ok: false,
+    error:
+      "AI did not return a complete HTML app. Please try again."
+  });
+}
+
+// केवल Phaser 2D गेम के फीचर जाँचें
+if (actualEngine === "phaser") {
+  let check = validateGeneratedGame(html, idea);
+
+  // कोई फीचर गायब हो तो AI से एक बार ठीक करवाएँ
+  if (!check.valid) {
+    console.log("Missing game features:", check.missing);
+
+    const repairPrompt = `
+You are repairing an existing Phaser 2D HTML game.
+
+USER GAME REQUEST:
+${idea}
+
+MISSING FEATURES:
+${check.missing.join(", ")}
+
+EXISTING GAME HTML:
+${html}
+
+TASK:
+1. Keep all existing working features.
+2. Do not remove or break existing gameplay.
+3. Implement only the missing features listed above.
+4. Connect all required features to actual gameplay.
+5. Ensure the game remains playable on mobile.
+6. Return the COMPLETE updated HTML file.
+7. Return valid JSON in the same format as the original generation:
+{
+  "appName": "${appName}",
+  "summary": "Updated game",
+  "features": [],
+  "html": "COMPLETE HTML HERE"
+}
+
+Do not return explanations or markdown.
+`;
+
+    try {
+      const repaired = await callGemini(repairPrompt);
+
+      if (repaired && repaired.html) {
+        generated = {
+          ...generated,
+          ...repaired
+        };
+
+        html = cleanHtml(repaired.html);
+      }
+
+      // दोबारा जाँच
+      check = validateGeneratedGame(html, idea);
+
+    } catch (repairError) {
+      console.error("GAME REPAIR ERROR:", repairError);
+    }
+
+    // अभी भी फीचर गायब हैं तो अधूरे गेम को सफल न दिखाएँ
+    if (!check.valid) {
       return res.status(502).json({
         ok: false,
         error:
-          "AI did not return a complete HTML app. Please try again."
+          "AI could not implement all required game features. Please try generating again.",
+        missingFeatures: check.missing
       });
     }
+  }
+}
 
     return res.json({
       ok: true,
