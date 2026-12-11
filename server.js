@@ -292,24 +292,25 @@ For Phaser 2D games:
 - Create a genuine playable 2D game.
 - Use HTML Canvas or DOM.
 - Implement 2D movement, collision and game mechanics.
-- Every 2D game MUST include visible mobile touch controls
-  inside the generated HTML game preview.
-- Add three large on-screen buttons:
-  LEFT, RIGHT and JUMP.
-- Place LEFT and RIGHT at the bottom-left of the game.
-- Place JUMP at the bottom-right of the game.
-- Keep controls visible on mobile screens.
-- Hold LEFT or RIGHT to keep moving the player.
-- Press JUMP to make the player jump.
-- Use pointerdown and pointerup events.
-- Also handle pointercancel and pointerleave.
-- Prevent touch controls from scrolling the page.
-- Use touch-action: none on control buttons.
-- Keep keyboard controls working on desktop:
-  ArrowLeft, ArrowRight and Space.
-- Make controls responsive and easy to use on Android.
-- Do not show controls outside the game preview.
-- Ensure touch controls actually operate the game character.
+- Every 2D game MUST have mobile touch controls
+  designed for its actual game genre.
+- Do not force LEFT, RIGHT and JUMP on every game.
+- Platformer: LEFT, RIGHT, JUMP and ATTACK when needed.
+- Racing: STEER LEFT, STEER RIGHT, ACCELERATE and BRAKE.
+- Shooting: MOVE, AIM, FIRE and RELOAD when needed.
+- Football: MOVE, PASS, SHOOT and SPRINT.
+- Cricket: LEFT, RIGHT, SHOT and RUN.
+- Fighting: LEFT, RIGHT, PUNCH, KICK and BLOCK.
+- Puzzle: controls must match the puzzle rules.
+- Adventure: MOVE, JUMP, ATTACK and INTERACT when needed.
+- Survival: MOVE, ATTACK, INTERACT and other required actions.
+- Every control must operate the actual game.
+- Support pointerdown, pointerup, pointercancel
+  and pointerleave events.
+- Prevent page scrolling while using game controls.
+- Keep suitable keyboard controls working on desktop.
+- Make all controls responsive for Android screens.
+- Do not add irrelevant or decorative controls.
 - Do not create any 3D objects.
 - Return scene3d as an empty array.
 - Also return a scene2d object for the existing 2D Editor.
