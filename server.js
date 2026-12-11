@@ -824,38 +824,73 @@ function validateGeneratedGame(html, idea) {
   const missing = [];
 
   const has = (pattern) => pattern.test(code);
-
+  
   // Player और Movement
   if (
-    !has(/player|hero|character/) ||
-    !has(/setvelocity|velocity|cursors|arrowleft|keydown/)
+    !has(/player|hero|character|car|vehicle|batter|bowler/) ||
+    !has(/setvelocity|velocity|cursors|arrowleft|keydown|movement|steer|moveplayer/)
   ) {
     missing.push("Player Movement");
   }
 
-  // Jump
-  if (!has(/jump|spacebar|setvelocityy/)) {
+  const isPlatformer =
+    /platformer|jump|jumping|कूद/.test(request);
+
+  const isRacing =
+    /racing|race|car|bike|driving|रेसिंग/.test(request);
+
+  const isShooting =
+    /shooting|shooter|gun|fire|shoot|शूटिंग/.test(request);
+
+  const isPuzzle =
+    /puzzle|chess|card|match|सुडोकू|पहेली/.test(request);
+
+  const isCricket =
+    /cricket|क्रिकेट/.test(request);
+
+  const isFootball =
+    /football|soccer|फुटबॉल/.test(request);
+
+  const isFighting =
+    /fighting|fight|फाइटिंग/.test(request);
+
+  // Jump केवल उन गेम में जरूरी है जिनमें Jump माँगा गया है
+  if (
+    isPlatformer &&
+    !has(/jump|spacebar|setvelocityy/)
+  ) {
     missing.push("Jump System");
   }
 
-  // Platforms और Collision
-  if (
-    /platform|ground/.test(request) &&
-    !has(/platform|ground/)
-  ) {
-    missing.push("Platforms");
-  }
-
   // Mobile Controls
-  if (
-    !has(/pointerdown|touchstart/) ||
-    !has(/left/) ||
-    !has(/right/) ||
-    !has(/jump/)
-  ) {
+  if (!has(/pointerdown|touchstart|pointerup/)) {
     missing.push("Mobile Controls");
   }
 
+  if (isRacing && !has(/accelerate|acceleration|brake|steer/)) {
+    missing.push("Racing Controls");
+  }
+
+  if (isShooting && !has(/fire|shoot|bullet|projectile/)) {
+    missing.push("Shooting Controls");
+  }
+
+  if (isCricket && !has(/bat|shot|wicket|run/)) {
+    missing.push("Cricket Gameplay");
+  }
+
+  if (isFootball && !has(/ball|goal|kick|shoot/)) {
+    missing.push("Football Gameplay");
+  }
+
+  if (isFighting && !has(/punch|kick|attack|block/)) {
+    missing.push("Fighting Gameplay");
+  }
+
+  if (isPuzzle && !has(/puzzle|match|tile|board|solve/)) {
+    missing.push("Puzzle Gameplay");
+}
+  
   // Enemy
   if (/enemy|enemies|दुश्मन/.test(request)) {
     if (
