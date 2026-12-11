@@ -544,6 +544,55 @@ For other genres, infer mechanics from the idea itself.
 For games combining genres, combine suitable mechanics.
 
 ==================================================
+2D ENEMY AND COLLISION SYSTEM
+==================================================
+
+For every Phaser 2D game:
+
+ENEMY SYSTEM:
+- Create at least one visible Enemy when the game idea requires enemies.
+- Every Enemy must be separate from the Player.
+- Enemies must have their own position and movement logic.
+- Implement patrol movement between defined boundaries.
+- Enemies must turn around when reaching their patrol limits.
+- Enemies must not move through solid platforms or walls.
+- Use suitable enemy speed based on the game genre.
+- Enemies must remain inside the playable game world.
+- Do not create duplicate enemies accidentally.
+
+PLAYER COLLISION:
+- Implement real collision detection between Player and platforms.
+- Player must stand on top of solid platforms.
+- Player must not fall through the ground.
+- Player must collide with walls.
+- Prevent Player from passing through solid objects.
+- Detect collision between Player and Enemy.
+- Detect collision between Player and Coins.
+- Detect collision between Player and Exit.
+- Use proper collision boundaries, not only visual overlap.
+- Prevent repeated collision events during a single contact.
+- Ensure collision detection works on mobile and desktop.
+
+ENEMY COLLISION:
+- Enemies must collide with solid platforms and walls.
+- Enemies must not pass through the ground.
+- Enemies must reverse direction when blocked.
+- Detect when the Player touches an Enemy.
+- Provide visible collision feedback.
+- Do not let enemies become stuck inside platforms.
+
+TECHNICAL RULES:
+- Use Phaser Arcade Physics when Phaser is loaded.
+- Otherwise implement reliable collision detection
+  using the selected 2D game technology.
+- Use physics bodies for Player, Enemy and solid objects.
+- Keep collision checks inside the game update system.
+- Avoid creating multiple physics bodies for one object.
+- Clean up physics objects when they are removed.
+- Test collision behavior at different screen sizes.
+- Keep the game playable on Android touch screens.
+
+==================================================
 SINGLE PLAYER CHARACTER RULE
 ==================================================
 
