@@ -175,7 +175,7 @@ function sanitizeScene2d(scene, appName = "AI Game") {
 }
                          
 function isGameIdea(idea) {
-  return /\b(game|gaming|3d|2d|racing|car race|football|soccer|cricket|shooting|shooter|runner|platformer|basketball|bike race|driving|fight|fighting|adventure|arcade|गेम|खेल|रेसिंग|क्रिकेट|फुटबॉल)\b/i.test(
+  return /\b(game|gaming|3d|2d|racing|race|car race|football|soccer|cricket|shooting|shooter|runner|endless runner|platformer|basketball|bike race|driving|fight|fighting|adventure|arcade|puzzle|chess|cards|card game|match|survival|horror|simulation|simulator|tycoon|board game|word game|quiz)\b|गेम|खेल|रेसिंग|क्रिकेट|फुटबॉल|पहेली|शूटिंग|एडवेंचर/i.test(
     String(idea || "")
   );
 }
