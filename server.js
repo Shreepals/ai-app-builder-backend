@@ -825,15 +825,7 @@ function validateGeneratedGame(html, idea) {
 
   const has = (pattern) => pattern.test(code);
   
-  // Player और Movement
-  if (
-    !has(/player|hero|character|car|vehicle|batter|bowler/) ||
-    !has(/setvelocity|velocity|cursors|arrowleft|keydown|movement|steer|moveplayer/)
-  ) {
-    missing.push("Player Movement");
-  }
-
-  const isPlatformer =
+   const isPlatformer =
     /platformer|jump|jumping|कूद/.test(request);
 
   const isRacing =
@@ -853,6 +845,17 @@ function validateGeneratedGame(html, idea) {
 
   const isFighting =
     /fighting|fight|फाइटिंग/.test(request);
+
+  // Puzzle games में Player Movement जरूरी नहीं
+  if (
+    !isPuzzle &&
+    (
+      !has(/player|hero|character|car|vehicle|batter|bowler/) ||
+      !has(/setvelocity|velocity|cursors|arrowleft|keydown|movement|steer|moveplayer/)
+    )
+  ) {
+    missing.push("Player Movement");
+  } 
 
   // Jump केवल उन गेम में जरूरी है जिनमें Jump माँगा गया है
   if (
