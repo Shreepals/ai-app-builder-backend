@@ -969,14 +969,30 @@ async function callGemini(prompt) {
       "Gemini returned an empty response. Please try again."
     );
   }
-
+  
   try {
     return JSON.parse(output);
-  } catch {
+  } catch (error) {
+    const candidate = data?.candidates?.[0] || {};
+    const finishReason = candidate.finishReason || "unknown";
+
+    console.error("GEMINI JSON PARSE ERROR:", {
+      finishReason,
+      outputLength: output.length,
+      finishMessage: candidate.finishMessage || null,
+      outputEnd: output.slice(-500)
+    });
+
+    if (finishReason === "MAX_TOKENS") {
+      throw new Error(
+        "Gemini response was truncated because MAX_TOKENS was reached."
+      );
+    }
+
     throw new Error(
-      "Gemini returned invalid JSON. Please try generating again."
+      `Gemini returned invalid JSON. Finish reason: ${finishReason}. Output length: ${output.length}`
     );
-  }
+  } 
 }
 
 async function githubRequest(
