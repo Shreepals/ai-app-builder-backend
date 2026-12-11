@@ -181,11 +181,26 @@ function isGameIdea(idea) {
 }
 
 function selectedEngine(idea, engine) {
+  const text = String(idea || "").toLowerCase();
+
   if (engine === "phaser") return "phaser";
   if (engine === "threejs") return "threejs";
+
   if (engine === "auto") {
-    return isGameIdea(idea) ? "threejs" : "html";
+    // यूजर ने साफ 2D कहा है
+    if (/\b2d\b|two dimensional|2-d/.test(text)) {
+      return "phaser";
+    }
+
+    // यूजर ने साफ 3D कहा है
+    if (/\b3d\b|three dimensional|3-d|open world|first person|pubg style|realistic 3d/.test(text)) {
+      return "threejs";
+    }
+
+    // सामान्य गेम के लिए 2D
+    return isGameIdea(idea) ? "phaser" : "html";
   }
+
   return engine;
 }
 
