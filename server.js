@@ -815,7 +815,108 @@ Do not claim an unimplemented feature is complete.
 Return ONLY the required JSON.
 `;
     }
- 
+
+function validateGeneratedGame(html, idea) {
+  const code = String(html || "").toLowerCase();
+  const request = String(idea || "").toLowerCase();
+
+  const missing = [];
+
+  const has = (pattern) => pattern.test(code);
+
+  // Player और Movement
+  if (
+    !has(/player|hero|character/) ||
+    !has(/setvelocity|velocity|cursors|arrowleft|keydown/)
+  ) {
+    missing.push("Player Movement");
+  }
+
+  // Jump
+  if (!has(/jump|spacebar|setvelocityy/)) {
+    missing.push("Jump System");
+  }
+
+  // Platforms और Collision
+  if (
+    /platform|ground/.test(request) &&
+    !has(/platform|ground/)
+  ) {
+    missing.push("Platforms");
+  }
+
+  // Mobile Controls
+  if (
+    !has(/pointerdown|touchstart/) ||
+    !has(/left/) ||
+    !has(/right/) ||
+    !has(/jump/)
+  ) {
+    missing.push("Mobile Controls");
+  }
+
+  // Enemy
+  if (/enemy|enemies|दुश्मन/.test(request)) {
+    if (
+      !has(/enemy|enemies|monster/) ||
+      !has(/createenemy|enemygroup|patrol|physics\.add\.(sprite|group)/)
+    ) {
+      missing.push("Enemy System");
+    }
+  }
+
+  // Health और Damage
+  if (/health|damage|life|lives|हेल्थ/.test(request)) {
+    if (
+      !has(/health|lives/) ||
+      !has(/takedamage|damageplayer|health\s*(--|-=|=)|healthbar|healthtext/)
+    ) {
+      missing.push("Health and Damage");
+    }
+  }
+
+  // Score
+  if (/score|स्कोर/.test(request)) {
+    if (
+      !has(/score/) ||
+      !has(/score\s*(\+\+|\+=|=)|updatescore|scoretext/)
+    ) {
+      missing.push("Score System");
+    }
+  }
+
+  // Exit और Level Complete
+  if (/exit|goal|finish|निकास/.test(request)) {
+    if (
+      !has(/exit|goal|finish/) ||
+      !has(/levelcomplete|gamewon|wingame|victory|nextlevel|overlap/)
+    ) {
+      missing.push("Exit / Level Complete");
+    }
+  }
+
+  // Game Over
+  if (/game over|gameover|health|damage/.test(request)) {
+    if (!has(/gameover|game over|restart/)) {
+      missing.push("Game Over / Restart");
+    }
+  }
+
+  // Jungle Environment
+  if (/jungle|forest|जंगल/.test(request)) {
+    if (
+      !has(/jungle|forest|tree|trees/) ||
+      !has(/background|tree|trees|bush/)
+    ) {
+      missing.push("Jungle Environment");
+    }
+  }
+
+  return {
+    valid: missing.length === 0,
+    missing
+  };
+}
 
 async function callGemini(prompt) {
   if (!GEMINI_API_KEY) {
