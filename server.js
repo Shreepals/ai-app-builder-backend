@@ -292,6 +292,19 @@ For Phaser 2D games:
 - Create a genuine playable 2D game.
 - Use HTML Canvas or DOM.
 - Implement 2D movement, collision and game mechanics.
+- COIN COLLECTION SYSTEM:
+  - When the game idea requires coins, create actual collectible coins.
+  - Create a Phaser physics group for coins.
+  - Spawn coins at suitable positions in the game world.
+  - Add a real physics overlap between the Player and the Coins group.
+  - When the Player touches a coin:
+    1. Remove or disable that coin.
+    2. Increase the player's score by 10.
+    3. Update the visible score display immediately.
+    4. Play a collection effect or sound if available.
+  - A collected coin must not be collectible again.
+  - Coins must work during actual gameplay, not just appear as decoration.
+  - Do not add this system when coins are not part of the requested game. 
 - Every 2D game MUST have mobile touch controls
   designed for its actual game genre.
 - Do not force LEFT, RIGHT and JUMP on every game.
