@@ -945,25 +945,42 @@ if (/enemy|enemies|दुश्मन/.test(request)) {
   // Coin Collection System
   if (/coin|coins|collectible|collectibles|treasure|सिक्के|खजाना/.test(request)) {
 
+    // Coins नाम का असली Physics Group बनना चाहिए
+    const hasCoinGroup =
+      /\b(?:const|let|var)\s+(?:this\.)?(?:coins|coingroup|collectibles)\s*=\s*(?:this\.)?physics\.add\.group\s*\(/.test(code) ||
+      /\bthis\.(?:coins|coingroup|collectibles)\s*=\s*this\.physics\.add\.group\s*\(/.test(code);
+
+    // Coins Group में सिक्के बनाए जाने चाहिए
     const hasCoinCreation =
-      /(coins|coingroup|collectibles)\s*\.\s*create\s*\(/.test(code) ||
-      /create\s*\([^)]*['"]coin['"]/.test(code) ||
-      /physics\.add\.group\s*\(/.test(code);
+      hasCoinGroup &&
+      /\b(?:coins|coingroup|collectibles)\s*\.\s*create\s*\(/.test(code);
 
+    // Player और Coins के बीच Physics Overlap होना चाहिए
     const hasCoinOverlap =
-      /physics\.add\.overlap\s*\(\s*player\s*,\s*(coins|coingroup|collectibles)/.test(code) ||
-      /physics\.add\.overlap\s*\(\s*(coins|coingroup|collectibles)\s*,\s*player/.test(code);
+      /physics\.add\.overlap\s*\(\s*(?:this\.)?player\s*,\s*(?:this\.)?(?:coins|coingroup|collectibles)\b/.test(code) ||
+      /physics\.add\.overlap\s*\(\s*(?:this\.)?(?:coins|coingroup|collectibles)\s*,\s*(?:this\.)?player\b/.test(code);
 
-    const hasScoreUpdate =
-      /score\s*(\+\+|\+=|=)|addscore|updatescore|settext\s*\(/.test(code);
+    // Score वास्तव में बढ़ना चाहिए
+    const hasScoreIncrease =
+      /\bscore\s*(?:\+\+|\+=\s*\d+|=\s*score\s*\+\s*\d+)/.test(code);
 
+    // Score का दिखाई देने वाला Text अपडेट होना चाहिए
+    const hasVisibleScoreUpdate =
+      /\b(?:scoretext|scorelabel|scoreui)\s*\.\s*settext\s*\(/.test(code);
+
+    // इकट्ठा किया गया Coin हटना या Disable होना चाहिए
     const hasCoinRemoval =
-      /\.destroy\s*\(|disablebody\s*\(|setactive\s*\(\s*false\s*\)|setvisible\s*\(\s*false\s*\)/.test(code);
+      /\bcoin\s*\.\s*destroy\s*\(/.test(code) ||
+      /\bcoin\s*\.\s*disablebody\s*\(/.test(code) ||
+      /\bcoin\s*\.\s*setactive\s*\(\s*false\s*\)/.test(code) ||
+      /\bcoin\s*\.\s*setvisible\s*\(\s*false\s*\)/.test(code) ||
+      /\bcoins\s*\.\s*killandhide\s*\(\s*coin\s*\)/.test(code);
 
     if (
       !hasCoinCreation ||
       !hasCoinOverlap ||
-      !hasScoreUpdate ||
+      !hasScoreIncrease ||
+      !hasVisibleScoreUpdate ||
       !hasCoinRemoval
     ) {
       missing.push("Working Coin Collection System");
