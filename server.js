@@ -982,6 +982,30 @@ if (/coin|coins|collectible|collectibles|treasure|सिक्के|खजा�
       missing.push("Game Over / Restart");
     }
   }
+  
+ // Boss Fight System Validation
+if (/boss|final boss|बॉस/.test(request)) {
+  const hasBoss =
+    /boss|bossEnemy|bossGroup|createBoss/i.test(code);
+
+  const hasBossHealth =
+    /bossHealth|boss\.health|boss\.hp|bossHealthBar/i.test(code);
+
+  const hasBossDamage =
+    /damageBoss|boss\.takeDamage|boss\.health\s*[-]=|boss\.hp\s*[-]=|bossHealth\s*[-]=/i.test(code);
+
+  if (!hasBoss) {
+    missing.push("Boss Enemy");
+  }
+
+  if (!hasBossHealth) {
+    missing.push("Boss Health System");
+  }
+
+  if (!hasBossDamage) {
+    missing.push("Boss Damage System");
+  }
+} 
 
 // Jungle environment must contain actual visual elements
 if (/jungle|forest|जंगल/.test(request)) {
