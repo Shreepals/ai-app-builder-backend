@@ -864,7 +864,23 @@ function validateGeneratedGame(html, idea) {
   ) {
     missing.push("Jump System");
   }
+  
+  // Double Jump System
+  if (/double\s*jump|doublejump|two jumps|2 jumps|डबल जंप|दो बार कूद/.test(request)) {
+    const hasDoubleJumpState =
+      /jumpsleft|jumpsremaining|jumpcount|candoublejump|doublejump/.test(code);
 
+    const hasSecondJump =
+      /jumpsleft\s*[><=]|jumpsremaining\s*[><=]|jumpcount\s*[<>=]|candoublejump/.test(code);
+
+    const hasJumpReset =
+      /jumpsleft\s*=\s*2|jumpsremaining\s*=\s*2|jumpcount\s*=\s*0|candoublejump\s*=\s*true/.test(code);
+
+    if (!hasDoubleJumpState || !hasSecondJump || !hasJumpReset) {
+      missing.push("Double Jump System");
+    }
+  }
+  
   // Mobile Controls
   if (!has(/pointerdown|touchstart|pointerup/)) {
     missing.push("Mobile Controls");
