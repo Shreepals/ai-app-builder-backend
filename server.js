@@ -894,15 +894,24 @@ function validateGeneratedGame(html, idea) {
     missing.push("Puzzle Gameplay");
 }
   
-  // Enemy
-  if (/enemy|enemies|दुश्मन/.test(request)) {
-    if (
-      !has(/enemy|enemies|monster/) ||
-      !has(/createenemy|enemygroup|patrol|physics\.add\.(sprite|group)/)
-    ) {
-      missing.push("Enemy System");
-    }
+  // Enemy creation and actual chase AI
+if (/enemy|enemies|दुश्मन/.test(request)) {
+  const hasEnemy =
+    /enemy|enemies|monster/.test(code) &&
+    /(createenemy|enemygroup|physics\.add\.(sprite|group)|enemies\.create)/.test(code);
+
+  const hasChaseAI =
+    /setvelocityx|physics\.movetoobject|body\.velocity\.x|velocity\.x/.test(code) &&
+    /player\.x|player\.getbounds|player\.body/.test(code);
+
+  if (!hasEnemy) {
+    missing.push("Enemy System");
   }
+
+  if (!hasChaseAI) {
+    missing.push("Enemy Chase AI");
+  }
+}
 
   // Health और Damage
   if (/health|damage|life|lives|हेल्थ/.test(request)) {
@@ -941,15 +950,18 @@ function validateGeneratedGame(html, idea) {
     }
   }
 
-  // Jungle Environment
-  if (/jungle|forest|जंगल/.test(request)) {
-    if (
-      !has(/jungle|forest|tree|trees/) ||
-      !has(/background|tree|trees|bush/)
-    ) {
-      missing.push("Jungle Environment");
-    }
+// Jungle environment must contain actual visual elements
+if (/jungle|forest|जंगल/.test(request)) {
+  const hasJungleAssets =
+    /tree|trees|bush|vine|foliage|jungle|forest/.test(code);
+
+  const hasJungleDrawing =
+    /drawtree|drawforest|forestbackground|junglebackground|add\.image|add\.sprite|fillrect|fillcircle/.test(code);
+
+  if (!hasJungleAssets || !hasJungleDrawing) {
+    missing.push("Jungle Environment");
   }
+}
 
   return {
     valid: missing.length === 0,
