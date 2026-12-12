@@ -1309,9 +1309,12 @@ if (actualEngine === "phaser") {
   // कोई फीचर गायब हो तो AI से एक बार ठीक करवाएँ
   if (!check.valid) {
     console.log("Missing game features:", check.missing);
+   
+const repairPrompt = `
+You are an expert Phaser 2D game developer.
 
-    const repairPrompt = `
-You are repairing an existing Phaser 2D HTML game.
+Your task is to repair the existing game by implementing
+EVERY missing feature listed below.
 
 USER GAME REQUEST:
 ${idea}
@@ -1322,32 +1325,145 @@ ${check.missing.join(", ")}
 EXISTING GAME HTML:
 ${html}
 
-TASK:
-1. Keep all existing working features.
-2. Do not remove or break existing gameplay.
-3. Implement only the missing features listed above.
-4. Connect all required features to actual gameplay.
-5. Ensure the game remains playable on mobile.
-6. Return the COMPLETE updated HTML file.
-7. Return valid JSON in the same format as the original generation:
+IMPORTANT RULES:
+1. Read and understand the complete existing HTML and JavaScript.
+2. Implement EVERY feature listed in MISSING FEATURES.
+3. Do not skip any missing feature.
+4. Preserve all existing working gameplay and visual design.
+5. Do not remove existing player, enemies, levels or controls.
+6. Do not create fake features or unused variables.
+7. All new features must actually work during gameplay.
+8. Use the existing Phaser scene and player wherever possible.
+9. Avoid duplicate event listeners and duplicate game objects.
+10. Keep the game responsive and playable on mobile.
+11. Connect all buttons to real working functions.
+
+FEATURE IMPLEMENTATION INSTRUCTIONS:
+
+A. DOUBLE JUMP SYSTEM
+If "Double Jump System" is missing:
+- Add a jump counter such as jumpsLeft.
+- Allow the player to jump twice before landing.
+- Check jumpsLeft > 0 before allowing a jump.
+- Decrease jumpsLeft after each jump.
+- Reset jumpsLeft = 2 when the player touches the ground.
+- Connect keyboard and mobile jump controls.
+- Prevent unlimited jumping in the air.
+
+B. COIN COLLECTION SYSTEM
+If "Working Coin Collection System" is missing:
+- Create a real Phaser physics group:
+  const coins = this.physics.add.group();
+- Create collectible coins using coins.create().
+- Place coins at reachable positions in the level.
+- Add player and coins physics overlap.
+- When collected, destroy the coin.
+- Increase score using score += 10 or equivalent.
+- Update visible score using scoreText.setText().
+- Prevent collecting the same coin more than once.
+
+C. GAME OVER AND RESTART
+If "Game Over / Restart" is missing:
+- Detect when player health reaches zero.
+- Stop player movement and enemy attacks.
+- Display a visible Game Over message.
+- Display a working Restart button.
+- Restart the current game or scene when clicked.
+- Reset player health, score and gameplay state correctly.
+
+D. BOSS ENEMY
+If "Boss Enemy" is missing:
+- Create an actual boss enemy in the game.
+- Give the boss a visible position and appearance.
+- Make the boss move or attack the player.
+- Add collision or attack interaction with the player.
+
+E. BOSS HEALTH SYSTEM
+If "Boss Health System" is missing:
+- Add a bossHealth variable.
+- Give the boss a maximum health value.
+- Display a visible boss health bar.
+- Update the health bar whenever boss health changes.
+- Show boss defeat when health reaches zero.
+
+F. BOSS DAMAGE SYSTEM
+If "Boss Damage System" is missing:
+- Add a working damageBoss() function.
+- Player attacks must reduce boss health.
+- Use boss.health -= damage or an equivalent real update.
+- Prevent damage after the boss is defeated.
+- Update the visible boss health bar immediately.
+
+G. PAUSE SYSTEM
+If "Pause System" is missing:
+- Add a visible Pause button.
+- Implement pauseGame().
+- Stop gameplay, physics and enemy movement.
+- Keep the pause interface visible.
+- Do not freeze the interface needed to resume.
+
+H. RESUME SYSTEM
+If "Resume System" is missing:
+- Add a visible Resume button.
+- Implement resumeGame().
+- Resume gameplay and physics correctly.
+- Restore player and enemy movement.
+- Prevent duplicate pause and resume listeners.
+
+I. JUNGLE ENVIRONMENT
+If "Jungle Environment" is missing:
+- Add visible jungle background elements.
+- Include trees, bushes, vines or foliage.
+- Use actual Phaser images, sprites or drawing functions.
+- Place decorations throughout the playable level.
+- Ensure the environment is visible behind gameplay objects.
+
+J. ENEMY SYSTEM
+If "Enemy System" is missing:
+- Create actual enemies using Phaser physics.
+- Place enemies in the playable level.
+- Ensure enemies interact with the player.
+
+K. ENEMY CHASE AI
+If "Enemy Chase AI" is missing:
+- Make enemies detect the player's position.
+- Make enemies move towards the player.
+- Use Phaser physics movement.
+- Stop or attack when close enough.
+
+L. MOBILE CONTROLS
+If "Mobile Controls" is missing:
+- Add visible touch controls for movement and jumping.
+- Use pointerdown, pointerup or touch events.
+- Make controls work on Android mobile screens.
+- Do not rely only on keyboard input.
+
+M. OTHER MISSING FEATURES
+For any other item in MISSING FEATURES:
+- Identify the exact requested feature.
+- Implement its actual gameplay logic.
+- Connect it to the existing game.
+- Make sure it works, not just appears visually.
+
+FINAL VERIFICATION:
+- Check every item in MISSING FEATURES one by one.
+- Ensure all requested features are implemented.
+- Ensure all buttons and controls work.
+- Ensure no JavaScript syntax errors exist.
+- Ensure the complete game remains playable.
+- Return the complete updated HTML document.
+
+Return ONLY valid JSON in this exact structure:
 {
   "appName": "${appName}",
-  "summary": "Updated game",
+  "summary": "Updated game with repaired features",
   "features": [],
   "html": "COMPLETE HTML HERE"
 }
-8. If "Working Coin Collection System" is missing:
-   - Create a real Phaser physics group for coins.
-   - Spawn collectible coins in the game.
-   - Add player-coin physics overlap.
-   - On collection, destroy or disable the coin.
-   - Increase score and update the visible score immediately.
-   - Prevent collecting the same coin more than once.
-   - Keep all existing gameplay working.
-   
-Do not return explanations or markdown.
-`;
 
+Do not return markdown or explanations.
+`;
+  
     try {
       const repaired = await callGemini(repairPrompt);
 
