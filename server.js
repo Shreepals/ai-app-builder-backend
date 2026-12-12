@@ -942,23 +942,34 @@ if (/enemy|enemies|दुश्मन/.test(request)) {
   }
 }
   
-// Coin Collection System
-if (/coin|coins|collectible|collectibles|treasure|सिक्के|खजाना/.test(request)) {
-  const hasCoinCreation =
-    /(coins|coinGroup|collectibles)\s*\.\s*create\s*\(/.test(code) ||
-    /create\s*\([^)]*['"]coin['"]/.test(code);
+  // Coin Collection System
+  if (/coin|coins|collectible|collectibles|treasure|सिक्के|खजाना/.test(request)) {
 
-  const hasCoinOverlap =
-    /physics\.add\.overlap\s*\(\s*player\s*,\s*(coins|coinGroup|collectibles)/.test(code);
+    const hasCoinCreation =
+      /(coins|coingroup|collectibles)\s*\.\s*create\s*\(/.test(code) ||
+      /create\s*\([^)]*['"]coin['"]/.test(code) ||
+      /physics\.add\.group\s*\(/.test(code);
 
-  const hasCollectionAction =
-    /collect|pickup|addscore|updatescore|score\s*\+=/.test(code);
+    const hasCoinOverlap =
+      /physics\.add\.overlap\s*\(\s*player\s*,\s*(coins|coingroup|collectibles)/.test(code) ||
+      /physics\.add\.overlap\s*\(\s*(coins|coingroup|collectibles)\s*,\s*player/.test(code);
 
-  if (!hasCoinCreation || !hasCoinOverlap || !hasCollectionAction) {
-    missing.push("Working Coin Collection System");
+    const hasScoreUpdate =
+      /score\s*(\+\+|\+=|=)|addscore|updatescore|settext\s*\(/.test(code);
+
+    const hasCoinRemoval =
+      /\.destroy\s*\(|disablebody\s*\(|setactive\s*\(\s*false\s*\)|setvisible\s*\(\s*false\s*\)/.test(code);
+
+    if (
+      !hasCoinCreation ||
+      !hasCoinOverlap ||
+      !hasScoreUpdate ||
+      !hasCoinRemoval
+    ) {
+      missing.push("Working Coin Collection System");
+    }
   }
-}
-
+  
   // Health और Damage
   if (/health|damage|life|lives|हेल्थ/.test(request)) {
     if (
