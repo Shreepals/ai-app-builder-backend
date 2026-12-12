@@ -1319,7 +1319,15 @@ TASK:
   "features": [],
   "html": "COMPLETE HTML HERE"
 }
-
+8. If "Working Coin Collection System" is missing:
+   - Create a real Phaser physics group for coins.
+   - Spawn collectible coins in the game.
+   - Add player-coin physics overlap.
+   - On collection, destroy or disable the coin.
+   - Increase score and update the visible score immediately.
+   - Prevent collecting the same coin more than once.
+   - Keep all existing gameplay working.
+   
 Do not return explanations or markdown.
 `;
 
