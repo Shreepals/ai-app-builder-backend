@@ -1005,7 +1005,24 @@ if (/boss|final boss|बॉस/.test(request)) {
   if (!hasBossDamage) {
     missing.push("Boss Damage System");
   }
-} 
+}
+  
+// Pause / Resume System Validation
+if (/pause|resume|रोकें|जारी/.test(request)) {
+  const hasPause =
+    /pauseGame|scene\.pause|this\.scene\.pause|physics\.world\.pause|game\.paused\s*=\s*true/i.test(code);
+
+  const hasResume =
+    /resumeGame|scene\.resume|this\.scene\.resume|physics\.world\.resume|game\.paused\s*=\s*false/i.test(code);
+
+  if (!hasPause) {
+    missing.push("Pause System");
+  }
+
+  if (!hasResume) {
+    missing.push("Resume System");
+  }
+}  
 
 // Jungle environment must contain actual visual elements
 if (/jungle|forest|जंगल/.test(request)) {
