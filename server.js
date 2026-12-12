@@ -845,7 +845,7 @@ function validateGeneratedGame(html, idea) {
     /racing|race|car|bike|driving|रेसिंग/.test(request);
 
   const isShooting =
-    /shooting|shooter|gun|fire|shoot|शूटिंग/.test(request);
+  /\b(shooter|shooting game|shooting genre|first person shooter|fps)\b|शूटिंग गेम/.test(request);
 
   const isPuzzle =
     /puzzle|chess|card|match|सुडोकू|पहेली/.test(request);
@@ -857,7 +857,7 @@ function validateGeneratedGame(html, idea) {
     /football|soccer|फुटबॉल/.test(request);
 
   const isFighting =
-    /fighting|fight|फाइटिंग/.test(request);
+  /\b(fighting game|fighting genre|beat 'em up)\b|फाइटिंग गेम/.test(request);
 
   // Puzzle games में Player Movement जरूरी नहीं
   if (
