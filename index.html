@@ -415,7 +415,57 @@ style="background:#10192c;padding:15px;border-radius:12px;margin:15px 0;">
 </div>
 
 <!-- ===== UNIVERSAL OBJECT PALETTE END ===== -->
-    
+  
+<!-- AI AND DEVELOPER MODE -->
+<div id="gameCreationModes2d" class="card">
+  <h3>🎮 2D Game Development</h3>
+
+  <div class="actions">
+    <button class="btn" onclick="openAIGameMode2d()">
+      ✨ AI से Game बनाएँ
+    </button>
+
+    <button class="btn secondary" onclick="openDeveloperMode2d()">
+      🛠️ Developer Mode
+    </button>
+  </div>
+
+  <div id="aiGamePanel2d" style="display:none;">
+    <h4>AI Game Generator</h4>
+
+    <input id="aiGameName2d"
+      placeholder="Game का नाम">
+
+    <select id="aiGameGenre2d">
+      <option value="Platformer">Platformer</option>
+      <option value="Racing">Racing</option>
+      <option value="Shooting">Shooting</option>
+      <option value="Cricket">Cricket</option>
+      <option value="Football">Football</option>
+      <option value="Puzzle">Puzzle</option>
+      <option value="Adventure">Adventure</option>
+      <option value="Fighting">Fighting</option>
+      <option value="Strategy">Strategy</option>
+      <option value="Simulation">Simulation</option>
+      <option value="Survival">Survival</option>
+      <option value="Arcade">Arcade</option>
+    </select>
+
+    <textarea id="aiGameIdea2d"
+      placeholder="अपना Game Idea लिखें..."></textarea>
+
+    <button class="btn" onclick="generateAIGame2d()">
+      Generate Game
+    </button>
+
+    <p id="aiGameStatus2d"></p>
+  </div>
+
+  <p id="developerModeStatus2d" style="display:none;">
+    Developer Mode चालू है। मौजूदा 2D Editor से अपना Game बनाएँ।
+  </p>
+</div>
+        
     <label>Scene का नाम</label>
     <input id="sceneName2d" value="Main Scene">
     
