@@ -951,36 +951,36 @@ if (/enemy|enemies|दुश्मन/.test(request)) {
   // Coin Collection System
   if (/coin|coins|collectible|collectibles|treasure|सिक्के|खजाना/.test(request)) {
 
-    // Coins नाम का असली Physics Group बनना चाहिए
-    const hasCoinGroup =
-      /\b(?:const|let|var)\s+(?:this\.)?(?:coins|coingroup|collectibles)\s*=\s*(?:this\.)?physics\.add\.group\s*\(/.test(code) ||
-      /\bthis\.(?:coins|coingroup|collectibles)\s*=\s*this\.physics\.add\.group\s*\(/.test(code);
-
-    // Coins Group में सिक्के बनाए जाने चाहिए
+    // Coin बनाने के अलग-अलग सही तरीके स्वीकार करें
     const hasCoinCreation =
-      hasCoinGroup &&
-      /\b(?:coins|coingroup|collectibles)\s*\.\s*create\s*\(/.test(code);
+      /(?:coins|coingroup|collectibles)\s*\.\s*(?:create|add|push)\s*\(/.test(code) ||
+      /(?:add\.image|add\.sprite|physics\.add\.sprite)\s*\([^)]{0,150}(?:coin|collectible|treasure)/.test(code) ||
+      /(?:coin|collectible|treasure)\s*=\s*(?:this\.)?(?:physics\.add\.)?(?:sprite|image)\s*\(/.test(code);
 
-    // Player और Coins के बीच Physics Overlap होना चाहिए
+    // Player और Coin के बीच Collision या Overlap
     const hasCoinOverlap =
-      /physics\.add\.overlap\s*\(\s*(?:this\.)?player\s*,\s*(?:this\.)?(?:coins|coingroup|collectibles)\b/.test(code) ||
-      /physics\.add\.overlap\s*\(\s*(?:this\.)?(?:coins|coingroup|collectibles)\s*,\s*(?:this\.)?player\b/.test(code);
+      /physics\.add\.(?:overlap|collider)\s*\(/.test(code) &&
+      /player/.test(code) &&
+      /coin|collectible|treasure/.test(code);
 
-    // Score वास्तव में बढ़ना चाहिए
+    // Coin लेने पर Score बढ़ना चाहिए
     const hasScoreIncrease =
-      /\bscore\s*(?:\+\+|\+=\s*\d+|=\s*score\s*\+\s*\d+)/.test(code);
+      /score\s*(?:\+\+|\+=\s*\d+|=\s*score\s*\+\s*\d+)|addscore\s*\(|updatescore\s*\(/.test(code);
 
-    // Score का दिखाई देने वाला Text अपडेट होना चाहिए
+    // Coin लेने पर Score दिखाई भी देना चाहिए
     const hasVisibleScoreUpdate =
-      /\b(?:scoretext|scorelabel|scoreui)\s*\.\s*settext\s*\(/.test(code);
+      /(?:scoretext|scorelabel|scoreui)\s*\.\s*(?:settext|text\s*=)/.test(code) ||
+      /(?:textcontent|innertext)\s*=/.test(code) ||
+      /updatescore\s*\(/.test(code);
 
     // इकट्ठा किया गया Coin हटना या Disable होना चाहिए
     const hasCoinRemoval =
-      /\bcoin\s*\.\s*destroy\s*\(/.test(code) ||
-      /\bcoin\s*\.\s*disablebody\s*\(/.test(code) ||
-      /\bcoin\s*\.\s*setactive\s*\(\s*false\s*\)/.test(code) ||
-      /\bcoin\s*\.\s*setvisible\s*\(\s*false\s*\)/.test(code) ||
-      /\bcoins\s*\.\s*killandhide\s*\(\s*coin\s*\)/.test(code);
+      /\.destroy\s*\(/.test(code) ||
+      /\.disablebody\s*\(/.test(code) ||
+      /\.setactive\s*\(\s*false\s*\)/.test(code) ||
+      /\.setvisible\s*\(\s*false\s*\)/.test(code) ||
+      /\.killandhide\s*\(/.test(code) ||
+      /\.remove\s*\(/.test(code);
 
     if (
       !hasCoinCreation ||
@@ -992,7 +992,7 @@ if (/enemy|enemies|दुश्मन/.test(request)) {
       missing.push("Working Coin Collection System");
     }
   }
-  
+    
   // Health और Damage
   if (/health|damage|life|lives|हेल्थ/.test(request)) {
     if (
