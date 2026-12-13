@@ -1395,6 +1395,8 @@ Do not return markdown or explanations.
 
       // दोबारा जाँच
       check = validateGeneratedGame(html, idea);
+      
+      console.log("FINAL MISSING FEATURES AFTER REPAIR:", check.missing);
 
     } catch (repairError) {
       console.error("GAME REPAIR ERROR:", repairError);
