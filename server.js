@@ -931,7 +931,7 @@ function validateGeneratedGame(html, idea) {
   if (/\b(coins?|collectibles?|treasure)\b|सिक्के|खजाना/.test(request)) {
     const hasCollectible = has(/coin|collectible|treasure/);
     const hasCollectionLogic = has(/overlap|collider|collectcoin|collectitem|oncollect|pickup|score\s*(\+\+|\+=|=)|addscore|updatescore/);
-    const hasRemoval = has(/destroy\s*\(|remove\s*\(|setactive\s*\(\s*false|setvisible\s*\(\s*false|killandhide|splice\s*\(/);
+    const hasRemoval = has(/destroy\s*\(|remove\s*\(|disablebody\s*\(|setactive\s*\(\s*false|setvisible\s*\(\s*false|killandhide|splice\s*\(|body\.enable\s*=\s*false|active\s*=\s*false/);
 
     if (!hasCollectible || !hasCollectionLogic || !hasRemoval) {
       missing.push("Working Coin Collection System");
