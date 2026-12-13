@@ -893,12 +893,18 @@ function validateGeneratedGame(html, idea) {
       missing.push("Double Jump System");
     }
   }
-  
-  // Mobile Controls
-  if (!has(/pointerdown|touchstart|pointerup/)) {
+    
+  // Mobile Controls केवल तभी जरूरी हैं जब यूजर ने माँगे हों
+  const isMobileControlsRequested =
+    /mobile|touch controls|touchscreen|android|मोबाइल|टच कंट्रोल/.test(request);
+
+  if (
+    isMobileControlsRequested &&
+    !has(/pointerdown|touchstart|pointerup|pointermove/ )
+  ) {
     missing.push("Mobile Controls");
   }
-
+  
   if (isRacing && !has(/accelerate|acceleration|brake|steer/)) {
     missing.push("Racing Controls");
   }
