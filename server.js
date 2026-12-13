@@ -69,13 +69,38 @@ function sanitizeScene2d(scene, appName = "AI Game") {
   }
 
   const allowedTypes = [
-    "Player",
-    "Enemy",
-    "Platform",
-    "Coin",
-    "Exit",
-    "Wall"
-  ];
+  "Player",
+  "Enemy",
+  "Platform",
+  "Coin",
+  "Exit",
+  "Wall",
+  "Car",
+  "Road",
+  "Ball",
+  "Goal",
+  "Hoop",
+  "Paddle",
+  "Brick",
+  "Bullet",
+  "Weapon",
+  "PowerUp",
+  "Checkpoint",
+  "Door",
+  "Key",
+  "NPC",
+  "Boss",
+  "Obstacle",
+  "Tree",
+  "Building",
+  "Water",
+  "Food",
+  "Card",
+  "Target",
+  "Projectile",
+  "Collectible",
+  "Custom"
+];
 
   const defaultLayers = [
     "Background",
@@ -332,7 +357,11 @@ For Phaser 2D games:
 - Each object must contain:
   type, emoji, name, layer, left, top, width, height, background.
 - Allowed object types:
-  Player, Enemy, Platform, Coin, Exit, Wall.
+  Player, Enemy, Platform, Coin, Exit, Wall,
+  Car, Road, Ball, Goal, Hoop, Paddle, Brick,
+  Bullet, Weapon, PowerUp, Checkpoint, Door, Key,
+  NPC, Boss, Obstacle, Tree, Building, Water,
+  Food, Card, Target, Projectile, Collectible, Custom.
 - left, top, width and height must be numeric pixel values, not strings.
   Example: left: 120, top: 200, width: 40, height: 40.
 - Use only these tile types:
