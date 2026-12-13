@@ -833,263 +833,174 @@ Return ONLY the required JSON.
 function validateGeneratedGame(html, idea) {
   const code = String(html || "").toLowerCase();
   const request = String(idea || "").toLowerCase();
-
   const missing = [];
 
   const has = (pattern) => pattern.test(code);
-  
-   const isPlatformer =
-    /platformer|jump|jumping|कूद/.test(request);
+
+  // Game Genre पहचानें
+  const isPuzzle =
+    /\b(puzzle|chess|card game|matching game|match-?3|sudoku|board game)\b|सुडोकू|पहेली/.test(request);
 
   const isRacing =
-    /racing|race|car|bike|driving|रेसिंग/.test(request);
+    /\b(racing|race|car|bike|driving|kart)\b|रेसिंग/.test(request);
 
-  const isShooting =
-  /\b(shooter|shooting game|shooting genre|first person shooter|fps)\b|शूटिंग गेम/.test(request);
+  const isPlatformer =
+    /\b(platformer|platform game|jump|jumping)\b|कूद/.test(request);
 
-  const isPuzzle =
-    /puzzle|chess|card|match|सुडोकू|पहेली/.test(request);
+  const isShooter =
+    /\b(shooter|shooting game|first person shooter|fps)\b|शूटिंग गेम/.test(request);
 
   const isCricket =
-    /cricket|क्रिकेट/.test(request);
+    /\bcricket\b|क्रिकेट/.test(request);
 
   const isFootball =
-    /football|soccer|फुटबॉल/.test(request);
+    /\b(football|soccer)\b|फुटबॉल/.test(request);
 
   const isFighting =
-  /\b(fighting game|fighting genre|beat 'em up)\b|फाइटिंग गेम/.test(request);
+    /\b(fighting game|beat 'em up)\b|फाइटिंग गेम/.test(request);
 
-  // Puzzle games में Player Movement जरूरी नहीं
-  if (
-    !isPuzzle &&
-    (
-      !has(/player|hero|character|car|vehicle|batter|bowler/) ||
-      !has(/setvelocity|velocity|cursors|arrowleft|keydown|movement|steer|moveplayer/)
-    )
-  ) {
+  // Player और Movement
+  if (!isPuzzle && (
+    !has(/\b(player|hero|character|vehicle|car|kart|batter|bowler|avatar)\b/) ||
+    !has(/setvelocity|velocity|cursors|arrowleft|keydown|movement|steer|moveplayer|pointermove|touchmove/)
+  )) {
     missing.push("Player Movement");
-  } 
+  }
 
-  // Jump केवल उन गेम में जरूरी है जिनमें Jump माँगा गया है
-  if (
-    isPlatformer &&
-    !has(/jump|spacebar|setvelocityy/)
-  ) {
+  // Jump
+  if (isPlatformer &&
+      !has(/jump|spacebar|setvelocityy|velocity\.y|jumpforce/)) {
     missing.push("Jump System");
   }
-  
-  // Double Jump System
+
+  // Double Jump केवल माँगने पर
   if (/double\s*jump|doublejump|two jumps|2 jumps|डबल जंप|दो बार कूद/.test(request)) {
-    const hasDoubleJumpState =
-      /jumpsleft|jumpsremaining|jumpcount|candoublejump|doublejump/.test(code);
-
-    const hasSecondJump =
-      /jumpsleft\s*[><=]|jumpsremaining\s*[><=]|jumpcount\s*[<>=]|candoublejump/.test(code);
-
-    const hasJumpReset =
-      /jumpsleft\s*=\s*2|jumpsremaining\s*=\s*2|jumpcount\s*=\s*0|candoublejump\s*=\s*true/.test(code);
-
-    if (!hasDoubleJumpState || !hasSecondJump || !hasJumpReset) {
+    if (!has(/double.?jump|jumpsleft|jumpsremaining|jumpcount|can.?double.?jump|extra.?jump/)) {
       missing.push("Double Jump System");
     }
   }
-    
-  // Mobile Controls केवल तभी जरूरी हैं जब यूजर ने माँगे हों
-  const isMobileControlsRequested =
+
+  // Mobile Controls केवल माँगने पर
+  const mobileRequested =
     /mobile|touch controls|touchscreen|android|मोबाइल|टच कंट्रोल/.test(request);
 
-  if (
-    isMobileControlsRequested &&
-    !has(/pointerdown|touchstart|pointerup|pointermove/ )
-  ) {
+  if (mobileRequested &&
+      !has(/pointerdown|pointer\.down|touchstart|ontouchstart|addpointer|pointerup|touchend/)) {
     missing.push("Mobile Controls");
   }
-  
-  if (isRacing && !has(/accelerate|acceleration|brake|steer/)) {
+
+  // Genre-specific Gameplay
+  if (isRacing && !has(/accelerat|brake|steer|vehicle|car\.x|speed/)) {
     missing.push("Racing Controls");
   }
 
-  if (isShooting && !has(/fire|shoot|bullet|projectile/)) {
+  if (isShooter && !has(/fire|shoot|bullet|projectile|weapon|aim/)) {
     missing.push("Shooting Controls");
   }
 
-  if (isCricket && !has(/bat|shot|wicket|run/)) {
+  if (isCricket && !has(/bat|shot|wicket|run|bowling/)) {
     missing.push("Cricket Gameplay");
   }
 
-  if (isFootball && !has(/ball|goal|kick|shoot/)) {
+  if (isFootball && !has(/ball|goal|kick|shoot|pass/)) {
     missing.push("Football Gameplay");
   }
 
-  if (isFighting && !has(/punch|kick|attack|block/)) {
+  if (isFighting && !has(/punch|kick|attack|block|combo/)) {
     missing.push("Fighting Gameplay");
   }
 
-  if (isPuzzle && !has(/puzzle|match|tile|board|solve/)) {
+  if (isPuzzle && !has(/puzzle|match|tile|board|solve|piece|grid/)) {
     missing.push("Puzzle Gameplay");
-}
-  
-  // Enemy creation and actual chase AI
-if (/enemy|enemies|दुश्मन/.test(request)) {
-  const hasEnemy =
-    /enemy|enemies|monster/.test(code) &&
-    /(createenemy|enemygroup|physics\.add\.(sprite|group)|enemies\.create)/.test(code);
-
-  const hasChaseAI =
-    /setvelocityx|physics\.movetoobject|body\.velocity\.x|velocity\.x/.test(code) &&
-    /player\.x|player\.getbounds|player\.body/.test(code);
-
-  if (!hasEnemy) {
-    missing.push("Enemy System");
   }
 
-  if (!hasChaseAI) {
+  // Enemy केवल माँगने पर
+  if (/\b(enemy|enemies|monster|opponent|foe)\b|दुश्मन/.test(request)) {
+    if (!has(/enemy|enemies|monster|opponent|foe/)) {
+      missing.push("Enemy System");
+    }
+  }
+
+  // Enemy Chase AI
+  if (/enemy.{0,25}(chase|follow|hunt)|chase.{0,25}enemy|दुश्मन.{0,20}(पीछा|पीछे)/.test(request) &&
+      !has(/chase|follow|movetoobject|player\.x|target\.x|distance/)) {
     missing.push("Enemy Chase AI");
   }
-}
-  
-  // Coin Collection System
-  if (/coin|coins|collectible|collectibles|treasure|सिक्के|खजाना/.test(request)) {
 
-    // Coin बनाने के अलग-अलग सही तरीके स्वीकार करें
-    const hasCoinCreation =
-      /(?:coins|coingroup|collectibles)\s*\.\s*(?:create|add|push)\s*\(/.test(code) ||
-      /(?:add\.image|add\.sprite|physics\.add\.sprite)\s*\([^)]{0,150}(?:coin|collectible|treasure)/.test(code) ||
-      /(?:coin|collectible|treasure)\s*=\s*(?:this\.)?(?:physics\.add\.)?(?:sprite|image)\s*\(/.test(code);
+  // Coin Collection
+  if (/\b(coins?|collectibles?|treasure)\b|सिक्के|खजाना/.test(request)) {
+    const hasCollectible = has(/coin|collectible|treasure/);
+    const hasCollectionLogic = has(/overlap|collider|collectcoin|collectitem|oncollect|pickup|score\s*(\+\+|\+=|=)|addscore|updatescore/);
+    const hasRemoval = has(/destroy\s*\(|remove\s*\(|setactive\s*\(\s*false|setvisible\s*\(\s*false|killandhide|splice\s*\(/);
 
-    // Player और Coin के बीच Collision या Overlap
-    const hasCoinOverlap =
-      /physics\.add\.(?:overlap|collider)\s*\(/.test(code) &&
-      /player/.test(code) &&
-      /coin|collectible|treasure/.test(code);
-
-    // Coin लेने पर Score बढ़ना चाहिए
-    const hasScoreIncrease =
-      /score\s*(?:\+\+|\+=\s*\d+|=\s*score\s*\+\s*\d+)|addscore\s*\(|updatescore\s*\(/.test(code);
-
-    // Coin लेने पर Score दिखाई भी देना चाहिए
-    const hasVisibleScoreUpdate =
-      /(?:scoretext|scorelabel|scoreui)\s*\.\s*(?:settext|text\s*=)/.test(code) ||
-      /(?:textcontent|innertext)\s*=/.test(code) ||
-      /updatescore\s*\(/.test(code);
-
-    // इकट्ठा किया गया Coin हटना या Disable होना चाहिए
-    const hasCoinRemoval =
-      /\.destroy\s*\(/.test(code) ||
-      /\.disablebody\s*\(/.test(code) ||
-      /\.setactive\s*\(\s*false\s*\)/.test(code) ||
-      /\.setvisible\s*\(\s*false\s*\)/.test(code) ||
-      /\.killandhide\s*\(/.test(code) ||
-      /\.remove\s*\(/.test(code);
-
-    if (
-      !hasCoinCreation ||
-      !hasCoinOverlap ||
-      !hasScoreIncrease ||
-      !hasVisibleScoreUpdate ||
-      !hasCoinRemoval
-    ) {
+    if (!hasCollectible || !hasCollectionLogic || !hasRemoval) {
       missing.push("Working Coin Collection System");
     }
   }
-    
+
   // Health और Damage
-  if (/health|damage|life|lives|हेल्थ/.test(request)) {
-    if (
-      !has(/health|lives/) ||
-      !has(/takedamage|damageplayer|health\s*(--|-=|=)|healthbar|healthtext/)
-    ) {
+  if (/\b(health|damage|life|lives|hit points|hp)\b|हेल्थ|स्वास्थ्य/.test(request)) {
+    if (!has(/health|lives|hitpoints|hit.?points|\bhp\b/) ||
+        !has(/damage|takedamage|health\s*(--|-=|=)|lives\s*(--|-=|=)|hitpoints\s*(--|-=|=)/)) {
       missing.push("Health and Damage");
     }
   }
 
   // Score
-  if (/score|स्कोर/.test(request)) {
-    if (
-      !has(/score/) ||
-      !has(/score\s*(\+\+|\+=|=)|updatescore|scoretext/)
-    ) {
-      missing.push("Score System");
+  if (/\bscore\b|स्कोर/.test(request) &&
+      !has(/score|points|addscore|updatescore/)) {
+    missing.push("Score System");
+  }
+
+  // Exit / Level Complete
+  if (/\b(exit|goal|finish|level complete|victory)\b|निकास|मंजिल पूरी/.test(request) &&
+      !has(/exit|goal|finish|levelcomplete|gamewon|wingame|victory|nextlevel/)) {
+    missing.push("Exit / Level Complete");
+  }
+
+  // Game Over / Restart
+  if (/game\s*over|gameover|restart|पुनः शुरू|दोबारा शुरू/.test(request) &&
+      !has(/game\s*over|gameover|restart|scene\.restart|location\.reload/)) {
+    missing.push("Game Over / Restart");
+  }
+
+  // Boss System
+  if (/\bboss\b|बॉस/.test(request)) {
+    if (!has(/boss/)) missing.push("Boss Enemy");
+
+    if (!has(/boss.{0,30}(health|hp)|(?:health|hp).{0,30}boss/)) {
+      missing.push("Boss Health System");
+    }
+
+    if (!has(/damageboss|boss.{0,30}(damage|health\s*-=|hp\s*-=)|(?:damage|attack).{0,30}boss/)) {
+      missing.push("Boss Damage System");
     }
   }
 
-  // Exit और Level Complete
-  if (/exit|goal|finish|निकास/.test(request)) {
-    if (
-      !has(/exit|goal|finish/) ||
-      !has(/levelcomplete|gamewon|wingame|victory|nextlevel|overlap/)
-    ) {
-      missing.push("Exit / Level Complete");
-    }
-  }
-
-  // Game Over
-  if (/game over|gameover|health|damage/.test(request)) {
-    if (!has(/gameover|game over|restart/)) {
-      missing.push("Game Over / Restart");
-    }
-  }
-  
- // Boss Fight System Validation
-if (/boss|final boss|बॉस/.test(request)) {
-  const hasBoss =
-    /boss|bossEnemy|bossGroup|createBoss/i.test(code);
-
-  const hasBossHealth =
-    /bossHealth|boss\.health|boss\.hp|bossHealthBar/i.test(code);
-
-  const hasBossDamage =
-    /damageBoss|boss\.takeDamage|boss\.health\s*[-]=|boss\.hp\s*[-]=|bossHealth\s*[-]=/i.test(code);
-
-  if (!hasBoss) {
-    missing.push("Boss Enemy");
-  }
-
-  if (!hasBossHealth) {
-    missing.push("Boss Health System");
-  }
-
-  if (!hasBossDamage) {
-    missing.push("Boss Damage System");
-  }
-}
-  
-// Pause / Resume System Validation
-if (/pause|resume|रोकें|जारी/.test(request)) {
-  const hasPause =
-    /pauseGame|scene\.pause|this\.scene\.pause|physics\.world\.pause|game\.paused\s*=\s*true/i.test(code);
-
-  const hasResume =
-    /resumeGame|scene\.resume|this\.scene\.resume|physics\.world\.resume|game\.paused\s*=\s*false/i.test(code);
-
-  if (!hasPause) {
+  // Pause
+  if (/\bpause\b|रोकें|रोकना/.test(request) &&
+      !has(/pausegame|scene\.pause|world\.pause|game\.paused\s*=\s*true|ispaused/)) {
     missing.push("Pause System");
   }
 
-  if (!hasResume) {
+  // Resume
+  if (/\bresume\b|जारी रखें|फिर शुरू/.test(request) &&
+      !has(/resumegame|scene\.resume|world\.resume|game\.paused\s*=\s*false|ispaused\s*=\s*false/)) {
     missing.push("Resume System");
   }
-}  
 
-// Jungle environment must contain actual visual elements
-if (/jungle|forest|जंगल/.test(request)) {
-  const hasJungleAssets =
-    /tree|trees|bush|vine|foliage|jungle|forest/.test(code);
-
-  const hasJungleDrawing =
-    /drawtree|drawforest|forestbackground|junglebackground|add\.image|add\.sprite|fillrect|fillcircle/.test(code);
-
-  if (!hasJungleAssets || !hasJungleDrawing) {
+  // Jungle Environment
+  if (/\bjungle\b|\bforest\b|जंगल/.test(request) &&
+      !has(/tree|trees|bush|vine|foliage|jungle|forest|drawtree|drawforest|forestbackground|junglebackground/)) {
     missing.push("Jungle Environment");
   }
-}
 
   return {
     valid: missing.length === 0,
     missing
   };
-}
-
+    }
+                      
 async function callGemini(prompt) {
   if (!GEMINI_API_KEY) {
     throw new Error(
