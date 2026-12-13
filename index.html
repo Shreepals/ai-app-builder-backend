@@ -14610,22 +14610,40 @@ function openDeveloperMode2d() {
   document.getElementById("developerModeStatus2d").style.display = "block";
 }
 
-async function generateAIGame2d() {
-  const name = document.getElementById("aiGameName2d").value.trim();
+function generateAIGame2d() {
+  const gameName = document.getElementById("aiGameName2d").value.trim();
   const genre = document.getElementById("aiGameGenre2d").value;
   const idea = document.getElementById("aiGameIdea2d").value.trim();
-
   const status = document.getElementById("aiGameStatus2d");
 
-  if (!name || !idea) {
+  if (!gameName || !idea) {
     status.textContent = "Game का नाम और Idea लिखें।";
     return;
   }
 
-  status.textContent = "AI Game Generator से कनेक्शन जोड़ना बाकी है।";
+  const completeIdea =
+    `एक पूरा खेलने योग्य 2D ${genre} गेम बनाओ।
+Game Name: ${gameName}
+Game Idea: ${idea}
 
-  // अगले चरण में इसे आपके मौजूदा Backend API से जोड़ेंगे।
-}
+Player, Objects, Levels, Collision, Game Rules,
+Mobile Controls और जीतने-हारने की व्यवस्था बनाओ।
+Phaser 2D Scene डेटा भी लौटाओ।`;
+
+  document.getElementById("appName").value = gameName;
+  document.getElementById("idea").value = completeIdea;
+  document.getElementById("theme").value = "Gaming";
+
+  const phaser = document.querySelector(
+    'input[name="engine"][value="phaser"]'
+  );
+
+  if (phaser) phaser.checked = true;
+
+  status.textContent = "AI Game बनाया जा रहा है...";
+
+  document.getElementById("generateForm").requestSubmit();
+}  
   
 </script>
 </body>
