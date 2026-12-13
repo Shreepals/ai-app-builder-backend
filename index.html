@@ -377,7 +377,45 @@ header{
       <button class="btn secondary" id="addCoin2d">+ Coin</button>
       <button class="btn secondary" id="addExit2d">🏁 Exit / Goal</button>
     </div>
+    
+<!-- ===== UNIVERSAL 2D OBJECT PALETTE ===== -->
 
+<div id="universalObjectPalette2d"
+style="background:#10192c;padding:15px;border-radius:12px;margin:15px 0;">
+
+  <h3>🧰 Universal 2D Object Palette</h3>
+
+  <p style="color:#9eacc5;">
+    Game Genre चुनें और अपने Scene में Objects जोड़ें।
+  </p>
+
+  <select id="objectGenre2d"
+  style="width:100%;padding:12px;margin:8px 0;border-radius:8px;">
+
+    <option value="All">All Objects</option>
+    <option value="Platformer">Platformer</option>
+    <option value="Racing">Racing</option>
+    <option value="Shooter">Shooting</option>
+    <option value="Sports">Sports</option>
+    <option value="Puzzle">Puzzle</option>
+    <option value="Adventure">Adventure</option>
+    <option value="Simulation">Simulation</option>
+
+  </select>
+
+  <div id="objectPaletteList2d"
+  style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;">
+  </div>
+
+  <p id="objectPaletteStatus2d"
+  style="color:#9eacc5;margin-top:12px;">
+    Object चुनकर Scene में जोड़ें।
+  </p>
+
+</div>
+
+<!-- ===== UNIVERSAL OBJECT PALETTE END ===== -->
+    
     <label>Scene का नाम</label>
     <input id="sceneName2d" value="Main Scene">
     
@@ -10117,6 +10155,129 @@ document.getElementById("addCoin2d").onclick = () =>
 
 document.getElementById("addExit2d").onclick = () =>
   addObject2d("Exit", "🏁", "#168b55");  
+
+// ===== UNIVERSAL 2D OBJECT PALETTE SYSTEM =====
+
+const universalObjects2d = [
+
+  // Basic Objects
+  {type:"Player",emoji:"🧍",color:"#2456a6",genres:["Platformer","Adventure"]},
+  {type:"Enemy",emoji:"👾",color:"#a52d45",genres:["Platformer","Shooter","Adventure"]},
+  {type:"Platform",emoji:"🟫",color:"#80552e",genres:["Platformer"]},
+  {type:"Wall",emoji:"🧱",color:"#606b7a",genres:["Platformer","Adventure"]},
+  {type:"Coin",emoji:"🪙",color:"#b18a18",genres:["Platformer","Adventure"]},
+  {type:"Exit",emoji:"🏁",color:"#168b55",genres:["Platformer","Adventure"]},
+
+  // Racing Objects
+  {type:"Car",emoji:"🚗",color:"#2563eb",genres:["Racing"]},
+  {type:"Road",emoji:"🛣️",color:"#4b5563",genres:["Racing"]},
+  {type:"Checkpoint",emoji:"🚩",color:"#16a34a",genres:["Racing"]},
+
+  // Shooter Objects
+  {type:"Bullet",emoji:"🔴",color:"#dc2626",genres:["Shooter"]},
+  {type:"Weapon",emoji:"🔫",color:"#475569",genres:["Shooter"]},
+  {type:"Projectile",emoji:"💥",color:"#ea580c",genres:["Shooter"]},
+  {type:"Target",emoji:"🎯",color:"#ca8a04",genres:["Shooter","Puzzle"]},
+  {type:"Boss",emoji:"👹",color:"#991b1b",genres:["Shooter","Adventure"]},
+
+  // Sports Objects
+  {type:"Ball",emoji:"⚽",color:"#16a34a",genres:["Sports"]},
+  {type:"Goal",emoji:"🥅",color:"#0284c7",genres:["Sports"]},
+  {type:"Hoop",emoji:"🏀",color:"#ea580c",genres:["Sports"]},
+  {type:"Paddle",emoji:"🏓",color:"#7c3aed",genres:["Sports","Puzzle"]},
+
+  // Puzzle Objects
+  {type:"Brick",emoji:"🧱",color:"#b45309",genres:["Puzzle"]},
+  {type:"Card",emoji:"🃏",color:"#7c3aed",genres:["Puzzle"]},
+  {type:"Key",emoji:"🔑",color:"#ca8a04",genres:["Puzzle","Adventure"]},
+  {type:"Door",emoji:"🚪",color:"#92400e",genres:["Puzzle","Adventure"]},
+
+  // Adventure Objects
+  {type:"NPC",emoji:"🧑",color:"#0d9488",genres:["Adventure"]},
+  {type:"PowerUp",emoji:"⚡",color:"#eab308",genres:["Adventure","Shooter"]},
+  {type:"Collectible",emoji:"💎",color:"#0891b2",genres:["Adventure","Puzzle"]},
+
+  // Environment Objects
+  {type:"Obstacle",emoji:"🚧",color:"#b45309",genres:["Racing","Platformer"]},
+  {type:"Tree",emoji:"🌳",color:"#15803d",genres:["Adventure","Simulation"]},
+  {type:"Building",emoji:"🏠",color:"#64748b",genres:["Adventure","Simulation"]},
+  {type:"Water",emoji:"🌊",color:"#0284c7",genres:["Adventure","Simulation"]},
+  {type:"Food",emoji:"🍎",color:"#dc2626",genres:["Adventure","Simulation"]},
+
+  // Other Objects
+  {type:"Custom",emoji:"⭐",color:"#9333ea",genres:["Platformer","Racing","Shooter","Sports","Puzzle","Adventure","Simulation"]}
+];
+
+const objectGenreSelect2d =
+  document.getElementById("objectGenre2d");
+
+const objectPaletteList2d =
+  document.getElementById("objectPaletteList2d");
+
+function renderUniversalPalette2d() {
+
+  const selectedGenre = objectGenreSelect2d.value;
+
+  objectPaletteList2d.innerHTML = "";
+
+  const filteredObjects = universalObjects2d.filter(item => {
+
+    return selectedGenre === "All" ||
+           item.genres.includes(selectedGenre);
+
+  });
+
+  filteredObjects.forEach(item => {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "btn secondary";
+
+    button.style.cssText = `
+      width:100%;
+      padding:12px 5px;
+      background:${item.color};
+      color:white;
+      border:1px solid #ffffff30;
+      border-radius:8px;
+      font-size:14px;
+    `;
+
+    button.textContent = item.emoji + " " + item.type;
+
+    button.onclick = () => {
+
+      addObject2d(
+        item.type,
+        item.emoji,
+        item.color
+      );
+
+      document.getElementById("objectPaletteStatus2d").textContent =
+        item.type + " Object Scene में जोड़ दिया गया।";
+
+    };
+
+    objectPaletteList2d.appendChild(button);
+
+  });
+
+  if (filteredObjects.length === 0) {
+    objectPaletteList2d.textContent = "कोई Object उपलब्ध नहीं है।";
+  }
+}
+
+objectGenreSelect2d.addEventListener(
+  "change",
+  renderUniversalPalette2d
+);
+
+// पहली बार सभी Objects दिखाएँ
+renderUniversalPalette2d();
+
+// ===== UNIVERSAL 2D OBJECT PALETTE END =====
+  
   
 // ===== MOBILE PLAYER MOVEMENT =====
 
