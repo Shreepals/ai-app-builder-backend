@@ -2442,6 +2442,10 @@ $("generateForm").addEventListener("submit", async event => {
   btn.disabled = true;
 
   status("generateStatus", "AI आपका गेम बना रहा है। कृपया प्रतीक्षा करें…");
+  status(
+  "aiGameStatus2d",
+  "Backend से गेम बनाने का जवाब माँगा जा रहा है..."
+);
 
   const appName = $("appName").value.trim();
   const idea = $("idea").value.trim();
