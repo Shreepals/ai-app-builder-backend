@@ -14599,6 +14599,34 @@ document.getElementById("previewParticle2d")
 // ===== END 2D PARTICLE PREVIEW SYSTEM =====
       
 // ===== END 2D AUDIO SYSTEM =====  
+
+function openAIGameMode2d() {
+  document.getElementById("aiGamePanel2d").style.display = "block";
+  document.getElementById("developerModeStatus2d").style.display = "none";
+}
+
+function openDeveloperMode2d() {
+  document.getElementById("aiGamePanel2d").style.display = "none";
+  document.getElementById("developerModeStatus2d").style.display = "block";
+}
+
+async function generateAIGame2d() {
+  const name = document.getElementById("aiGameName2d").value.trim();
+  const genre = document.getElementById("aiGameGenre2d").value;
+  const idea = document.getElementById("aiGameIdea2d").value.trim();
+
+  const status = document.getElementById("aiGameStatus2d");
+
+  if (!name || !idea) {
+    status.textContent = "Game का नाम और Idea लिखें।";
+    return;
+  }
+
+  status.textContent = "AI Game Generator से कनेक्शन जोड़ना बाकी है।";
+
+  // अगले चरण में इसे आपके मौजूदा Backend API से जोड़ेंगे।
+}
+  
 </script>
 </body>
 </html>
