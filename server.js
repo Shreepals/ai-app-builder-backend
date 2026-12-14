@@ -1298,6 +1298,21 @@ ${idea}
 
 MISSING FEATURES:
 ${check.missing.join(", ")}
+${check.missing.includes("Jungle Environment") ? `
+JUNGLE ENVIRONMENT FIX (REQUIRED):
+- Add a clearly visible jungle background to the actual game.
+- Draw at least 5 trees using Phaser Graphics.
+- Draw tree trunks using fillRect().
+- Draw green tree leaves using fillCircle().
+- Draw bushes and grass using Phaser Graphics.
+- Add vines and forest decorations.
+- Use actual rendering code inside the Phaser scene create() function.
+- Use variable names containing tree, bush and grass.
+- Use graphics.fillStyle(), graphics.fillRect() and graphics.fillCircle().
+- Place jungle decorations behind the player.
+- Do not use comments as a substitute for actual drawing code.
+- Make sure the jungle is visible when the game starts.
+` : ""}
 
 EXISTING GAME HTML:
 ${html}
