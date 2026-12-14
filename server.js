@@ -1330,6 +1330,10 @@ Return ONLY valid JSON:
         };
 
         html = cleanHtml(repaired.html);
+        
+        if (!isCompleteHtml(html)) {
+          throw new Error("Gemini repair returned incomplete HTML.");
+        }
       }
 
       // दोबारा जाँच
