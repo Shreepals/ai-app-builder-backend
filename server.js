@@ -314,6 +314,27 @@ Create a detailed 3D game scene.
 Generate at least 12 to 20 scene objects whenever appropriate.
 ` : `
 For Phaser 2D games:
+- IMPORTANT: Keep the generated HTML and JavaScript compact.
+- NEVER generate Base64 images or data:image URLs.
+- NEVER embed large image files, SVG data URLs or image spritesheets.
+- Do not generate image assets as long encoded strings.
+- Create all simple game visuals using Phaser Graphics and shapes.
+- Use this.add.graphics(), fillStyle(), fillRect(), fillCircle()
+  and lineStyle() for drawing objects.
+- Use small CSS gradients and Phaser shapes for decoration.
+- Keep the complete HTML game code reasonably compact.
+- Do not repeat CSS, JavaScript functions or event listeners.
+
+JUNGLE ENVIRONMENT:
+- For jungle or forest games, create a visible jungle environment.
+- Draw multiple trees using Phaser Graphics.
+- Draw tree trunks using fillRect().
+- Draw green tree leaves using fillCircle().
+- Draw bushes, grass and vines using Phaser Graphics.
+- Add a forest background using simple shapes and gradients.
+- Place decorations behind the player and enemies.
+- Use actual visible drawing code, not only comments or variable names.
+- Do not use Base64 images for jungle decorations.
 - Create a genuine playable 2D game.
 - Use HTML Canvas or DOM.
 - Implement 2D movement, collision and game mechanics.
