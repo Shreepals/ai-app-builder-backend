@@ -886,6 +886,25 @@ function validateGeneratedGame(html, idea) {
   const missing = [];
 
   const has = (pattern) => pattern.test(code);
+  
+  // Jungle Environment
+  const isJungle =
+    /\b(jungle|forest|wild forest|tropical forest)\b|जंगल|वन/i.test(request);
+
+  if (isJungle) {
+    const hasTrees =
+      /tree|trees|trunk|leaves|foliage/i.test(code);
+
+    const hasPlants =
+      /bush|bushes|grass|vine|vines|vegetation/i.test(code);
+
+    const hasDrawing =
+      /fillcircle|fillrect|fillstyle|graphics|drawcircle|drawrect/i.test(code);
+
+    if (!hasTrees || !hasPlants || !hasDrawing) {
+      missing.push("Jungle Environment");
+    }
+  }
 
   // Game Genre पहचानें
   const isPuzzle =
