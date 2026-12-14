@@ -200,23 +200,7 @@ function sanitizeScene2d(scene, appName = "AI Game") {
 }
                          
 function isGameIdea(idea) {
-  return /\b(
-    game|gaming|2d|3d|racing|race|car|bike|driving|truck|train|
-    football|soccer|cricket|basketball|tennis|volleyball|badminton|
-    baseball|golf|shooting|shooter|fps|battle royale|fighting|
-    boxing|wrestling|martial arts|platformer|platform game|
-    runner|endless runner|adventure|arcade|puzzle|chess|cards|
-    card game|match|match-3|sudoku|board game|word game|quiz|
-    survival|horror|stealth|simulation|simulator|tycoon|farming|
-    farm|tower defense|strategy|rpg|mmorpg|role playing|
-    dungeon|roguelike|sandbox|open world|city builder|
-    management|idle game|clicker|rhythm game|music game|
-    maze|multiplayer|co-op|parkour|flight simulator|space game|
-    fishing|hunting|cooking game|restaurant game|dress up|
-    pet simulator|educational game|memory game
-  )\b|गेम|खेल|रेसिंग|क्रिकेट|फुटबॉल|पहेली|शूटिंग|एडवेंचर|खेती|किसान|दौड़|लड़ाई|शतरंज|सुडोकू|भूलभुलैया/i.test(
-    String(idea || "").replace(/\s+/g, " ")
-  );
+  return /\b(game|gaming|2d|3d|racing|race|car|bike|driving|truck|train|football|soccer|cricket|basketball|tennis|volleyball|badminton|baseball|golf|shooting|shooter|fps|battle royale|fighting|boxing|wrestling|martial arts|platformer|platform game|runner|endless runner|adventure|arcade|puzzle|chess|cards|card game|match|match-3|sudoku|board game|word game|quiz|survival|horror|stealth|simulation|simulator|tycoon|farming|farm|tower defense|strategy|rpg|mmorpg|role playing|dungeon|roguelike|sandbox|open world|city builder|management|idle game|clicker|rhythm game|music game|maze|multiplayer|co-op|parkour|flight simulator|space game|fishing|hunting|cooking game|restaurant game|dress up|pet simulator|educational game|memory game)\b|गेम|खेल|रेसिंग|क्रिकेट|फुटबॉल|पहेली|शूटिंग|एडवेंचर|खेती|किसान|दौड़|लड़ाई|शतरंज|सुडोकू|भूलभुलैया/i.test(String(idea || ""));
 }
 
 function selectedEngine(idea, engine) {
