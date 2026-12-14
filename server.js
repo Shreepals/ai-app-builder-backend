@@ -890,7 +890,7 @@ function validateGeneratedGame(html, idea) {
   // Jungle Environment
   const isJungle =
     /\b(jungle|forest|wild forest|tropical forest)\b|जंगल|वन/i.test(request);
-
+  
   if (isJungle) {
     const hasTrees =
       /tree|trees|trunk|leaves|foliage/i.test(code);
@@ -901,11 +901,17 @@ function validateGeneratedGame(html, idea) {
     const hasDrawing =
       /fillcircle|fillrect|fillstyle|graphics|drawcircle|drawrect/i.test(code);
 
+    console.log("JUNGLE VALIDATION DETAILS:", {
+      hasTrees,
+      hasPlants,
+      hasDrawing
+    });
+
     if (!hasTrees || !hasPlants || !hasDrawing) {
       missing.push("Jungle Environment");
     }
   }
-
+  
   // Game Genre पहचानें
   const isPuzzle =
     /\b(puzzle|chess|card game|matching game|match-?3|sudoku|board game)\b|सुडोकू|पहेली/.test(request);
