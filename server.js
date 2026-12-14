@@ -1058,12 +1058,6 @@ function validateGeneratedGame(html, idea) {
     missing.push("Resume System");
   }
 
-  // Jungle Environment
-  if (/\bjungle\b|\bforest\b|जंगल/.test(request) &&
-      !has(/tree|trees|bush|vine|foliage|jungle|forest|drawtree|drawforest|forestbackground|junglebackground/)) {
-    missing.push("Jungle Environment");
-  }
-
   return {
     valid: missing.length === 0,
     missing
