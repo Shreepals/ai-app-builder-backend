@@ -321,7 +321,6 @@ ${chosenEngine === "threejs" ? `
 - Generate 12 to 20 scene objects whenever appropriate.
 - Return scene2d as null.
 ` : chosenEngine === "phaser" ? `
-${chosenEngine === "phaser" ? `
 2D GAME INSTRUCTIONS:
 - Create a complete, playable 2D game using Phaser 3.
 - Understand the exact game genre requested by the user.
