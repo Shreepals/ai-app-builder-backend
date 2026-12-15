@@ -516,6 +516,8 @@ and explain which backend credentials or services are required.
 Never pretend a frontend-only demo provides real security,
 real payments or live external data.
 
+${isGame ? `
+
 ==================================================
 7. GAMES: DETECT THE CORRECT GENRE
 ==================================================
@@ -773,6 +775,8 @@ A 2D game must have actual 2D gameplay.
 
 Do not claim that complex commercial-quality graphics
 or complete multiplayer features exist unless implemented.
+
+` : ""}
 
 ==================================================
 9. TECHNICAL REQUIREMENTS
