@@ -231,10 +231,7 @@ function makePrompt({ idea, appName, theme = "Modern", engine = "auto" }) {
   const userIdea = String(idea || "").trim();
   const name = String(appName || "My AI App").trim();
   const design = String(theme || "Modern");
-
-  const gamePattern =
-  /\b(game|gaming|3d|2d|racing|race|car game|bike game|football|soccer|cricket|shooting|shooter|adventure|open world|platformer|runner|puzzle|chess|cards|survival|horror|fighting|battle|simulation|tycoon)\b|गेम|खेल|रेसिंग|क्रिकेट|फुटबॉल|शूटिंग|एडवेंचर/i;
-
+  
 const isGame = isGameIdea(userIdea);  
 const chosenEngine = engine;
 
