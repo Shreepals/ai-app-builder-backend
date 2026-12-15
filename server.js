@@ -267,10 +267,19 @@ Return ONLY valid JSON with ALL these fields:
   "appName": "string",
   "summary": "string",
   "features": ["string"],
-  "engine": "phaser",
+  "engine": "${chosenEngine}",
   "html": "<!DOCTYPE html>...complete HTML...</html>",
-  "scene3d": [],
-  "scene2d": {
+  "scene3d": ${chosenEngine === "threejs" ? `[
+    {
+      "name": "Player",
+      "kind": "cube",
+      "color": "#00ff00",
+      "position": {"x": 0, "y": 1, "z": 0},
+      "rotation": {"x": 0, "y": 0, "z": 0},
+      "scale": {"x": 1, "y": 1, "z": 1}
+    }
+  ]` : "[]"},
+  "scene2d": ${chosenEngine === "phaser" ? `{
     "name": "Game Scene",
     "objects": [],
     "tiles": [],
@@ -282,122 +291,81 @@ Return ONLY valid JSON with ALL these fields:
       "UI"
     ],
     "currentLayer": "Gameplay"
-  }
+  }` : "null"}
 }
 
 IMPORTANT:
-- The html field is REQUIRED and must never be omitted.
-- Always return a complete playable HTML game.
-- For Phaser, scene3d must be an empty array.
-- For Phaser, scene2d must contain the generated 2D scene.
-- Never return only scene2d or scene3d.
+- The html field is REQUIRED.
+- Always return complete working HTML and JavaScript.
+- The engine field must exactly match "${chosenEngine}".
 - Return all fields in the same JSON response.
-- Escape all HTML characters correctly for JSON.
+- Escape HTML characters correctly for JSON.
 
 ${chosenEngine === "threejs" ? `
-For every 3D game, scene3d must contain
-the actual 3D game objects needed for its initial scene.
-
-Use only these kind values:
-"cube", "sphere", "ground", "wall".
-
-Every scene3d object must include:
-name, kind, color, position, rotation, scale.
-
-The first object must be the Player.
-Create a detailed 3D game scene.
-Generate at least 12 to 20 scene objects whenever appropriate.
-} : chosenEngine === "phaser" ? `
-For Phaser 2D games:
-- IMPORTANT: Keep the generated HTML and JavaScript compact.
-- NEVER generate Base64 images or data:image URLs.
-- NEVER embed large image files, SVG data URLs or image spritesheets.
-- Do not generate image assets as long encoded strings.
-- Create all simple game visuals using Phaser Graphics and shapes.
-- Use this.add.graphics(), fillStyle(), fillRect(), fillCircle()
-  and lineStyle() for drawing objects.
-- Use small CSS gradients and Phaser shapes for decoration.
-- Keep the complete HTML game code reasonably compact.
-- Do not repeat CSS, JavaScript functions or event listeners.
-
-JUNGLE ENVIRONMENT:
-- For jungle or forest games, create a visible jungle environment.
-- Draw multiple trees using Phaser Graphics.
-- Draw tree trunks using fillRect().
-- Draw green tree leaves using fillCircle().
-- Draw bushes, grass and vines using Phaser Graphics.
-- Add a forest background using simple shapes and gradients.
-- Place decorations behind the player and enemies.
-- Use actual visible drawing code, not only comments or variable names.
-- Do not use Base64 images for jungle decorations.
-- Create a genuine playable 2D game.
-- Use HTML Canvas or DOM.
-- Implement 2D movement, collision and game mechanics.
-- COIN COLLECTION SYSTEM:
-  - When the game idea requires coins, create actual collectible coins.
-  - Create a Phaser physics group for coins.
-  - Spawn coins at suitable positions in the game world.
-  - Add a real physics overlap between the Player and the Coins group.
-  - When the Player touches a coin:
-    1. Remove or disable that coin.
-    2. Increase the player's score by 10.
-    3. Update the visible score display immediately.
-    4. Play a collection effect or sound if available.
-  - A collected coin must not be collectible again.
-  - Coins must work during actual gameplay, not just appear as decoration.
-  - Do not add this system when coins are not part of the requested game. 
-- Every 2D game MUST have mobile touch controls
-  designed for its actual game genre.
-- Do not force LEFT, RIGHT and JUMP on every game.
-- Platformer: LEFT, RIGHT, JUMP and ATTACK when needed.
-- Racing: STEER LEFT, STEER RIGHT, ACCELERATE and BRAKE.
-- Shooting: MOVE, AIM, FIRE and RELOAD when needed.
-- Football: MOVE, PASS, SHOOT and SPRINT.
-- Cricket: LEFT, RIGHT, SHOT and RUN.
-- Fighting: LEFT, RIGHT, PUNCH, KICK and BLOCK.
-- Puzzle: controls must match the puzzle rules.
-- Adventure: MOVE, JUMP, ATTACK and INTERACT when needed.
-- Survival: MOVE, ATTACK, INTERACT and other required actions.
-- Every control must operate the actual game.
+3D GAME INSTRUCTIONS:
+- Create a complete playable 3D game.
+- Use Three.js.
+- Return actual 3D objects in scene3d.
+- Use only these kind values:
+  cube, sphere, ground, wall.
+- Every object must include:
+  name, kind, color, position, rotation, scale.
+- The first object must be Player.
+- Generate 12 to 20 scene objects whenever appropriate.
+- Return scene2d as null.
+` : chosenEngine === "phaser" ? `
+2D GAME INSTRUCTIONS:
+- Create a complete playable Phaser 2D game.
+- Keep HTML and JavaScript compact.
+- Never generate Base64 images or data:image URLs.
+- Use Phaser Graphics and shapes for simple visuals.
+- Implement actual movement, collision and game mechanics.
+- Every 2D game must have mobile touch controls
+  suited to its actual genre.
 - Support pointerdown, pointerup, pointercancel
   and pointerleave events.
 - Prevent page scrolling while using game controls.
-- Keep suitable keyboard controls working on desktop.
-- Make all controls responsive for Android screens.
-- Do not add irrelevant or decorative controls.
-- Do not create any 3D objects.
+- Keep keyboard controls working on desktop.
+- Make controls responsive for Android screens.
+- Do not create 3D objects.
 - Return scene3d as an empty array.
-- Also return a scene2d object for the existing 2D Editor.
+- Return a scene2d object for the existing 2D Editor.
 - scene2d must contain:
   name, objects, tiles, events, layers, currentLayer.
 - Each object must contain:
-  type, emoji, name, layer, left, top, width, height, background.
+  type, emoji, name, layer, left, top,
+  width, height, background.
 - Allowed object types:
   Player, Enemy, Platform, Coin, Exit, Wall,
   Car, Road, Ball, Goal, Hoop, Paddle, Brick,
   Bullet, Weapon, PowerUp, Checkpoint, Door, Key,
   NPC, Boss, Obstacle, Tree, Building, Water,
   Food, Card, Target, Projectile, Collectible, Custom.
-- left, top, width and height must be numeric pixel values, not strings.
-  Example: left: 120, top: 200, width: 40, height: 40.
+- left, top, width and height must be numbers.
 - Use only these tile types:
   grass, sand, water, stone.
 - Each tile must contain:
   x, y, type, layer.
-- Tile x and y must be numeric pixel positions.
 - Use these layers:
   Background, Gameplay, Foreground, UI.
 - Put the Player object first.
-- Create a complete initial game scene with suitable objects and tiles.
 - Return events as an empty array for this first integration step.
+` : `
+REGULAR APP / WEBSITE INSTRUCTIONS:
+- Create the application or website requested by the user.
+- Do not create a game unless the user explicitly asks for one.
+- Do not load Phaser or Three.js.
+- Do not add game controls, players, enemies or game scenes.
+- Return scene3d as an empty array.
+- Return scene2d as null.
+- Focus on the requested app's actual features,
+  screens, forms, navigation and functionality.
 `}
-
-For non-game apps, return an empty scene3d array.
 
 ==================================================
 1. BUILD THE ACTUAL USER IDEA
 ==================================================
-
+  
 First understand exactly what the user wants.
 
 Identify:
