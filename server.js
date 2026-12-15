@@ -210,23 +210,23 @@ function selectedEngine(idea, engine) {
   if (engine === "threejs") return "threejs";
 
   if (engine === "auto") {
-    // यूजर ने साफ 2D कहा है
+
+    // साफ 2D गेम
     if (/\b2d\b|two dimensional|2-d/.test(text)) {
       return "phaser";
     }
 
-    // यूजर ने साफ 3D कहा है
-    if (/\b3d\b|three dimensional|3-d|open world|first person|pubg style|realistic 3d/.test(text)) {
+    // साफ 3D गेम
+    if (/\b3d\b|three dimensional|3-d|open world|first person|third person|pubg|battle royale|realistic 3d|3d racing|3d shooter|flight simulator|space simulator/i.test(text)) {
       return "threejs";
     }
 
-    // सामान्य गेम के लिए 2D
+    // बाकी सभी गेम Phaser में
     return isGameIdea(idea) ? "phaser" : "html";
   }
 
   return engine;
-}
-
+                                                                                                                                                                        }
 function makePrompt({ idea, appName, theme = "Modern", engine = "auto" }) {
   const userIdea = String(idea || "").trim();
   const name = String(appName || "My AI App").trim();
