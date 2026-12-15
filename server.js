@@ -307,7 +307,7 @@ name, kind, color, position, rotation, scale.
 The first object must be the Player.
 Create a detailed 3D game scene.
 Generate at least 12 to 20 scene objects whenever appropriate.
-` : `
+} : chosenEngine === "phaser" ? `
 For Phaser 2D games:
 - IMPORTANT: Keep the generated HTML and JavaScript compact.
 - NEVER generate Base64 images or data:image URLs.
