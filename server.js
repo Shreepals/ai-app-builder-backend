@@ -874,6 +874,58 @@ function validateGeneratedGame(html, idea) {
 
   const has = (pattern) => pattern.test(code);
   
+  function validateGeneratedGame(html, idea) {
+  const code = String(html || "").toLowerCase();
+  const request = String(idea || "").toLowerCase();
+  const missing = [];
+
+  const has = (pattern) => pattern.test(code);
+
+  // Phaser Texture Validation
+  // गलत placeholder image URLs पकड़ें
+  const hasInvalidTextureUrl =
+    /\.load\.(?:image|spritesheet|atlas)\s*\(\s*['"`][^'"`]+['"`]\s*,\s*['"`]#['"`]/i.test(code);
+
+  // Load या Graphics से बनाए गए texture keys
+  const definedTextureKeys = new Set();
+
+  const textureDefinitionPatterns = [
+    /\.load\.(?:image|spritesheet|atlas)\s*\(\s*['"`]([^'"`]+)['"`]/gi,
+    /\.generateTexture\s*\(\s*['"`]([^'"`]+)['"`]/gi
+  ];
+
+  for (const pattern of textureDefinitionPatterns) {
+    let match;
+
+    while ((match = pattern.exec(code)) !== null) {
+      definedTextureKeys.add(match[1]);
+    }
+  }
+
+  // Sprite और Image में इस्तेमाल किए गए texture keys
+  const usedTextureKeys = [];
+
+  const textureUsePattern =
+    /\.(?:add\.(?:sprite|image)|physics\.add\.sprite)\s*\([^,]*(?:,\s*[^,]*)?\s*,\s*['"`]([^'"`]+)['"`]\s*\)/gi;
+
+  let textureUseMatch;
+
+  while ((textureUseMatch = textureUsePattern.exec(code)) !== null) {
+    usedTextureKeys.push(textureUseMatch[1]);
+  }
+
+  const hasUndefinedTexture = usedTextureKeys.some(
+    (key) => !definedTextureKeys.has(key)
+  );
+
+  if (hasInvalidTextureUrl) {
+    missing.push("Invalid Phaser Texture URL");
+  }
+
+  if (hasUndefinedTexture) {
+    missing.push("Missing or undefined Phaser Texture");
+  }
+  
   // Jungle Environment
   const isJungle =
     /\b(jungle|forest|wild forest|tropical forest)\b|जंगल|वन/i.test(request);
