@@ -321,19 +321,33 @@ ${chosenEngine === "threejs" ? `
 - Generate 12 to 20 scene objects whenever appropriate.
 - Return scene2d as null.
 ` : chosenEngine === "phaser" ? `
+${chosenEngine === "phaser" ? `
 2D GAME INSTRUCTIONS:
-- Create a complete playable Phaser 2D game.
-- Keep HTML and JavaScript compact.
-- Never generate Base64 images or data:image URLs.
-- Use Phaser Graphics and shapes for simple visuals.
-- Implement actual movement, collision and game mechanics.
-- Every 2D game must have mobile touch controls
-  suited to its actual genre.
-- Support pointerdown, pointerup, pointercancel
-  and pointerleave events.
-- Prevent page scrolling while using game controls.
+- Create a complete, playable 2D game using Phaser 3.
+- Understand the exact game genre requested by the user.
+- Support platformer, adventure, action, fighting, shooting,
+  racing, sports, cricket, football, puzzle, arcade, survival,
+  horror, simulation, strategy, RPG and other 2D genres.
+- Implement gameplay systems suitable for the requested genre.
+- Create a complete game loop with start, playing, win and game-over states.
+- Add player movement, physics, collision and controls as required.
+- Add enemies, NPCs, collectibles, obstacles, levels and scoring
+  whenever the requested game needs them.
+- Every game must have responsive mobile touch controls.
 - Keep keyboard controls working on desktop.
-- Make controls responsive for Android screens.
+- Support pointerdown, pointerup, pointercancel and pointerleave.
+- Prevent page scrolling while using game controls.
+- Use Phaser Graphics to draw simple backgrounds, player,
+  enemies, platforms, coins, roads and other game objects.
+- Generate valid textures with graphics.generateTexture()
+  before using those texture keys in sprites.
+- Never use undefined texture keys.
+- Never use null as a texture for Arcade Physics sprites.
+- Never use invalid placeholder image URLs such as "#".
+- Do not load external images unless a valid URL is provided.
+- Do not depend on external images for essential gameplay.
+- Ensure all physics bodies and collisions are correctly configured.
+- Keep the game responsive on Android screens.
 - Do not create 3D objects.
 - Return scene3d as an empty array.
 - Return a scene2d object for the existing 2D Editor.
