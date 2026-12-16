@@ -1345,17 +1345,33 @@ if (actualEngine === "phaser") {
   // कोई फीचर गायब हो तो AI से एक बार ठीक करवाएँ
   if (!check.valid) {
     console.log("Missing game features:", check.missing);
-   
+     
  const repairPrompt = `
-You are an expert Phaser 2D game developer.
+You are an expert Phaser 3 game developer and game repair engineer.
+
+Your task is to repair the EXISTING game HTML.
+Do not create an unrelated game or replace the game with a demo.
 
 USER GAME REQUEST:
 ${idea}
 
 MISSING FEATURES:
 ${check.missing.join(", ")}
+
+IMPORTANT RULES:
+- Fix every feature listed in MISSING FEATURES.
+- Preserve all existing working gameplay.
+- Preserve the existing Player, controls, physics and game layout.
+- Do not remove existing working features.
+- Do not create duplicate Player characters.
+- Use Phaser 3 APIs correctly.
+- Add real executable JavaScript code, not comments or descriptions.
+- Put all new game logic inside the correct Phaser scene methods.
+- Return the complete updated standalone HTML document.
+
 ${check.missing.some((item) => item.includes("Texture")) ? `
 PHASER TEXTURE FIX (REQUIRED):
+
 - Fix every invalid or missing Phaser texture.
 - Never use "#" as an image URL.
 - Define every texture key before using it.
@@ -1363,45 +1379,150 @@ PHASER TEXTURE FIX (REQUIRED):
 - Call generateTexture() before creating sprites that use it.
 - Keep texture key names identical everywhere.
 - Preserve all existing gameplay, controls and levels.
-- Return the complete updated HTML.
 ` : ""}
+
 ${check.missing.includes("Jungle Environment") ? `
 JUNGLE ENVIRONMENT FIX (REQUIRED):
-- Add a clearly visible jungle background to the actual game.
-- Draw at least 5 trees using Phaser Graphics.
+
+- Add a clearly visible jungle environment to the actual game.
+- Draw at least 5 different trees using Phaser Graphics.
 - Draw tree trunks using fillRect().
 - Draw green tree leaves using fillCircle().
-- Draw bushes and grass using Phaser Graphics.
-- Add vines and forest decorations.
-- Use actual rendering code inside the Phaser scene create() function.
-- Use variable names containing tree, bush and grass.
+- Add bushes, grass, vines and forest decorations.
 - Use graphics.fillStyle(), graphics.fillRect() and graphics.fillCircle().
-- Place jungle decorations behind the player.
-- Do not use comments as a substitute for actual drawing code.
-- Make sure the jungle is visible when the game starts.
+- Use actual drawing code inside the Phaser scene create() function.
+- Use variable names containing tree, bush and grass.
+- Place jungle decorations behind the Player.
+- Add multiple shades of green and natural forest colors.
+- Make sure the jungle is visible immediately when the game starts.
+- Do not use comments as a substitute for drawing code.
+` : ""}
+
+${check.missing.includes("Enemy System") || check.missing.includes("Enemy Chase AI") ? `
+ENEMY SYSTEM FIX (REQUIRED):
+
+- Create at least one visible Enemy separate from the Player.
+- Create the Enemy using a valid Phaser texture.
+- Add the Enemy to the correct Phaser physics group or physics body.
+- Give the Enemy its own x and y position.
+- Implement automatic patrol movement.
+- Make the Enemy turn around at patrol boundaries.
+- If the requested game requires chasing, make the Enemy follow the Player.
+- Use actual distance or position calculations for chase behavior.
+- Add collision between Enemy and platforms or ground.
+- Keep Enemy inside the playable game world.
+- Prevent duplicate Enemy creation.
+- Do not use the Player object as the Enemy.
+- Add real Enemy movement code inside the scene update() function.
+- Ensure the Enemy is visible and moving during gameplay.
+` : ""}
+
+${check.missing.includes("Health and Damage") ? `
+HEALTH AND DAMAGE FIX (REQUIRED):
+
+- Add a real Player health variable, for example playerHealth.
+- Set a sensible starting health value, such as 100.
+- Create a visible health display on the game screen.
+- Detect actual collision or overlap between Player and Enemy.
+- Apply damage when the Player touches an Enemy.
+- Create a takeDamage() function or equivalent working logic.
+- Prevent damage from being applied every frame during one continuous contact.
+- Use a short damage cooldown or invulnerability timer.
+- Update the health display whenever health changes.
+- Do not allow health to go below zero.
+- When health reaches zero, trigger a real Game Over state.
+- Stop or disable Player movement after Game Over.
+- Make sure the health system works during actual gameplay.
+` : ""}
+
+${check.missing.includes("Working Coin Collection System") ? `
+COIN COLLECTION FIX (REQUIRED):
+
+- Create visible Coin collectibles in the game.
+- Use valid Phaser textures for every Coin.
+- Add Coins to a Phaser physics group or equivalent.
+- Create real Player-Coin overlap detection using physics.add.overlap().
+- When Player touches a Coin, call a collectCoin() function.
+- Increase the score by 10 for each collected Coin.
+- Update the visible score display immediately.
+- Remove the collected Coin using coin.destroy().
+- Prevent the same Coin from increasing the score more than once.
+- Keep uncollected Coins visible.
+- Make sure Coin collection works during actual gameplay.
+` : ""}
+
+${check.missing.includes("Score System") ? `
+SCORE SYSTEM FIX (REQUIRED):
+
+- Create a working score variable.
+- Display the score on the game screen.
+- Update the score when the Player completes the relevant action.
+- Make sure the displayed score always matches the actual score.
+` : ""}
+
+${check.missing.includes("Player Movement") ? `
+PLAYER MOVEMENT FIX (REQUIRED):
+
+- Ensure exactly one playable Player exists.
+- Add working left and right movement.
+- Add keyboard controls.
+- Add working mobile touch controls.
+- Use Phaser physics velocity or suitable movement logic.
+- Keep the Player inside the game world.
+` : ""}
+
+${check.missing.includes("Jump System") ? `
+JUMP SYSTEM FIX (REQUIRED):
+
+- Add a working jump action.
+- Allow jumping only when the Player is on the ground.
+- Use Phaser Arcade Physics velocity.
+- Ensure gravity and ground collision work correctly.
+` : ""}
+
+${check.missing.includes("Exit / Level Complete") ? `
+EXIT AND LEVEL COMPLETE FIX (REQUIRED):
+
+- Add a visible Exit or Goal object.
+- Detect when the Player reaches the Exit.
+- Display a Level Complete or Victory message.
+- Stop normal gameplay after winning.
 ` : ""}
 
 EXISTING GAME HTML:
 ${html}
 
-TASK:
-1. Implement every missing feature listed above.
-2. Preserve all existing working gameplay.
-3. Keep HTML, CSS and JavaScript compact.
-4. Do not use Base64 images or data URLs.
-5. Use Phaser Graphics for simple visuals.
-6. Ensure mobile controls work.
-7. Return the complete updated HTML.
+REPAIR INSTRUCTIONS:
+
+1. Read the entire existing HTML and JavaScript carefully.
+2. Find the actual missing game features.
+3. Implement every requested repair using working Phaser code.
+4. Reuse existing Player, Enemy, Coin and game objects when possible.
+5. Do not create duplicate event handlers or physics bodies.
+6. Keep all existing mobile and keyboard controls working.
+7. Keep existing game levels and gameplay intact.
+8. Do not use external image URLs for essential game objects.
+9. Do not use fake placeholder features.
+10. Return one complete HTML document, not code snippets.
+
+FINAL CHECK:
+- Jungle graphics must actually render.
+- Enemy must actually appear and move.
+- Player health must decrease after Enemy damage.
+- Coins must disappear after collection.
+- Score must increase after collecting Coins.
+- All repaired features must work in the actual Phaser game.
+- The HTML must contain complete opening and closing html tags.
 
 Return ONLY valid JSON:
 {
   "appName": "${appName}",
   "summary": "Repaired game",
   "features": [],
-  "html": "COMPLETE HTML HERE"
+  "html": "COMPLETE UPDATED HTML HERE"
 }
 `;
-  
+      
     try {
       const repaired = await callGemini(repairPrompt);
 
