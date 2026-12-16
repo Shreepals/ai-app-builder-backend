@@ -902,9 +902,11 @@ function validateGeneratedGame(html, idea) {
 
   const textureDefinitionPatterns = [
     /\.load\.(?:image|spritesheet|atlas)\s*\(\s*['"`]([^'"`]+)['"`]/gi,
-    /\.generateTexture\s*\(\s*['"`]([^'"`]+)['"`]/gi
+    /\.generateTexture\s*\(\s*['"`]([^'"`]+)['"`]/gi,
+    /\.textures\.(?:createCanvas|addCanvas|addImage|addBase64|addSpriteSheet)\s*\(\s*['"`]([^'"`]+)['"`]/gi,
+    /\.textureManager\.(?:addCanvas|addImage|addBase64|addSpriteSheet)\s*\(\s*['"`]([^'"`]+)['"`]/gi
   ];
-
+  
   for (const pattern of textureDefinitionPatterns) {
     let match;
 
