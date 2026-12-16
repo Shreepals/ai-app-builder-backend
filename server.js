@@ -1380,13 +1380,17 @@ IMPORTANT RULES:
 ${check.missing.some((item) => item.includes("Texture")) ? `
 PHASER TEXTURE FIX (REQUIRED):
 
-- Fix every invalid or missing Phaser texture.
-- Never use "#" as an image URL.
-- Define every texture key before using it.
-- Use Phaser Graphics to create missing textures.
-- Call generateTexture() before creating sprites that use it.
-- Keep texture key names identical everywhere.
-- Preserve all existing gameplay, controls and levels.
+- Inspect every texture key used by add.sprite(), add.image() and physics.add.sprite().
+- Define every missing texture before creating any sprite or image that uses it.
+- If jungle_bg is used but not defined, create it using Phaser Graphics and generateTexture('jungle_bg', width, height).
+- If player is used but not defined, create it using Phaser Graphics and generateTexture('player', width, height).
+- Use this.make.graphics({ x: 0, y: 0, add: false }) to create textures.
+- Draw actual visible shapes before calling generateTexture().
+- Call generateTexture() before using the texture key.
+- Do not use external image URLs or placeholder URLs.
+- Do not use undefined texture keys.
+- Keep existing valid textures and gameplay intact.
+- Return complete working HTML.
 ` : ""}
 
 ${check.missing.includes("Jungle Environment") ? `
