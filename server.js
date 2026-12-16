@@ -336,8 +336,16 @@ ${chosenEngine === "threejs" ? `
 - Keep keyboard controls working on desktop.
 - Support pointerdown, pointerup, pointercancel and pointerleave.
 - Prevent page scrolling while using game controls.
-- Use Phaser Graphics to draw simple backgrounds, player,
-  enemies, platforms, coins, roads and other game objects.
+- Create detailed, professional-quality 2D game graphics.
+- Do not use plain squares, circles or basic shapes as final game characters.
+- Create visually detailed Player, Enemy, NPC and Boss characters.
+- Create attractive environments with layered backgrounds, detailed trees, leaves, grass, rocks, water and decorations.
+- Use locally generated Canvas textures with multiple visual details, shading, highlights and outlines.
+- Create separate animation frames for idle, running, jumping, attacking and taking damage when appropriate.
+- Create detailed platforms, coins, collectibles and game objects.
+- Use parallax background layers where suitable.
+- Keep all graphics self-contained without requiring external image downloads.
+- Match the art style to the requested game genre.
 - Generate valid textures with graphics.generateTexture()
   before using those texture keys in sprites.
 - Never use undefined texture keys.
