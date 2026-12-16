@@ -924,6 +924,14 @@ function validateGeneratedGame(html, idea) {
   while ((textureUseMatch = textureUsePattern.exec(code)) !== null) {
     usedTextureKeys.push(textureUseMatch[1]);
   }
+  
+  console.log("TEXTURE VALIDATION DETAILS:", {
+  definedTextureKeys: [...definedTextureKeys],
+  usedTextureKeys,
+  undefinedTextureKeys: usedTextureKeys.filter(
+    key => !definedTextureKeys.has(key)
+  )
+});
 
   const hasUndefinedTexture = usedTextureKeys.some(
     (key) => !definedTextureKeys.has(key)
