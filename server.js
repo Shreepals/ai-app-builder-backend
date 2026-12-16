@@ -1389,6 +1389,14 @@ JUNGLE ENVIRONMENT FIX (REQUIRED):
 - Draw tree trunks using fillRect().
 - Draw green tree leaves using fillCircle().
 - Add bushes, grass, vines and forest decorations.
+- IMPORTANT: You MUST create actual visible bush, grass and vine objects.
+- Declare variables with these exact names: bush, grass and vine.
+- Draw bushes using Phaser Graphics fillCircle() or fillRect().
+- Draw grass using Phaser Graphics fillRect() or fillTriangle().
+- Draw vines using Phaser Graphics lineStyle() and lineBetween().
+- Add these objects inside the create() function.
+- Do not skip any of these three objects.
+- These must be real visible drawings, not comments.
 - Use graphics.fillStyle(), graphics.fillRect() and graphics.fillCircle().
 - Use actual drawing code inside the Phaser scene create() function.
 - Use variable names containing tree, bush and grass.
