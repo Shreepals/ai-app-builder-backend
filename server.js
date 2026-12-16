@@ -1384,38 +1384,43 @@ PHASER TEXTURE FIX (REQUIRED):
 ${check.missing.includes("Jungle Environment") ? `
 JUNGLE ENVIRONMENT FIX (REQUIRED):
 
-- Add a clearly visible jungle environment to the actual game.
-- Draw at least 5 different trees using Phaser Graphics.
-- Draw tree trunks using fillRect().
-- Draw green tree leaves using fillCircle().
-- Add bushes, grass, vines and forest decorations.
-- IMPORTANT: You MUST create actual visible bush, grass and vine objects.
-- Declare variables with these exact names: bush, grass and vine.
-- Draw bushes using Phaser Graphics fillCircle() or fillRect().
-- Draw grass using Phaser Graphics fillRect() or fillTriangle().
-- Draw vines using Phaser Graphics lineStyle() and lineBetween().
-- Add these objects inside the create() function.
-- Do not skip any of these three objects.
-- These must be real visible drawings, not comments.
-- Use graphics.fillStyle(), graphics.fillRect() and graphics.fillCircle().
-- Use actual drawing code inside the Phaser scene create() function.
-- IMPORTANT: Create a Phaser Graphics variable using this exact standalone name:
-  const tree = this.add.graphics();
-- Use this exact variable named tree to draw all jungle trees.
-- Use tree.fillStyle() to set different natural colors.
-- Use tree.fillRect() to draw at least 5 separate tree trunks.
-- Use tree.fillCircle() to draw green leaves and tree canopies.
-- Draw all 5 trees at different positions in the game world.
-- Create visible bushes using a separate bush variable.
-- Create visible grass using a separate grass variable.
-- Create visible vines using a separate vine variable.
-- All tree, bush, grass and vine drawings must be real Phaser Graphics objects.
-- Put the drawing code inside the Phaser Scene create() function.
-- Do not use comments or text descriptions instead of actual drawing code.
-- Place jungle decorations behind the Player.
-- Add multiple shades of green and natural forest colors.
-- Make sure the jungle is visible immediately when the game starts.
-- Do not use comments as a substitute for drawing code.
+- Build a rich, detailed, visually attractive 2D jungle environment.
+- Do NOT create the final jungle using only basic Phaser Graphics circles and rectangles.
+- Generate actual Canvas textures using:
+  this.textures.createCanvas(key, width, height).
+- Draw into each texture using its 2D canvas context.
+- Call texture.refresh() after drawing each texture.
+- Create a large jungle background texture with:
+  layered distant forest, hills, sky light, atmospheric depth,
+  tree silhouettes, ground, foliage and natural color gradients.
+- Create separate detailed tree textures with:
+  textured trunks, roots, layered leaf clusters, highlights,
+  shadows and natural color variations.
+- Create separate bush, grass, vine and rock textures.
+- Use multiple variations of trees and decorations.
+- Add the background and decorations as Phaser images,
+  not just invisible variables or comments.
+- Place the background behind all gameplay objects.
+- Place distant trees behind near trees to create depth.
+- Place bushes, grass, vines and rocks near the ground.
+- Use different positions and sizes for decorations.
+- Make the jungle fill the playable world without covering
+  the Player, Enemy, platforms or important gameplay objects.
+- Calculate background placement using the actual game
+  world dimensions and camera dimensions.
+- Set suitable depths so the Player remains visible.
+- Keep the jungle visually consistent with the requested game.
+- Do not load external images or depend on image URLs.
+- Use unique texture keys and define each texture before
+  creating images that use it.
+- Avoid duplicate decoration creation.
+- Ensure all generated textures are valid and visible
+  immediately when the game starts.
+- Preserve existing Player movement, physics, collisions,
+  controls, scoring, health and game logic.
+- Put texture creation and scene placement inside create()
+  or suitable helper functions called from create().
+- Return complete working Phaser 3 code.
 ` : ""}
 
 ${check.missing.includes("Enemy System") || check.missing.includes("Enemy Chase AI") ? `
