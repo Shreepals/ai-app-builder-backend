@@ -874,13 +874,6 @@ function validateGeneratedGame(html, idea) {
 
   const has = (pattern) => pattern.test(code);
   
-  function validateGeneratedGame(html, idea) {
-  const code = String(html || "").toLowerCase();
-  const request = String(idea || "").toLowerCase();
-  const missing = [];
-
-  const has = (pattern) => pattern.test(code);
-
   // Phaser Texture Validation
   // गलत placeholder image URLs पकड़ें
   const hasInvalidTextureUrl =
