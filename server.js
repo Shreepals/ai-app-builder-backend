@@ -1336,6 +1336,17 @@ ${idea}
 
 MISSING FEATURES:
 ${check.missing.join(", ")}
+${check.missing.some((item) => item.includes("Texture")) ? `
+PHASER TEXTURE FIX (REQUIRED):
+- Fix every invalid or missing Phaser texture.
+- Never use "#" as an image URL.
+- Define every texture key before using it.
+- Use Phaser Graphics to create missing textures.
+- Call generateTexture() before creating sprites that use it.
+- Keep texture key names identical everywhere.
+- Preserve all existing gameplay, controls and levels.
+- Return the complete updated HTML.
+` : ""}
 ${check.missing.includes("Jungle Environment") ? `
 JUNGLE ENVIRONMENT FIX (REQUIRED):
 - Add a clearly visible jungle background to the actual game.
