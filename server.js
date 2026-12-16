@@ -943,8 +943,8 @@ function validateGeneratedGame(html, idea) {
   
   if (isJungle) {  
   const hasTrees =
-    /\b(tree|trees|trunk|leaves|foliage|canopy|wood|bark|palm|oak|pine)\b/i.test(code);
-    
+    /tree|trees|trunk|leaves|foliage|canopy|wood|bark|palm|oak|pine/i.test(code);
+        
     const hasPlants =
       /bush|bushes|grass|vine|vines|vegetation/i.test(code);
 
