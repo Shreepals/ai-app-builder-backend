@@ -342,6 +342,16 @@ ${chosenEngine === "threejs" ? `
 - Create attractive environments with layered backgrounds, detailed trees, leaves, grass, rocks, water and decorations.
 - Use locally generated Canvas textures with multiple visual details, shading, highlights and outlines.
 - Create separate animation frames for idle, running, jumping, attacking and taking damage when appropriate.
+- Implement actual Phaser 3 animations using Phaser.Animations.
+- Create sprite sheets with multiple animation frames for each character.
+- Add idle, run, jump, fall, attack, hurt and death animations when suitable.
+- Use this.anims.create() to register animations.
+- Use this.anims.generateFrameNumbers() when using sprite sheets.
+- Play animations using sprite.play() at the correct gameplay events.
+- Change animation when the Player starts moving, jumps, lands or attacks.
+- Make Enemy animations respond to patrol, attack and damage states.
+- Keep animation smooth and avoid showing multiple characters at once.
+- Do not pretend static images are animated.
 - Create detailed platforms, coins, collectibles and game objects.
 - Use parallax background layers where suitable.
 - Keep all graphics self-contained without requiring external image downloads.
