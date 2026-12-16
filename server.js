@@ -941,10 +941,10 @@ function validateGeneratedGame(html, idea) {
   const isJungle =
     /\b(jungle|forest|wild forest|tropical forest)\b|जंगल|वन/i.test(request);
   
-  if (isJungle) {
-    const hasTrees =
-      /tree|trees|trunk|leaves|foliage/i.test(code);
-
+  if (isJungle) {  
+  const hasTrees =
+    /\b(tree|trees|trunk|leaves|foliage|canopy|wood|bark|palm|oak|pine)\b/i.test(code);
+    
     const hasPlants =
       /bush|bushes|grass|vine|vines|vegetation/i.test(code);
 
