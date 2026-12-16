@@ -1399,7 +1399,19 @@ JUNGLE ENVIRONMENT FIX (REQUIRED):
 - These must be real visible drawings, not comments.
 - Use graphics.fillStyle(), graphics.fillRect() and graphics.fillCircle().
 - Use actual drawing code inside the Phaser scene create() function.
-- Use variable names containing tree, bush and grass.
+- IMPORTANT: Create a Phaser Graphics variable using this exact standalone name:
+  const tree = this.add.graphics();
+- Use this exact variable named tree to draw all jungle trees.
+- Use tree.fillStyle() to set different natural colors.
+- Use tree.fillRect() to draw at least 5 separate tree trunks.
+- Use tree.fillCircle() to draw green leaves and tree canopies.
+- Draw all 5 trees at different positions in the game world.
+- Create visible bushes using a separate bush variable.
+- Create visible grass using a separate grass variable.
+- Create visible vines using a separate vine variable.
+- All tree, bush, grass and vine drawings must be real Phaser Graphics objects.
+- Put the drawing code inside the Phaser Scene create() function.
+- Do not use comments or text descriptions instead of actual drawing code.
 - Place jungle decorations behind the Player.
 - Add multiple shades of green and natural forest colors.
 - Make sure the jungle is visible immediately when the game starts.
