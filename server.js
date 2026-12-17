@@ -1413,7 +1413,17 @@ JUNGLE ENVIRONMENT FIX (REQUIRED):
 - Use clear code identifiers containing the word tree,
   such as treeTexture, treeGroup, treeTrunk and treeCanopy.
 
-- Create at least 3 visible bushes or grass/vine decorations.
+- Create at least 3 separate, visible jungle plant decorations.
+- Create and draw actual CanvasTextures with these exact keys:
+  'jungle_bush_1', 'jungle_grass_1', 'jungle_vine_1'.
+- Use variable names containing bush, grass and vine.
+- Draw visible leaves, grass blades and hanging vines
+  using the Canvas 2D context.
+- Call refresh() after drawing each CanvasTexture.
+- Add the bushes, grass and vines to the Phaser scene
+  using this.add.image().
+- Place them visibly near the ground and trees.
+- Do not only declare variables; actually draw and display them.
 
 - Every texture key used by add.image(), add.sprite() or
   physics.add.sprite() must be created before the object is added.
