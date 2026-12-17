@@ -1400,43 +1400,26 @@ PHASER TEXTURE FIX (REQUIRED):
 ${check.missing.includes("Jungle Environment") ? `
 JUNGLE ENVIRONMENT FIX (REQUIRED):
 
-- Build a rich, detailed, visually attractive 2D jungle environment.
-- Do NOT create the final jungle using only basic Phaser Graphics circles and rectangles.
-- Generate actual Canvas textures using:
-  this.textures.createCanvas(key, width, height).
-- Draw into each texture using its 2D canvas context.
-- Call texture.refresh() after drawing each texture.
-- Create a large jungle background texture with:
-  layered distant forest, hills, sky light, atmospheric depth,
-  tree silhouettes, ground, foliage and natural color gradients.
-- Create separate detailed tree textures with:
-  textured trunks, roots, layered leaf clusters, highlights,
-  shadows and natural color variations.
-- Create separate bush, grass, vine and rock textures.
-- Use multiple variations of trees and decorations.
-- Add the background and decorations as Phaser images,
-  not just invisible variables or comments.
-- Place the background behind all gameplay objects.
-- Place distant trees behind near trees to create depth.
-- Place bushes, grass, vines and rocks near the ground.
-- Use different positions and sizes for decorations.
-- Make the jungle fill the playable world without covering
-  the Player, Enemy, platforms or important gameplay objects.
-- Calculate background placement using the actual game
-  world dimensions and camera dimensions.
-- Set suitable depths so the Player remains visible.
-- Keep the jungle visually consistent with the requested game.
-- Do not load external images or depend on image URLs.
-- Use unique texture keys and define each texture before
-  creating images that use it.
-- Avoid duplicate decoration creation.
-- Ensure all generated textures are valid and visible
-  immediately when the game starts.
-- Preserve existing Player movement, physics, collisions,
-  controls, scoring, health and game logic.
-- Put texture creation and scene placement inside create()
-  or suitable helper functions called from create().
-- Return complete working Phaser 3 code.
+- Use Phaser CanvasTexture creation exactly like:
+  const treeTexture = this.textures.createCanvas('jungle_tree_1', 96, 160);
+  const treeContext = treeTexture.getContext();
+
+- Draw a visible trunk, roots and layered leaf canopy on treeContext.
+- Call treeTexture.refresh() after drawing.
+
+- Create and place at least 5 visible tree images using
+  this.add.image(x, y, 'jungle_tree_1') or other defined tree keys.
+
+- Use clear code identifiers containing the word tree,
+  such as treeTexture, treeGroup, treeTrunk and treeCanopy.
+
+- Create at least 3 visible bushes or grass/vine decorations.
+
+- Every texture key used by add.image(), add.sprite() or
+  physics.add.sprite() must be created before the object is added.
+
+- Do not merely declare tree variables: actually draw and place
+  the trees in the game scene.
 ` : ""}
 
 ${check.missing.includes("Enemy System") || check.missing.includes("Enemy Chase AI") ? `
