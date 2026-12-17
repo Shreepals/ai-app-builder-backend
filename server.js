@@ -340,8 +340,24 @@ ${chosenEngine === "threejs" ? `
 - Do not use plain squares, circles or basic shapes as final game characters.
 - Create visually detailed Player, Enemy, NPC and Boss characters.
 - Create attractive environments with layered backgrounds, detailed trees, leaves, grass, rocks, water and decorations.
-- Use locally generated Canvas textures with multiple visual details, shading, highlights and outlines.
-- Create separate animation frames for idle, running, jumping, attacking and taking damage when appropriate.
+- Create genuine illustrated 2D game art, not primitive geometric drawings.
+- Use detailed self-contained SVG artwork as actual game image assets.
+- Create separate illustrated SVG assets for Player, Enemy, trees,
+  bushes, grass, vines, rocks, flowers and background scenery.
+- Use detailed paths, layered shapes, gradients, highlights,
+  shadows, outlines and natural textures in the SVG artwork.
+- Create a beautiful multi-layer jungle background with distant
+  mountains, dense trees, foreground plants and atmospheric depth.
+- Use parallax scrolling for background layers.
+- Create detailed character artwork with recognizable body parts,
+  clothing, facial details and consistent proportions.
+- Create separate animation frames or sprite sheets for idle,
+  running, jumping, attacking and taking damage.
+- Load embedded SVG assets locally through Phaser's asset loader.
+- Do not use external image URLs for essential game artwork.
+- Do not use plain circles, rectangles or emojis as final artwork.
+- Do not use simple Canvas shapes as substitutes for illustrated sprites.
+- Make the final game visually resemble a polished 2D platformer.
 - Implement actual Phaser 3 animations using Phaser.Animations.
 - Create sprite sheets with multiple animation frames for each character.
 - Add idle, run, jump, fall, attack, hurt and death animations when suitable.
