@@ -962,32 +962,50 @@ function validateGeneratedGame(html, idea) {
   if (hasUndefinedTexture) {
     missing.push("Missing or undefined Phaser Texture");
   }
-  
-  // Jungle Environment
-  const isJungle =
-    /\b(jungle|forest|wild forest|tropical forest)\b|जंगल|वन/i.test(request);
-  
-  if (isJungle) {  
+    
+// Jungle Environment Validation
+const isJungle =
+  /\b(jungle|forest|wild forest|tropical forest)\b|जंगल|वन/i.test(request);
+
+if (isJungle) {
+  // पेड़ और पत्तियों से जुड़े Assets
   const hasTrees =
-    /tree|trees|trunk|leaves|foliage|canopy|wood|bark|palm|oak|pine/i.test(code);
-        
-    const hasPlants =
-      /bush|bushes|grass|vine|vines|vegetation/i.test(code);
+    /tree|trees|trunk|leaves|foliage|canopy|wood|bark|palm|oak|pine|jungle_tree_/i.test(code);
 
-    const hasDrawing =
-      /fillcircle|fillrect|fillstyle|graphics|drawcircle|drawrect/i.test(code);
+  // झाड़ियाँ, घास और बेलें
+  const hasPlants =
+    /bush|bushes|grass|vine|vines|vegetation|jungle_bush_|jungle_grass_|jungle_vine_/i.test(code);
 
-    console.log("JUNGLE VALIDATION DETAILS:", {
-      hasTrees,
-      hasPlants,
-      hasDrawing
-    });
+  // SVG Artwork या SVG Image Data
+  const hasSvgArtwork =
+    /<svg[\s>]|data:image\/svg\+xml|image\/svg\+xml|svg+xml/i.test(code);
 
-    if (!hasTrees || !hasPlants || !hasDrawing) {
-      missing.push("Jungle Environment");
-    }
+  // Phaser में Image Load और Display
+  const hasImageLoading =
+    /\.load\.image\s*\(/i.test(code);
+
+  const hasImageDisplay =
+    /\.add\.image\s*\(/i.test(code);
+
+  console.log("JUNGLE VALIDATION DETAILS:", {
+    hasTrees,
+    hasPlants,
+    hasSvgArtwork,
+    hasImageLoading,
+    hasImageDisplay
+  });
+
+  if (
+    !hasTrees ||
+    !hasPlants ||
+    !hasSvgArtwork ||
+    !hasImageLoading ||
+    !hasImageDisplay
+  ) {
+    missing.push("Jungle Environment");
   }
-  
+}
+    
   // Game Genre पहचानें
   const isPuzzle =
     /\b(puzzle|chess|card game|matching game|match-?3|sudoku|board game)\b|सुडोकू|पहेली/.test(request);
