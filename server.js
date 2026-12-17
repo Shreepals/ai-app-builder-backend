@@ -1384,11 +1384,13 @@ PHASER TEXTURE FIX (REQUIRED):
 
 - Inspect every texture key used by add.sprite(), add.image() and physics.add.sprite().
 - Define every missing texture before creating any sprite or image that uses it.
-- If jungle_bg is used but not defined, create it using Phaser Graphics and generateTexture('jungle_bg', width, height).
-- If player is used but not defined, create it using Phaser Graphics and generateTexture('player', width, height).
-- Use this.make.graphics({ x: 0, y: 0, add: false }) to create textures.
-- Draw actual visible shapes before calling generateTexture().
-- Call generateTexture() before using the texture key.
+- You may create textures with this.make.graphics(...).generateTexture(key)
+  OR this.textures.createCanvas(key, width, height).
+- For createCanvas(), draw visible pixels through getContext()
+  and call the returned CanvasTexture's refresh() method.
+- Create every texture before using its key in add.sprite(),
+  add.image() or physics.add.sprite().
+- Draw actual visible shapes before using the texture.
 - Do not use external image URLs or placeholder URLs.
 - Do not use undefined texture keys.
 - Keep existing valid textures and gameplay intact.
