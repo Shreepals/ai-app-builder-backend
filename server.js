@@ -1416,36 +1416,41 @@ PHASER TEXTURE FIX (REQUIRED):
 ${check.missing.includes("Jungle Environment") ? `
 JUNGLE ENVIRONMENT FIX (REQUIRED):
 
-- Use Phaser CanvasTexture creation exactly like:
-  const treeTexture = this.textures.createCanvas('jungle_tree_1', 96, 160);
-  const treeContext = treeTexture.getContext();
+- Create genuine illustrated 2D jungle artwork using SVG assets.
+- Do not draw trees, bushes or plants using primitive Canvas shapes.
+- Create separate detailed SVG image assets for:
+  jungle_tree_1, jungle_tree_2, jungle_bush_1,
+  jungle_grass_1, jungle_vine_1 and jungle_rock_1.
 
-- Draw a visible trunk, roots and layered leaf canopy on treeContext.
-- Call treeTexture.refresh() after drawing.
+- Every SVG must contain detailed artwork with:
+  layered leaves, visible branches, roots, natural textures,
+  highlights, shadows, gradients and clean outlines.
 
-- Create and place at least 5 visible tree images using
-  this.add.image(x, y, 'jungle_tree_1') or other defined tree keys.
+- Create a beautiful multi-layer jungle background containing:
+  distant mountains, dense jungle trees, vines,
+  bushes, grass, rocks and foreground plants.
 
-- Use clear code identifiers containing the word tree,
-  such as treeTexture, treeGroup, treeTrunk and treeCanopy.
+- Create at least 5 visible jungle trees.
+- Create at least 3 different visible plant decorations.
+- Place trees and plants at different positions and depths.
+- Add parallax scrolling to background layers where appropriate.
 
-- Create at least 3 separate, visible jungle plant decorations.
-- Create and draw actual CanvasTextures with these exact keys:
-  'jungle_bush_1', 'jungle_grass_1', 'jungle_vine_1'.
-- Use variable names containing bush, grass and vine.
-- Draw visible leaves, grass blades and hanging vines
-  using the Canvas 2D context.
-- Call refresh() after drawing each CanvasTexture.
-- Add the bushes, grass and vines to the Phaser scene
-  using this.add.image().
-- Place them visibly near the ground and trees.
-- Do not only declare variables; actually draw and display them.
+- Store SVG artwork as self-contained SVG strings.
+- Convert each SVG string into a valid data URI using
+  encodeURIComponent(svgString).
+- Load each image through Phaser's asset loader using
+  this.load.image(key, dataUri) inside preload().
+- Use the loaded texture keys in create() with this.add.image().
+- Ensure all assets are loaded before creating game objects.
+- Use unique texture keys and prevent duplicate loading.
 
-- Every texture key used by add.image(), add.sprite() or
-  physics.add.sprite() must be created before the object is added.
-
-- Do not merely declare tree variables: actually draw and place
-  the trees in the game scene.
+- Keep all essential graphics embedded locally.
+- Do not use external image URLs.
+- Do not use emojis, plain rectangles or circles as final artwork.
+- Do not replace illustrated graphics with basic Canvas drawings.
+- Actually display every required asset in the game scene.
+- Keep existing Player, Enemy, physics and gameplay intact.
+- Return complete working HTML.
 ` : ""}
 
 ${check.missing.includes("Enemy System") || check.missing.includes("Enemy Chase AI") ? `
