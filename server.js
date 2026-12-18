@@ -916,12 +916,12 @@ function validateGeneratedGame(html, idea) {
   // Load या Graphics से बनाए गए texture keys
   const definedTextureKeys = new Set();
 
-  const textureDefinitionPatterns = [
-    /\.load\.(?:image|spritesheet|atlas)\s*\(\s*['"`]([^'"`]+)['"`]/gi,
-    /\.generateTexture\s*\(\s*['"`]([^'"`]+)['"`]/gi,
-    /\.textures\.(?:createCanvas|addCanvas|addImage|addBase64|addSpriteSheet)\s*\(\s*['"`]([^'"`]+)['"`]/gi,
-    /\.textureManager\.(?:addCanvas|addImage|addBase64|addSpriteSheet)\s*\(\s*['"`]([^'"`]+)['"`]/gi
-  ];
+ const textureDefinitionPatterns = [
+  /\.load\.(?:image|svg|spritesheet|atlas)\s*\(\s*['"`]([^'"`]+)['"`]/gi,
+  /\.generateTexture\s*\(\s*['"`]([^'"`]+)['"`]/gi,
+  /\.textures\.(?:createCanvas|addCanvas|addImage|addBase64|addSpriteSheet)\s*\(\s*['"`]([^'"`]+)['"`]/gi,
+  /\.textureManager\.(?:addCanvas|addImage|addBase64|addSpriteSheet)\s*\(\s*['"`]([^'"`]+)['"`]/gi
+]; 
   
   for (const pattern of textureDefinitionPatterns) {
     let match;
@@ -1416,15 +1416,17 @@ IMPORTANT RULES:
 ${check.missing.some((item) => item.includes("Texture")) ? `
 PHASER TEXTURE FIX (REQUIRED):
 
-- Inspect every texture key used by add.sprite(), add.image() and physics.add.sprite().
-- Define every missing texture before creating any sprite or image that uses it.
-- You may create textures with this.make.graphics(...).generateTexture(key)
-  OR this.textures.createCanvas(key, width, height).
-- For createCanvas(), draw visible pixels through getContext()
-  and call the returned CanvasTexture's refresh() method.
-- Create every texture before using its key in add.sprite(),
-  add.image() or physics.add.sprite().
-- Draw actual visible shapes before using the texture.
+- Inspect every texture key used by add.sprite(), add.image()
+  and physics.add.sprite().
+- Define every texture before using it.
+- Use direct string keys in texture definitions.
+- Do not use variable names as texture keys.
+- For example:
+  this.load.image('player', playerDataUri);
+  this.load.image('jungle_tree_1', treeDataUri);
+  this.load.image('jungle_bush_1', bushDataUri);
+- Use valid embedded SVG data URIs for illustrated assets.
+- Every used texture key must have a matching definition.
 - Do not use external image URLs or placeholder URLs.
 - Do not use undefined texture keys.
 - Keep existing valid textures and gameplay intact.
