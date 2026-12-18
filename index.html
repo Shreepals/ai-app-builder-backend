@@ -10870,29 +10870,39 @@ if (y >= groundY) {
     isGrounded2d = true;
   }
 }  
+ 
+// Platform Collision
+objects2d.filter(obj =>
+  obj.dataset.type === "Platform"
+).forEach(platform => {
 
-  // Platform Collision
-  objects2d.filter(obj =>
-    obj.dataset.type === "Platform"
-  ).forEach(platform => {
+  const px = platform.offsetLeft;
+  const py = platform.offsetTop;
+  const pw = platform.offsetWidth;
 
-    const px = platform.offsetLeft;
-    const py = platform.offsetTop;
-    const pw = platform.offsetWidth;
+  if (
+    x + player.offsetWidth > px &&
+    x < px + pw &&
+    y + player.offsetHeight >= py &&
+    y + player.offsetHeight <= py + 12 &&
+    velocityY2d >= 0
+  ) {
+    y = py - player.offsetHeight;
 
-    if (
-      x + player.offsetWidth > px &&
-      x < px + pw &&
-      y + player.offsetHeight >= py &&
-      y + player.offsetHeight <= py + 12 &&
-      velocityY2d >= 0
-    ) {
-      y = py - player.offsetHeight;
+    const impactSpeed2d = velocityY2d;
+
+    if (bounce2d > 0 && impactSpeed2d > 1) {
+      velocityY2d =
+        -Math.abs(impactSpeed2d) * bounce2d;
+
+      isGrounded2d = false;
+    } else {
       velocityY2d = 0;
       isGrounded2d = true;
     }
-  });
-
+  }
+});
+  
   // Scene Boundary
   x = Math.max(0, Math.min(
     world2d.clientWidth - player.offsetWidth, x
