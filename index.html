@@ -1365,6 +1365,34 @@ style="background:#10192c;padding:15px;border-radius:10px;margin-top:15px;">
   >
 
   <p>Jump Power: <span id="jumpPowerValue2d">10</span></p>
+<label>🛞 Friction (घर्षण / रुकने की गति)</label>
+<input
+  type="range"
+  id="frictionControl2d"
+  min="0.05"
+  max="1"
+  step="0.05"
+  value="0.25"
+  style="width:100%;"
+>
+<p>Friction: <span id="frictionValue2d">0.25</span></p>
+
+<label>🌀 Bounce (टकराकर उछलना)</label>
+<input
+  type="range"
+  id="bounceControl2d"
+  min="0"
+  max="0.9"
+  step="0.05"
+  value="0"
+  style="width:100%;"
+>
+<p>Bounce: <span id="bounceValue2d">0</span></p>
+
+<p style="color:#9eacc5;font-size:12px;">
+  Friction बढ़ाने पर Player जल्दी रुकेगा। Bounce बढ़ाने पर जमीन,
+  Tile या Platform से टकराकर Player उछलेगा।
+</p>
 
   <p id="physicsStatus2d" style="color:#9eacc5;">
     Physics Settings तैयार हैं।
