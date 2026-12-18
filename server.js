@@ -477,7 +477,11 @@ ${chosenEngine === "threejs" ? `
 - Use these layers:
   Background, Gameplay, Foreground, UI.
 - Put the Player object first.
-- Return events as an empty array for this first integration step.
+- Generate actual gameplay events in the scene2d.events array.
+- Each event must describe a real game action or condition.
+- Use the event structure required by the game idea.
+- Do not return an empty events array when the game needs gameplay events.
+- Preserve the standard layers and set currentLayer to Gameplay.
 ` : `
 REGULAR APP / WEBSITE INSTRUCTIONS:
 - Create the application or website requested by the user.
