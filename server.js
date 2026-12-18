@@ -987,20 +987,18 @@ function validateGeneratedGame(html, idea) {
   const has = (pattern) => pattern.test(code);
   
   // Phaser Texture Validation
-  // गलत placeholder image URLs पकड़ें
   const hasInvalidTextureUrl =
-    /\.load\.(?:image|spritesheet|atlas)\s*\(\s*['"`][^'"`]+['"`]\s*,\s*['"`]#['"`]/i.test(code);
+    /\.load\.(?:image|spritesheet|atlas)\s*\(\s*['"`][^'"`]+['"`]\s*,\s*['"]#['"]\s*\)/i.test(code);
 
-  // Load या Graphics से बनाए गए texture keys
   const definedTextureKeys = new Set();
 
- const textureDefinitionPatterns = [
-  /\.load\.(?:image|svg|spritesheet|atlas)\s*\(\s*['"`]([^'"`]+)['"`]/gi,
-  /\.generateTexture\s*\(\s*['"`]([^'"`]+)['"`]/gi,
-  /\.textures\.(?:createCanvas|addCanvas|addImage|addBase64|addSpriteSheet)\s*\(\s*['"`]([^'"`]+)['"`]/gi,
-  /\.textureManager\.(?:addCanvas|addImage|addBase64|addSpriteSheet)\s*\(\s*['"`]([^'"`]+)['"`]/gi
-]; 
-  
+  const textureDefinitionPatterns = [
+    /\.load\.(?:image|svg|spritesheet|atlas)\s*\(\s*['"`]([^'"`]+)['"`]/gi,
+    /\.generateTexture\s*\(\s*['"`]([^'"`]+)['"`]/gi,
+    /\.textures\.(?:createCanvas|addCanvas|addImage|addBase64|addSpriteSheet)\s*\(\s*['"`]([^'"`]+)['"`]/gi,
+    /\.textureManager\.(?:addCanvas|addImage|addBase64|addSpriteSheet)\s*\(\s*['"`]([^'"`]+)['"`]/gi
+  ];
+
   for (const pattern of textureDefinitionPatterns) {
     let match;
 
@@ -1009,35 +1007,50 @@ function validateGeneratedGame(html, idea) {
     }
   }
 
-  // Sprite और Image में इस्तेमाल किए गए texture keys
+  // Variable से बनाई गई Texture Definitions भी पहचानें।
+  const hasDynamicTextureDefinition =
+    /\.load\.(?:image|svg|spritesheet|atlas)\s*\(\s*[a-z_$][\w$]*\s*,/i.test(code) ||
+    /\.generateTexture\s*\(\s*[a-z_$][\w$]*\s*,/i.test(code) ||
+    /\.textures\.(?:addCanvas|addImage|addBase64|addSpriteSheet)\s*\(\s*[a-z_$][\w$]*\s*,/i.test(code);
+
   const usedTextureKeys = [];
 
   const textureUsePattern =
-    /\.(?:add\.(?:sprite|image)|physics\.add\.sprite)\s*\([^,]*(?:,\s*[^,]*)?\s*,\s*['"`]([^'"`]+)['"`]\s*\)/gi;
+    /\.(?:add\.(?:sprite|image)|physics\.add\.sprite)\s*\([^)]*?['"`]([^'"`]+)['"`]\s*\)/gi;
 
   let textureUseMatch;
 
   while ((textureUseMatch = textureUsePattern.exec(code)) !== null) {
     usedTextureKeys.push(textureUseMatch[1]);
   }
-  
-  console.log("TEXTURE VALIDATION DETAILS:", {
-  definedTextureKeys: [...definedTextureKeys],
-  usedTextureKeys,
-  undefinedTextureKeys: usedTextureKeys.filter(
-    key => !definedTextureKeys.has(key)
-  )
-});
 
-  const hasUndefinedTexture = usedTextureKeys.some(
-    (key) => !definedTextureKeys.has(key)
+  const builtInTextureKeys = new Set([
+    "__default",
+    "__missing",
+    "default"
+  ]);
+
+  const undefinedTextureKeys = usedTextureKeys.filter(key =>
+    !definedTextureKeys.has(key) &&
+    !builtInTextureKeys.has(key)
   );
+
+  console.log("TEXTURE VALIDATION DETAILS:", {
+    definedTextureKeys: [...definedTextureKeys],
+    usedTextureKeys,
+    undefinedTextureKeys,
+    hasDynamicTextureDefinition
+  });
 
   if (hasInvalidTextureUrl) {
     missing.push("Invalid Phaser Texture URL");
   }
 
-  if (hasUndefinedTexture) {
+  // Dynamic definitions होने पर Regex के आधार पर गलत Missing Error न दें।
+  if (
+    undefinedTextureKeys.length > 0 &&
+    !hasDynamicTextureDefinition
+  ) {
     missing.push("Missing or undefined Phaser Texture");
   }
     
