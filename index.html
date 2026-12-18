@@ -13659,6 +13659,12 @@ if (data.physicsSettings2d) {
 
   jumpPower2d =
     Number(data.physicsSettings2d.jumpPower ?? -10);
+  
+  friction2d =
+    Number(data.physicsSettings2d.friction ?? 0.25);
+
+  bounce2d =
+    Number(data.physicsSettings2d.bounce ?? 0);
 
   document.getElementById("gravityControl2d").value =
     gravity2d;
@@ -13671,7 +13677,19 @@ if (data.physicsSettings2d) {
 
   document.getElementById("jumpPowerValue2d").textContent =
     Math.abs(jumpPower2d);
-}  
+  
+  document.getElementById("frictionControl2d").value =
+    friction2d;
+
+  document.getElementById("frictionValue2d").textContent =
+    friction2d.toFixed(2);
+
+  document.getElementById("bounceControl2d").value =
+    bounce2d;
+ 
+  document.getElementById("bounceValue2d").textContent =
+    bounce2d.toFixed(2);
+  }  
 
   if (!data) return;
   
