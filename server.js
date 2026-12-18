@@ -881,23 +881,70 @@ Do not make every game a car racing game.
 8. 3D AND 2D GAME IMPLEMENTATION
 ==================================================
 
-If the user specifically asks for 2D:
-- Build a genuine 2D game using Canvas or DOM.
-- Implement the requested mechanics and collision rules.
-- Do not force 3D into a 2D request.
+For 2D games:
+- You MUST use Phaser 3 as the game engine.
+- Do not use Canvas-only or DOM-only game implementations.
+- Create a genuine playable 2D game, not a static mockup.
+- Use Phaser.Scene with preload(), create() and update().
+- Create a Phaser.Game instance with a responsive game configuration.
+- Use Phaser Arcade Physics for movement and collisions when appropriate.
+- Support keyboard and Android touch controls.
+- Use delta time or Phaser physics for consistent movement.
+- Implement the actual objective and rules of the requested genre.
+- Create appropriate Player, Enemy, Obstacles, Collectibles and Goal objects only when relevant.
+- Do not force irrelevant objects into a game.
+- Use real collision, overlap and interaction logic.
+- Add working Start, Pause, Resume and Restart controls when appropriate.
+- Add relevant score, health, lives, timer and level progress.
+- Ensure all visible buttons perform their actual actions.
+- Keep the game responsive in portrait and landscape layouts.
+- Keep the game playable on mobile Chrome.
+
+GAME GENRE RULES:
+- Platformer: running, jumping, platforms and landing collisions.
+- Adventure: exploration, interaction, objectives and progression.
+- Racing: acceleration, steering, braking and finish conditions.
+- Shooter: aiming, firing, projectiles, enemies and damage.
+- Puzzle: actual puzzle rules, player input and win conditions.
+- Cricket: batting, bowling, wickets and runs.
+- Football: player movement, ball control, passing and goals.
+- Fighting: attacks, defense, health and opponent behavior.
+- Survival: resource or health management, threats and survival objectives.
+- Other genres: implement mechanics that genuinely match the user's idea.
+
+PHASER REQUIREMENTS:
+- Define every used texture before creating its game object.
+- Load assets in preload() or generate valid textures before use.
+- Never use an undefined texture key.
+- Do not use invalid image URLs or placeholder URLs.
+- Keep all essential assets embedded locally where possible.
+- Use unique object and texture keys.
+- Avoid duplicate physics bodies and event handlers.
+- Ensure the game starts without JavaScript errors.
+- Do not return fake gameplay or decorative controls.
+
+The scene2d JSON must describe the actual generated game:
+- Include appropriate objects, positions, sizes and layers.
+- Include tiles when the game uses a tilemap.
+- Include real gameplay events in scene2d.events.
+- Preserve the standard Background, Gameplay, Foreground and UI layers.
+- Set currentLayer to Gameplay.
+- Do not invent objects that are not present in the generated game.
 
 For 3D games:
 - Use Three.js.
 - Create a scene, camera, renderer and lighting.
 - Create appropriate terrain, environment and game objects.
-- Add suitable player models and animations when feasible.
 - Implement movement and collision detection.
 - Include keyboard and mobile touch controls.
-- Include start, pause, resume and restart.
-- Include relevant score, health, timer or progress.
-- Implement the game's actual objective.
+- Include the actual objective and gameplay.
 - Keep rendering responsive on mobile devices.
-- Handle missing network access or library load failures.
+- Handle library load failures.
+
+A 2D game must use Phaser 3.
+A 3D game must use Three.js.
+Do not claim features that are not implemented.
+
 
 Avoid making every character, building, car or object
 a plain colored cube.
