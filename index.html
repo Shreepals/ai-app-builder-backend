@@ -10574,8 +10574,44 @@ jumpPowerControl2d.addEventListener("input", () => {
 
   document.getElementById("physicsStatus2d").textContent =
     "Jump Power अपडेट हो गई।";
-});  
+});
 
+// ===== FRICTION AND BOUNCE CONTROLS =====
+
+const frictionControl2d =
+  document.getElementById("frictionControl2d");
+
+const frictionValue2d =
+  document.getElementById("frictionValue2d");
+
+const bounceControl2d =
+  document.getElementById("bounceControl2d");
+
+const bounceValue2d =
+  document.getElementById("bounceValue2d");
+
+// Friction Control
+frictionControl2d.addEventListener("input", () => {
+  friction2d = Number(frictionControl2d.value);
+
+  frictionValue2d.textContent =
+    friction2d.toFixed(2);
+
+  document.getElementById("physicsStatus2d").textContent =
+    "Friction अपडेट हो गई।";
+});
+
+// Bounce Control
+bounceControl2d.addEventListener("input", () => {
+  bounce2d = Number(bounceControl2d.value);
+
+  bounceValue2d.textContent =
+    bounce2d.toFixed(2);
+
+  document.getElementById("physicsStatus2d").textContent =
+    "Bounce अपडेट हो गया।";
+});
+  
 // ===== WORLD POSITION CUSTOM HITBOX =====
 function getWorldHitbox2d(obj, x, y) {
   if (!obj) return null;
