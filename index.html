@@ -10772,12 +10772,23 @@ if (blockedY) {
     nextY = Math.floor(
       (nextY + player.offsetHeight - 1) / 40
     ) * 40 - player.offsetHeight;
-    isGrounded2d = true;
+
+    const impactSpeed2d = velocityY2d;
+
+    if (bounce2d > 0 && impactSpeed2d > 1) {
+      velocityY2d =
+        -Math.abs(impactSpeed2d) * bounce2d;
+
+      isGrounded2d = false;
+    } else {
+      velocityY2d = 0;
+      isGrounded2d = true;
+    }
+
   } else {
     nextY = Math.ceil(nextY / 40) * 40;
+    velocityY2d = 0;
   }
-
-  velocityY2d = 0;
 }
 
 y = nextY;
