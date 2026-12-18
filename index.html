@@ -10801,7 +10801,7 @@ y = nextY;
     playAudio2d("jump");
   }
     
-// ===== CUSTOM HITBOX WALL VERTICAL COLLISION =====
+ // ===== CUSTOM HITBOX WALL VERTICAL COLLISION =====
 
 objects2d.filter(obj =>
   obj.dataset.type === "Wall"
@@ -10831,16 +10831,26 @@ objects2d.filter(obj =>
 
     if (velocityY2d > 0) {
       y += wallHitbox.top - playerHitboxY.bottom;
-      isGrounded2d = true;
+
+      const impactSpeed2d = velocityY2d;
+
+      if (bounce2d > 0 && impactSpeed2d > 1) {
+        velocityY2d =
+          -Math.abs(impactSpeed2d) * bounce2d;
+
+        isGrounded2d = false;
+      } else {
+        velocityY2d = 0;
+        isGrounded2d = true;
+      }
 
     } else if (velocityY2d < 0) {
       y += wallHitbox.bottom - playerHitboxY.top;
+      velocityY2d = 0;
     }
-
-    velocityY2d = 0;
   }
 });
-  
+    
   // Ground Collision
   const groundY =
     world2d.clientHeight - player.offsetHeight;
