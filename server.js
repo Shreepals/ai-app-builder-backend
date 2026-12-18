@@ -1046,11 +1046,8 @@ function validateGeneratedGame(html, idea) {
     missing.push("Invalid Phaser Texture URL");
   }
 
-  // Dynamic definitions होने पर Regex के आधार पर गलत Missing Error न दें।
-  if (
-    undefinedTextureKeys.length > 0 &&
-    !hasDynamicTextureDefinition
-  ) {
+  // Missing Texture की सही जाँच
+  if (undefinedTextureKeys.length > 0) {
     missing.push("Missing or undefined Phaser Texture");
   }
     
