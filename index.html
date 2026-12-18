@@ -10850,16 +10850,26 @@ objects2d.filter(obj =>
     }
   }
 });
-    
-  // Ground Collision
-  const groundY =
-    world2d.clientHeight - player.offsetHeight;
+     
+// Ground Collision
+const groundY =
+  world2d.clientHeight - player.offsetHeight;
 
-  if (y >= groundY) {
-    y = groundY;
+if (y >= groundY) {
+  y = groundY;
+
+  const impactSpeed2d = velocityY2d;
+
+  if (bounce2d > 0 && impactSpeed2d > 1) {
+    velocityY2d =
+      -Math.abs(impactSpeed2d) * bounce2d;
+
+    isGrounded2d = false;
+  } else {
     velocityY2d = 0;
     isGrounded2d = true;
   }
+}  
 
   // Platform Collision
   objects2d.filter(obj =>
