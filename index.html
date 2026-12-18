@@ -10659,13 +10659,25 @@ function movePlayer2d() {
 
   // ===== TILE AND WALL COLLISION =====
 
-let moveX = 0;
+const inputDirection2d =
+  (movement2d.left ? -1 : 0) +
+  (movement2d.right ? 1 : 0);
 
-if (movement2d.left) moveX = -4;
-if (movement2d.right) moveX = 4;
+// Button दबाने पर Player की गति
+if (inputDirection2d !== 0) {
+  velocityX2d = inputDirection2d * 4;
+} else {
+  // Button छोड़ने पर Friction से धीरे-धीरे रुकना
+  velocityX2d *= (1 - friction2d);
 
+  if (Math.abs(velocityX2d) < 0.1) {
+    velocityX2d = 0;
+  }
+}
+
+const moveX = velocityX2d;
 const testX = x + moveX;
-
+  
 const tilePoints = [
   [testX, y],
   [testX + player.offsetWidth - 1, y],
@@ -10714,8 +10726,10 @@ objects2d.filter(obj =>
   
 if (!blockedX) {
   x += inWater ? moveX * 0.5 : moveX;
+} else {
+  velocityX2d = 0;
 }
-
+  
 // ===== WATER VERTICAL SLOWDOWN =====
 
 const playerCenterX = x + player.offsetWidth / 2;
