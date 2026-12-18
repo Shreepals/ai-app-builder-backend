@@ -68,39 +68,57 @@ function sanitizeScene2d(scene, appName = "AI Game") {
     return null;
   }
 
+  // सुरक्षित JSON डेटा कॉपी करें, ताकि अतिरिक्त Properties न मिटें।
+  function safeCopy(value, depth = 0) {
+    if (depth > 8) return null;
+
+    if (
+      value === null ||
+      typeof value === "boolean" ||
+      typeof value === "number"
+    ) {
+      return value;
+    }
+
+    if (typeof value === "string") {
+      return value.slice(0, 20000);
+    }
+
+    if (Array.isArray(value)) {
+      return value
+        .slice(0, 500)
+        .map(item => safeCopy(item, depth + 1));
+    }
+
+    if (typeof value === "object") {
+      const result = {};
+
+      for (const [key, item] of Object.entries(value).slice(0, 200)) {
+        if (
+          key === "__proto__" ||
+          key === "prototype" ||
+          key === "constructor"
+        ) {
+          continue;
+        }
+
+        result[key] = safeCopy(item, depth + 1);
+      }
+
+      return result;
+    }
+
+    return null;
+  }
+
   const allowedTypes = [
-  "Player",
-  "Enemy",
-  "Platform",
-  "Coin",
-  "Exit",
-  "Wall",
-  "Car",
-  "Road",
-  "Ball",
-  "Goal",
-  "Hoop",
-  "Paddle",
-  "Brick",
-  "Bullet",
-  "Weapon",
-  "PowerUp",
-  "Checkpoint",
-  "Door",
-  "Key",
-  "NPC",
-  "Boss",
-  "Obstacle",
-  "Tree",
-  "Building",
-  "Water",
-  "Food",
-  "Card",
-  "Target",
-  "Projectile",
-  "Collectible",
-  "Custom"
-];
+    "Player", "Enemy", "Platform", "Coin", "Exit",
+    "Wall", "Car", "Road", "Ball", "Goal", "Hoop",
+    "Paddle", "Brick", "Bullet", "Weapon", "PowerUp",
+    "Checkpoint", "Door", "Key", "NPC", "Boss",
+    "Obstacle", "Tree", "Building", "Water", "Food",
+    "Card", "Target", "Projectile", "Collectible", "Custom"
+  ];
 
   const defaultLayers = [
     "Background",
@@ -120,28 +138,31 @@ function sanitizeScene2d(scene, appName = "AI Game") {
       )].slice(0, 10)
     : defaultLayers;
 
-  const safeLayers = layers.length
-    ? layers
-    : defaultLayers;
-  
+  const safeLayers = layers.length ? layers : defaultLayers;
+
   const fallbackLayer = safeLayers.includes("Gameplay")
     ? "Gameplay"
     : safeLayers[0];
+
+  const getNumber = (value, fallback, min, max) => {
+    const number = Number.parseFloat(value);
+
+    return Number.isFinite(number)
+      ? Math.max(min, Math.min(max, number))
+      : fallback;
+  };
 
   const objects = Array.isArray(scene.objects)
     ? scene.objects
         .filter(item =>
           item &&
+          typeof item === "object" &&
           allowedTypes.includes(item.type)
         )
         .slice(0, 150)
         .map(item => {
-          const number = (value, fallback, min, max) => {
-            const n = Number(value);
-            return Number.isFinite(n)
-              ? Math.max(min, Math.min(max, n))
-              : fallback;
-          };
+          // पहले सभी सुरक्षित अतिरिक्त Object Properties बचाएँ।
+          const savedItem = safeCopy(item);
 
           const layer = safeLayers.includes(item.layer)
             ? item.layer
@@ -154,14 +175,18 @@ function sanitizeScene2d(scene, appName = "AI Game") {
               : "#5577aa";
 
           return {
+            ...savedItem,
+
             type: item.type,
             emoji: String(item.emoji || "").slice(0, 8),
             name: String(item.name || item.type).slice(0, 60),
             layer,
-            left: number(item.left, 100, 0, 100000) + "px",
-            top: number(item.top, 100, 0, 100000) + "px",
-            width: number(item.width, 40, 10, 2000) + "px",
-            height: number(item.height, 40, 10, 2000) + "px",
+
+            left: getNumber(item.left, 100, 0, 100000) + "px",
+            top: getNumber(item.top, 100, 0, 100000) + "px",
+            width: getNumber(item.width, 40, 10, 2000) + "px",
+            height: getNumber(item.height, 40, 10, 2000) + "px",
+
             background
           };
         })
@@ -175,8 +200,9 @@ function sanitizeScene2d(scene, appName = "AI Game") {
         )
         .slice(0, 3000)
         .map(tile => ({
-          x: Math.max(0, Math.min(100000, Number(tile.x) || 0)),
-          y: Math.max(0, Math.min(100000, Number(tile.y) || 0)),
+          ...safeCopy(tile),
+          x: getNumber(tile.x, 0, 0, 100000),
+          y: getNumber(tile.y, 0, 0, 100000),
           type: tile.type,
           layer: safeLayers.includes(tile.layer)
             ? tile.layer
@@ -184,18 +210,66 @@ function sanitizeScene2d(scene, appName = "AI Game") {
         }))
     : [];
 
+  // Events को खाली करने के बजाय सुरक्षित रूप में रखें।
+  const events = Array.isArray(scene.events)
+    ? scene.events
+        .slice(0, 500)
+        .map(event => safeCopy(event))
+    : [];
+
+  // Hidden और Locked Layers सुरक्षित रखें।
+  const hiddenLayers = Array.isArray(scene.hiddenLayers)
+    ? [...new Set(
+        scene.hiddenLayers.filter(layer =>
+          safeLayers.includes(layer)
+        )
+      )]
+    : [];
+
+  const lockedLayers = Array.isArray(scene.lockedLayers)
+    ? [...new Set(
+        scene.lockedLayers.filter(layer =>
+          safeLayers.includes(layer)
+        )
+      )]
+    : [];
+
+  // हर Layer की Opacity सुरक्षित रखें।
+  const layerOpacities = {};
+
+  if (
+    scene.layerOpacities &&
+    typeof scene.layerOpacities === "object" &&
+    !Array.isArray(scene.layerOpacities)
+  ) {
+    for (const layer of safeLayers) {
+      const opacity = scene.layerOpacities[layer];
+
+      if (
+        typeof opacity === "number" &&
+        Number.isFinite(opacity)
+      ) {
+        layerOpacities[layer] = opacity;
+      } else if (typeof opacity === "string") {
+        layerOpacities[layer] = opacity.slice(0, 20);
+      }
+    }
+  }
+
   return {
     name: String(scene.name || appName).slice(0, 80),
     objects,
     tiles,
-    events: [],
+    events,
     layers: safeLayers,
+
     currentLayer: safeLayers.includes(scene.currentLayer)
       ? scene.currentLayer
       : fallbackLayer,
-    hiddenLayers: [],
-    lockedLayers: [],
-    layerOpacities: {}
+
+    hiddenLayers,
+    lockedLayers,
+    layerOpacities
   };
 }
                          
