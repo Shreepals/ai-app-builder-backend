@@ -184,20 +184,23 @@ header{
 /* ===== GDEVELOP STYLE 2D EDITOR LAYOUT ===== */
 
 #editor2d > .card {
+  width: 100%;
   max-width: 100%;
-  overflow-x: auto;
+  overflow: visible;
+  box-sizing: border-box;
 }
 
 #editor2d .editor2d-workspace {
   display: grid;
   grid-template-columns:
     minmax(190px, 230px)
-    minmax(360px, 1fr)
+    minmax(0, 1fr)
     minmax(220px, 270px);
   gap: 12px;
   align-items: start;
   width: 100%;
   margin-top: 14px;
+  box-sizing: border-box;
 }
 
 #editor2d .editor2d-column {
@@ -205,6 +208,7 @@ header{
   display: flex;
   flex-direction: column;
   gap: 12px;
+  box-sizing: border-box;
 }
 
 #editor2d .editor2d-left,
@@ -219,11 +223,13 @@ header{
 
 #editor2d .editor2d-center {
   min-width: 0;
+  width: 100%;
 }
 
 #editor2d #scene2d {
   width: 100%;
   min-height: 420px;
+  box-sizing: border-box;
 }
 
 #editor2d .editor2d-column > .actions {
@@ -232,28 +238,59 @@ header{
   gap: 7px;
 }
 
-@media(max-width:1050px) {
+#editor2d .editor2d-column button {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* TABLET */
+@media (max-width: 1050px) {
   #editor2d .editor2d-workspace {
-    grid-template-columns: 180px 340px 210px;
-    min-width: 754px;
+    grid-template-columns:
+      minmax(160px, 200px)
+      minmax(0, 1fr);
+  }
+
+  #editor2d .editor2d-right {
+    grid-column: 1 / -1;
+    max-height: none;
   }
 }
 
-@media(max-width:700px) {
+/* MOBILE */
+@media (max-width: 700px) {
   #editor2d .editor2d-workspace {
-    grid-template-columns: 150px 320px 180px;
-    min-width: 674px;
-    gap: 10px;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    gap: 12px;
   }
 
   #editor2d .editor2d-left,
+  #editor2d .editor2d-center,
   #editor2d .editor2d-right {
-    max-height: 65vh;
+    grid-column: 1;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    max-height: none;
+    overflow: visible;
   }
 
   #editor2d #scene2d {
+    width: 100%;
     min-height: 360px;
     height: 420px;
+  }
+
+  #editor2d .editor2d-column > .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #editor2d .editor2d-column > .actions button {
+    width: 100%;
+    min-width: 0;
   }
 }
 
