@@ -14164,8 +14164,12 @@ document.getElementById("eventStatus2d").textContent =
 
 if (obj.dataset.type === "Enemy") {
 
-  obj.dataset.enemyBehavior2d =
-    item.enemyBehavior2d === "patrol" ? "patrol" : "chase";
+const savedBehavior = item.enemyBehavior2d || "chase";
+
+obj.dataset.enemyBehavior2d =
+  ["chase", "patrol", "guard", "flee"].includes(savedBehavior)
+    ? savedBehavior
+    : "chase";
 
   if (item.patrolStartX2d !== "" && item.patrolStartX2d !== undefined) {
     obj.dataset.patrolStartX2d = String(item.patrolStartX2d);
