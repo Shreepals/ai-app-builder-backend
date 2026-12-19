@@ -14105,6 +14105,30 @@ document.getElementById("eventStatus2d").textContent =
 
     obj.dataset.name = item.name;
     obj.dataset.layer = item.layer;
+    
+ // ===== RESTORE ENEMY BEHAVIOR =====
+
+if (obj.dataset.type === "Enemy") {
+
+  obj.dataset.enemyBehavior2d =
+    item.enemyBehavior2d === "patrol" ? "patrol" : "chase";
+
+  if (item.patrolStartX2d !== "" && item.patrolStartX2d !== undefined) {
+    obj.dataset.patrolStartX2d = String(item.patrolStartX2d);
+  } else {
+    delete obj.dataset.patrolStartX2d;
+  }
+
+  if (item.patrolDirection2d !== "" && item.patrolDirection2d !== undefined) {
+    obj.dataset.patrolDirection2d = String(item.patrolDirection2d);
+  } else {
+    delete obj.dataset.patrolDirection2d;
+  }
+
+}
+
+// ===== END RESTORE ENEMY BEHAVIOR =====
+    
     obj.style.left = item.left;
     obj.style.top = item.top;
     obj.style.width = item.width;
