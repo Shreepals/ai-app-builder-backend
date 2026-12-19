@@ -14266,7 +14266,7 @@ if (obj.dataset.type === "Enemy") {
 const savedBehavior = item.enemyBehavior2d || "chase";
 
 obj.dataset.enemyBehavior2d =
-  ["chase", "patrol", "guard", "flee"].includes(savedBehavior)
+  ["chase", "patrol", "guard", "flee", "attack"].includes(savedBehavior)
     ? savedBehavior
     : "chase";
 
