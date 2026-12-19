@@ -11223,7 +11223,7 @@ document.getElementById("applyMobileKeyMap2d")
 
 setInterval(movePlayer2d, 30);
   
-// ===== 2D ENEMY CHASE AI =====
+// ===== 2D ENEMY CHASE AND PATROL AI =====
 
 function moveEnemies2d() {
 
@@ -11233,18 +11233,79 @@ function moveEnemies2d() {
     obj.dataset.type === "Player"
   );
 
-  if (!player) return;
-
   objects2d.filter(obj =>
     obj.dataset.type === "Enemy"
   ).forEach(enemy => {
 
-    const playerX = player.offsetLeft + player.offsetWidth / 2;
-    const enemyX = enemy.offsetLeft + enemy.offsetWidth / 2;
+    const behavior =
+      enemy.dataset.enemyBehavior2d || "chase";
+
+    // ===== PATROL BEHAVIOR =====
+
+    if (behavior === "patrol") {
+
+      // Patrol की शुरुआती जगह सेव करें
+      if (enemy.dataset.patrolStartX2d === undefined) {
+        enemy.dataset.patrolStartX2d =
+          enemy.offsetLeft;
+      }
+
+      if (enemy.dataset.patrolDirection2d === undefined) {
+        enemy.dataset.patrolDirection2d = "1";
+      }
+
+      const startX =
+        Number(enemy.dataset.patrolStartX2d);
+
+      const minX = Math.max(0, startX - 100);
+
+      const maxX = Math.min(
+        world2d.clientWidth - enemy.offsetWidth,
+        startX + 100
+      );
+
+      let direction =
+        Number(enemy.dataset.patrolDirection2d);
+
+      const speed = 1;
+
+      let currentX = enemy.offsetLeft;
+
+      if (currentX >= maxX) {
+        direction = -1;
+      }
+
+      if (currentX <= minX) {
+        direction = 1;
+      }
+
+      currentX += direction * speed;
+
+      currentX = Math.max(
+        minX,
+        Math.min(maxX, currentX)
+      );
+
+      enemy.style.left = currentX + "px";
+
+      enemy.dataset.patrolDirection2d =
+        String(direction);
+
+      return;
+    }
+
+    // ===== BASIC CHASE BEHAVIOR =====
+
+    if (!player) return;
+
+    const playerX =
+      player.offsetLeft + player.offsetWidth / 2;
+
+    const enemyX =
+      enemy.offsetLeft + enemy.offsetWidth / 2;
 
     const distance = Math.abs(playerX - enemyX);
 
-    // Player पास आने पर Enemy पीछा करेगा
     if (distance > 300) return;
 
     const speed = 1.5;
@@ -11255,14 +11316,18 @@ function moveEnemies2d() {
           world2d.clientWidth - enemy.offsetWidth,
           enemy.offsetLeft + speed
         ) + "px";
+
     } else if (enemyX > playerX) {
       enemy.style.left =
         Math.max(0, enemy.offsetLeft - speed) + "px";
     }
+
   });
 }
 
-setInterval(moveEnemies2d, 30);  
+setInterval(moveEnemies2d, 30);
+
+// ===== END ENEMY AI =====
   
 // ===== 2D VISUAL EVENTS EDITOR =====
 
