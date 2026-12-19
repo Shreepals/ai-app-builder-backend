@@ -10150,6 +10150,15 @@ document.getElementById("applyProperties2d").onclick = () => {
 
   obj.dataset.name =
     document.getElementById("objectName2d").value || obj.dataset.type;
+  
+  // ===== SAVE ENEMY BEHAVIOR =====
+
+if (obj.dataset.type === "Enemy") {
+  obj.dataset.enemyBehavior2d =
+    document.getElementById("enemyBehavior2d").value || "chase";
+}
+
+// ===== END SAVE ENEMY BEHAVIOR =====
 
   const emojiTextNode = Array.from(obj.childNodes).find(
   node => node.nodeType === Node.TEXT_NODE
