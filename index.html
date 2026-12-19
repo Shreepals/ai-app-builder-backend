@@ -11348,7 +11348,105 @@ if (behavior === "flee") {
 }
 
 // ===== END FLEE BEHAVIOR =====
+    
+// ===== ENEMY ATTACK BEHAVIOR =====
 
+if (behavior === "attack") {
+
+  if (!player || health2d <= 0) return;
+
+  const playerX =
+    player.offsetLeft + player.offsetWidth / 2;
+
+  const enemyX =
+    enemy.offsetLeft + enemy.offsetWidth / 2;
+
+  const distance = Math.abs(playerX - enemyX);
+
+  // Player 300px से दूर है तो Enemy इंतजार करेगा
+  if (distance > 300) return;
+
+  // Player से टकराव जाँचें
+  const touching =
+    areSpriteHitboxesColliding2d(player, enemy);
+
+  // Player पास नहीं है तो Enemy उसका पीछा करेगा
+  if (!touching) {
+
+    const speed = 1.5;
+
+    if (enemyX < playerX) {
+      enemy.style.left =
+        Math.min(
+          world2d.clientWidth - enemy.offsetWidth,
+          enemy.offsetLeft + speed
+        ) + "px";
+
+    } else if (enemyX > playerX) {
+      enemy.style.left =
+        Math.max(0, enemy.offsetLeft - speed) + "px";
+    }
+
+    return;
+  }
+
+  // टकराने पर Attack करेगा
+  if (touching && !enemyHitCooldown2d) {
+
+    if (typeof enemy.animate === "function") {
+      enemy.animate([
+        { transform: "translateX(0) scale(1)" },
+        { transform: "translateX(-8px) scale(1.2)" },
+        { transform: "translateX(8px) scale(1.2)" },
+        { transform: "translateX(0) scale(1)" }
+      ], {
+        duration: 350,
+        easing: "ease-out"
+      });
+    }
+
+    // Player की Health 10 कम होगी
+    health2d = Math.max(0, health2d - 10);
+
+    const healthDisplay =
+      document.getElementById("healthDisplay2d");
+
+    if (healthDisplay) {
+      healthDisplay.textContent =
+        "Health: " + health2d;
+    }
+
+    playAudio2d("hit");
+
+    // 1 सेकंड का Attack Cooldown
+    enemyHitCooldown2d = true;
+
+    setTimeout(() => {
+      enemyHitCooldown2d = false;
+    }, 1000);
+
+    // Health खत्म होने पर Game Over
+    if (health2d === 0) {
+
+      clearInterval(eventRunner2d);
+
+      playAudio2d("gameover");
+
+      const status =
+        document.getElementById("eventStatus2d");
+
+      if (status) {
+        status.textContent =
+          "Game Over! Player की Health खत्म हो गई।";
+      }
+    }
+  }
+
+  return;
+}
+
+// ===== END ENEMY ATTACK BEHAVIOR =====
+    
     // ===== BASIC CHASE BEHAVIOR =====
 
     if (!player) return;
