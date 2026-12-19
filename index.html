@@ -8395,6 +8395,19 @@ document.getElementById("selectedObject2d").textContent =
 
 document.getElementById("objectName2d").value =
   obj.dataset.name;
+    
+ // ===== LOAD ENEMY BEHAVIOR =====
+
+const enemyBehaviorControl2d =
+  document.getElementById("enemyBehavior2d");
+
+if (enemyBehaviorControl2d) {
+  enemyBehaviorControl2d.value =
+    obj.dataset.enemyBehavior2d || "chase";
+
+  enemyBehaviorControl2d.disabled =
+    obj.dataset.type !== "Enemy";
+}   
 
 document.getElementById("objectX2d").value =
   obj.offsetLeft;
