@@ -11306,6 +11306,47 @@ if (behavior === "guard") {
 }
 
 // ===== END GUARD BEHAVIOR =====
+    
+ // ===== FLEE BEHAVIOR =====
+
+if (behavior === "flee") {
+
+  if (!player) return;
+
+  const playerX =
+    player.offsetLeft + player.offsetWidth / 2;
+
+  const enemyX =
+    enemy.offsetLeft + enemy.offsetWidth / 2;
+
+  const distance = Math.abs(playerX - enemyX);
+
+  // Player 300px के अंदर आए तभी Enemy भागेगा
+  if (distance > 300) return;
+
+  const speed = 2;
+
+  // Player बाईं ओर है तो Enemy दाईं ओर भागेगा
+  if (playerX < enemyX) {
+
+    enemy.style.left =
+      Math.min(
+        world2d.clientWidth - enemy.offsetWidth,
+        enemy.offsetLeft + speed
+      ) + "px";
+
+  } else if (playerX > enemyX) {
+
+    // Player दाईं ओर है तो Enemy बाईं ओर भागेगा
+    enemy.style.left =
+      Math.max(0, enemy.offsetLeft - speed) + "px";
+
+  }
+
+  return;
+}
+
+// ===== END FLEE BEHAVIOR =====
 
     // ===== BASIC CHASE BEHAVIOR =====
 
