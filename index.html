@@ -8329,6 +8329,15 @@ function addObject2d(type, emoji, color) {
   obj.textContent = emoji;
   obj.dataset.emoji = emoji;
   obj.dataset.type = type;
+  
+  // ===== ENEMY BEHAVIOR DEFAULT =====
+
+if (type === "Enemy") {
+  obj.dataset.enemyBehavior2d = "chase";
+}
+
+// ===== END ENEMY BEHAVIOR DEFAULT =====
+  
   obj.dataset.layer = currentLayer2d;
 
   obj.style.cssText = `
