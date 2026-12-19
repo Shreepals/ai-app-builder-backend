@@ -13045,6 +13045,10 @@ physicsSettings2d: {
       name: obj.dataset.name || "",
       layer: obj.dataset.layer,
       
+    enemyBehavior2d: obj.dataset.enemyBehavior2d || "chase",
+    patrolStartX2d: obj.dataset.patrolStartX2d ?? "",
+    patrolDirection2d: obj.dataset.patrolDirection2d ?? "",
+      
       left: obj.style.left,
       top: obj.style.top,
       width: obj.style.width,
