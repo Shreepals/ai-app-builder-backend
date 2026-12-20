@@ -13075,6 +13075,12 @@ if (events2d.length === 0) {
       objects2d.push(player);
     }
   }
+  
+  // ===== CHECKPOINT POSITION VARIABLES =====
+ let checkpointX2d = player.offsetLeft;
+ let checkpointY2d = player.offsetTop;
+ let activeCheckpoint2d = null;
+ // ===== CHECKPOINT POSITION VARIABLES END =====
 
   score2d = 0;
   physicsEnabled2d = true;
