@@ -12572,7 +12572,213 @@ let enemyHitCooldown2d = false;
 let enemyHealth2d = 100;
 let enemyDead2d = false;
 let enemyHealthDisplay2d = null;  
-  
+
+// ===== 2D DEBUGGER & ERROR CONSOLE =====
+
+let debugConsoleEntries2d = [];
+
+function addDebugMessage2d(type, message) {
+  const entry = {
+    type,
+    message: String(message),
+    time: new Date().toLocaleTimeString()
+  };
+
+  debugConsoleEntries2d.push(entry);
+
+  // Console में अधिकतम 200 संदेश रखें
+  if (debugConsoleEntries2d.length > 200) {
+    debugConsoleEntries2d.shift();
+  }
+
+  renderDebugConsole2d();
+}
+
+function renderDebugConsole2d() {
+  const consoleBox =
+    document.getElementById("debuggerConsole2d");
+
+  const filter =
+    document.getElementById("debugConsoleFilter2d");
+
+  if (!consoleBox) return;
+
+  const selectedFilter = filter ? filter.value : "all";
+
+  const entries = debugConsoleEntries2d.filter(entry =>
+    selectedFilter === "all" ||
+    entry.type === selectedFilter
+  );
+
+  consoleBox.textContent = "";
+
+  entries.forEach(entry => {
+    const line = document.createElement("div");
+
+    line.style.cssText =
+      "padding:5px;border-bottom:1px solid #444;white-space:pre-wrap;word-break:break-word;";
+
+    if (entry.type === "error") {
+      line.style.color = "#ff5555";
+    } else if (entry.type === "warning") {
+      line.style.color = "#ffbb33";
+    } else {
+      line.style.color = "#80d8ff";
+    }
+
+    line.textContent =
+      "[" + entry.time + "] [" +
+      entry.type.toUpperCase() + "] " +
+      entry.message;
+
+    consoleBox.appendChild(line);
+  });
+}
+
+// JavaScript Errors पकड़ें
+window.addEventListener("error", function(event) {
+  addDebugMessage2d(
+    "error",
+    event.message +
+    " | Line: " + event.lineno
+  );
+});
+
+// Promise Errors पकड़ें
+window.addEventListener("unhandledrejection", function(event) {
+  addDebugMessage2d(
+    "error",
+    "Promise Error: " + String(event.reason)
+  );
+});
+
+// Console Logs पकड़ें
+if (!window.__debugConsoleInstalled2d) {
+  window.__debugConsoleInstalled2d = true;
+
+  ["log", "warn", "error"].forEach(method => {
+    const original = console[method];
+
+    console[method] = function(...args) {
+      original.apply(console, args);
+
+      let message = args.map(value => {
+        if (typeof value === "object") {
+          try {
+            return JSON.stringify(value);
+          } catch (e) {
+            return String(value);
+          }
+        }
+
+        return String(value);
+      }).join(" ");
+
+      const type =
+        method === "warn" ? "warning" :
+        method === "error" ? "error" : "log";
+
+      addDebugMessage2d(type, message);
+    };
+  });
+}
+
+// Console Filter
+const debugFilter2d =
+  document.getElementById("debugConsoleFilter2d");
+
+if (debugFilter2d) {
+  debugFilter2d.onchange = renderDebugConsole2d;
+}
+
+// Console Clear Button
+const clearDebugButton2d =
+  document.getElementById("clearDebugConsole2d");
+
+if (clearDebugButton2d) {
+  clearDebugButton2d.onclick = function() {
+    debugConsoleEntries2d = [];
+    renderDebugConsole2d();
+  };
+}
+
+// Live Debugger
+if (!window.__debuggerLiveTimer2d) {
+  window.__debuggerLiveTimer2d = setInterval(() => {
+
+    const player = objects2d.find(obj =>
+      obj.dataset.type === "Player"
+    );
+
+    const position =
+      document.getElementById("debugPlayerPosition2d");
+
+    const health =
+      document.getElementById("debugPlayerHealth2d");
+
+    const score =
+      document.getElementById("debugGameScore2d");
+
+    const timer =
+      document.getElementById("debugGameTimer2d");
+
+    const objectCount =
+      document.getElementById("debugObjectCount2d");
+
+    const eventCount =
+      document.getElementById("debugEventCount2d");
+
+    const status =
+      document.getElementById("debuggerStatus2d");
+
+    if (position) {
+      position.textContent = player
+        ? "X: " + Math.round(player.offsetLeft) +
+          " | Y: " + Math.round(player.offsetTop)
+        : "Player नहीं मिला";
+    }
+
+    if (health) {
+      health.textContent = health2d;
+    }
+
+    if (score) {
+      score.textContent = score2d;
+    }
+
+    if (timer) {
+      const minutes = Math.floor(gameTimerSeconds2d / 60);
+      const seconds = gameTimerSeconds2d % 60;
+
+      timer.textContent =
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(seconds).padStart(2, "0");
+    }
+
+    if (objectCount) {
+      objectCount.textContent = objects2d.length;
+    }
+
+    if (eventCount) {
+      eventCount.textContent = events2d.length;
+    }
+
+    if (status) {
+      status.textContent = gamePaused2d
+        ? "Paused"
+        : eventRunner2d !== null
+          ? "Running"
+          : "Stopped";
+    }
+
+  }, 500);
+}
+
+addDebugMessage2d("log", "2D Debugger तैयार है।");
+
+// ===== END 2D DEBUGGER =====
+    
 // ===== SEPARATE ENEMY HEALTH SYSTEM =====
 
 const enemyHealthStates2d = new WeakMap();
