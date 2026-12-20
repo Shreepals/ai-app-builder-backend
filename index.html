@@ -15639,6 +15639,83 @@ document.querySelectorAll(".template-select2d").forEach(button => {
     // नया Scene नाम
     document.getElementById("sceneName2d").value =
       template.name;
+      
+ // ===== PLATFORMER AUTO GAME RULES =====
+if (this.dataset.templateId === "platformer") {
+
+  events2d = [
+    {
+      object: "Player",
+      target: "Coin",
+      action: "touchCoin",
+      condition: "always",
+      operator: ">=",
+      value: 0,
+      conditions2d: [{
+        condition: "always",
+        operator: ">=",
+        value: 0,
+        object: "Player",
+        target: "Coin"
+      }],
+      conditionLogic2d: "AND",
+      actions2d: ["touchCoin"],
+      advancedActions2d: [],
+      name: "Player → Coin → Coin लेने पर Score +10"
+    },
+    {
+      object: "Player",
+      target: "Enemy",
+      action: "touchEnemy",
+      condition: "always",
+      operator: ">=",
+      value: 0,
+      conditions2d: [{
+        condition: "always",
+        operator: ">=",
+        value: 0,
+        object: "Player",
+        target: "Enemy"
+      }],
+      conditionLogic2d: "AND",
+      actions2d: ["touchEnemy"],
+      advancedActions2d: [],
+      name: "Player → Enemy → टकराने पर Health -10"
+    },
+    {
+      object: "Player",
+      target: "Exit",
+      action: "touchExit",
+      condition: "always",
+      operator: ">=",
+      value: 0,
+      conditions2d: [{
+        condition: "always",
+        operator: ">=",
+        value: 0,
+        object: "Player",
+        target: "Exit"
+      }],
+      conditionLogic2d: "AND",
+      actions2d: ["touchExit"],
+      advancedActions2d: [],
+      name: "Player → Exit → Level Complete"
+    }
+  ];
+
+  physicsEnabled2d = true;
+
+  movement2d.left = false;
+  movement2d.right = false;
+  movement2d.up = false;
+  movement2d.down = false;
+
+  renderEventsList2d();
+
+  document.getElementById("eventStatus2d").textContent =
+    "Platformer के 3 Gameplay Rules अपने-आप जोड़ दिए गए। Movement के लिए मौजूदा Mobile Controls इस्तेमाल करें।";
+}
+// ===== PLATFORMER AUTO GAME RULES END =====
 
     // Template Objects जोड़ें
     template.objects.forEach(item => {
