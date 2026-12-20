@@ -16163,6 +16163,92 @@ loadProjectSettings2d();
 
 // ===== END GAME / PROJECT SETTINGS SYSTEM =====
   
+// ===== CAMERA SHAKE SYSTEM =====
+
+(function () {
+
+  const shakeButton =
+    document.getElementById("testCameraShake2d");
+
+  const scene =
+    document.getElementById("scene2d");
+
+  const intensityInput =
+    document.getElementById("cameraShakeIntensity2d");
+
+  const durationInput =
+    document.getElementById("cameraShakeDuration2d");
+
+  const status =
+    document.getElementById("cameraEffectsStatus2d");
+
+  if (!shakeButton || !scene) return;
+
+  let shakeFrame = null;
+
+  shakeButton.addEventListener("click", function () {
+
+    if (shakeFrame) {
+      cancelAnimationFrame(shakeFrame);
+    }
+
+    const intensity =
+      Number(intensityInput.value) || 10;
+
+    const duration =
+      Number(durationInput.value) || 500;
+
+    const startTime = performance.now();
+
+    function shakeCamera(now) {
+
+      const elapsed = now - startTime;
+
+      const progress = Math.min(
+        elapsed / duration,
+        1
+      );
+
+      if (progress >= 1) {
+
+        scene.style.translate = "0px 0px";
+        shakeFrame = null;
+
+        if (status) {
+          status.textContent =
+            "Camera Shake पूरा हुआ!";
+        }
+
+        return;
+      }
+
+      const strength =
+        intensity * (1 - progress);
+
+      const offsetX =
+        (Math.random() * 2 - 1) * strength;
+
+      const offsetY =
+        (Math.random() * 2 - 1) * strength;
+
+      scene.style.translate =
+        offsetX + "px " + offsetY + "px";
+
+      shakeFrame =
+        requestAnimationFrame(shakeCamera);
+    }
+
+    if (status) {
+      status.textContent =
+        "Camera Shake चल रहा है...";
+    }
+
+    shakeFrame =
+      requestAnimationFrame(shakeCamera);
+
+  });
+
+})();  
       
 </script>
 </body>
