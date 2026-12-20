@@ -591,7 +591,103 @@ border-radius:12px;padding:15px;margin:15px 0;">
         
     <label>Scene का नाम</label>
     <input id="sceneName2d" value="Main Scene">
-    
+ 
+<!-- ===== GAME / PROJECT SETTINGS ===== -->
+
+<div id="gameProjectSettings2d"
+style="background:#10192c;padding:15px;border-radius:12px;margin:12px 0;">
+
+  <h3>⚙️ Game / Project Settings</h3>
+
+  <label>🎮 Game Name</label>
+  <input
+    type="text"
+    id="projectGameName2d"
+    value="My Game"
+    maxlength="60"
+    style="width:100%;padding:10px;margin:8px 0;"
+  >
+
+  <label>🌍 World Width (Pixels)</label>
+  <input
+    type="number"
+    id="projectWidth2d"
+    min="420"
+    max="5000"
+    value="2000"
+    style="width:100%;padding:10px;margin:8px 0;"
+  >
+
+  <label>📏 World Height (Pixels)</label>
+  <input
+    type="number"
+    id="projectHeight2d"
+    min="420"
+    max="2000"
+    value="420"
+    style="width:100%;padding:10px;margin:8px 0;"
+  >
+
+  <label>🎨 Background Color</label>
+  <input
+    type="color"
+    id="projectBackground2d"
+    value="#17243b"
+    style="width:100%;height:45px;margin:8px 0;"
+  >
+
+  <label>🖥️ Screen Orientation</label>
+  <select
+    id="projectOrientation2d"
+    style="width:100%;padding:10px;margin:8px 0;"
+  >
+    <option value="auto">Auto</option>
+    <option value="landscape">Landscape</option>
+    <option value="portrait">Portrait</option>
+  </select>
+
+  <label>🌎 Gravity</label>
+  <input
+    type="number"
+    id="projectGravity2d"
+    min="0.1"
+    max="2"
+    step="0.1"
+    value="0.5"
+    style="width:100%;padding:10px;margin:8px 0;"
+  >
+
+  <label>🦘 Jump Power</label>
+  <input
+    type="number"
+    id="projectJumpPower2d"
+    min="1"
+    max="30"
+    value="10"
+    style="width:100%;padding:10px;margin:8px 0;"
+  >
+
+  <div class="actions" style="margin-top:12px;">
+
+    <button class="btn" id="applyProjectSettings2d">
+      ✅ Apply Settings
+    </button>
+
+    <button class="btn secondary" id="resetProjectSettings2d">
+      ↩️ Reset Settings
+    </button>
+
+  </div>
+
+  <p id="projectSettingsStatus2d"
+  style="color:#9eacc5;margin-top:12px;">
+    Project Settings तैयार हैं।
+  </p>
+
+</div>
+
+<!-- ===== GAME / PROJECT SETTINGS END ===== -->
+        
     <!-- MULTIPLE SCENES MANAGER -->
 
 <div id="multipleScenes2d"
@@ -15793,6 +15889,253 @@ if (this.dataset.templateId === "platformer") {
 });
 
 // ===== END GAME TEMPLATES LIBRARY SYSTEM =====
+ 
+// ===== GAME / PROJECT SETTINGS SYSTEM =====
+
+const projectSettingsDefaults2d = {
+  name: "My Game",
+  width: 2000,
+  height: 420,
+  background: "#17243b",
+  orientation: "auto",
+  gravity: 0.5,
+  jumpPower: 10
+};
+
+let projectSettings2d = {
+  ...projectSettingsDefaults2d
+};
+
+// ===== SAVE PROJECT SETTINGS =====
+
+function saveProjectSettings2d() {
+
+  try {
+
+    localStorage.setItem(
+      "gameProjectSettings2d",
+      JSON.stringify(projectSettings2d)
+    );
+
+  } catch (error) {
+
+    console.error("Project Settings Save Error:", error);
+
+    document.getElementById("projectSettingsStatus2d").textContent =
+      "Settings Save नहीं हुईं: " + error.message;
+
+  }
+
+}
+
+// ===== APPLY PROJECT SETTINGS =====
+
+function applyProjectSettings2d() {
+
+  const name = document.getElementById(
+    "projectGameName2d"
+  ).value.trim();
+
+  const width = Math.max(420, Math.min(5000,
+    Number(document.getElementById("projectWidth2d").value) || 2000
+  ));
+
+  const height = Math.max(420, Math.min(2000,
+    Number(document.getElementById("projectHeight2d").value) || 420
+  ));
+
+  const background = document.getElementById(
+    "projectBackground2d"
+  ).value;
+
+  const orientation = document.getElementById(
+    "projectOrientation2d"
+  ).value;
+
+  const gravity = Math.max(0.1, Math.min(2,
+    Number(document.getElementById("projectGravity2d").value) || 0.5
+  ));
+
+  const jumpPower = Math.max(1, Math.min(30,
+    Number(document.getElementById("projectJumpPower2d").value) || 10
+  ));
+
+  projectSettings2d = {
+    name: name || "My Game",
+    width,
+    height,
+    background,
+    orientation,
+    gravity,
+    jumpPower
+  };
+
+  // World Width Apply
+
+  world2d.style.width = width + "px";
+
+  // World Height Apply
+
+  worldHeight2d = height;
+
+  world2d.style.height = height + "px";
+
+  localStorage.setItem(
+    "savedWorldHeight2d",
+    String(height)
+  );
+
+  document.getElementById("worldHeightControl2d").value =
+    height;
+
+  document.getElementById("worldHeightStatus2d").textContent =
+    "World Height: " + height + "px";
+
+  // Background Apply
+
+  scene2d.style.background = background;
+
+  // Gravity Apply
+
+  gravity2d = gravity;
+
+  document.getElementById("gravityControl2d").value =
+    gravity;
+
+  document.getElementById("gravityValue2d").textContent =
+    gravity.toFixed(1);
+
+  // Jump Power Apply
+
+  jumpPower2d = -jumpPower;
+
+  document.getElementById("jumpPowerControl2d").value =
+    jumpPower;
+
+  document.getElementById("jumpPowerValue2d").textContent =
+    jumpPower;
+
+  // Save Settings
+
+  saveProjectSettings2d();
+
+  document.getElementById("projectWidth2d").value = width;
+  document.getElementById("projectHeight2d").value = height;
+
+  document.getElementById("projectSettingsStatus2d").textContent =
+    "✅ " + projectSettings2d.name +
+    " की Project Settings Apply और Save हो गईं!";
+
+}
+
+// ===== LOAD PROJECT SETTINGS =====
+
+function loadProjectSettings2d() {
+
+  try {
+
+    const saved = JSON.parse(
+      localStorage.getItem("gameProjectSettings2d") || "null"
+    );
+
+    if (saved && typeof saved === "object") {
+
+      projectSettings2d = {
+        ...projectSettingsDefaults2d,
+        ...saved
+      };
+
+    }
+
+    document.getElementById("projectGameName2d").value =
+      projectSettings2d.name;
+
+    document.getElementById("projectWidth2d").value =
+      projectSettings2d.width;
+
+    document.getElementById("projectHeight2d").value =
+      projectSettings2d.height;
+
+    document.getElementById("projectBackground2d").value =
+      projectSettings2d.background;
+
+    document.getElementById("projectOrientation2d").value =
+      projectSettings2d.orientation;
+
+    document.getElementById("projectGravity2d").value =
+      projectSettings2d.gravity;
+
+    document.getElementById("projectJumpPower2d").value =
+      projectSettings2d.jumpPower;
+
+    applyProjectSettings2d();
+
+    document.getElementById("projectSettingsStatus2d").textContent =
+      "📂 Saved Project Settings Load हो गईं।";
+
+  } catch (error) {
+
+    console.error("Project Settings Load Error:", error);
+
+    document.getElementById("projectSettingsStatus2d").textContent =
+      "Settings Load Error: " + error.message;
+
+  }
+
+}
+
+// ===== APPLY BUTTON =====
+
+document.getElementById("applyProjectSettings2d")
+  .addEventListener("click", function() {
+
+    applyProjectSettings2d();
+
+  });
+
+// ===== RESET BUTTON =====
+
+document.getElementById("resetProjectSettings2d")
+  .addEventListener("click", function() {
+
+    projectSettings2d = {
+      ...projectSettingsDefaults2d
+    };
+
+    document.getElementById("projectGameName2d").value =
+      projectSettingsDefaults2d.name;
+
+    document.getElementById("projectWidth2d").value =
+      projectSettingsDefaults2d.width;
+
+    document.getElementById("projectHeight2d").value =
+      projectSettingsDefaults2d.height;
+
+    document.getElementById("projectBackground2d").value =
+      projectSettingsDefaults2d.background;
+
+    document.getElementById("projectOrientation2d").value =
+      projectSettingsDefaults2d.orientation;
+
+    document.getElementById("projectGravity2d").value =
+      projectSettingsDefaults2d.gravity;
+
+    document.getElementById("projectJumpPower2d").value =
+      projectSettingsDefaults2d.jumpPower;
+
+    applyProjectSettings2d();
+
+    document.getElementById("projectSettingsStatus2d").textContent =
+      "↩️ Default Project Settings वापस लागू हो गईं।";
+
+  });
+
+// ===== LOAD SETTINGS ON START =====
+
+loadProjectSettings2d();
+
+// ===== END GAME / PROJECT SETTINGS SYSTEM =====
+  
       
 </script>
 </body>
