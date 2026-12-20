@@ -1840,6 +1840,98 @@ style="background:#10192c;padding:15px;border-radius:12px;margin-top:20px;">
     नया गेम नियम बनाने के लिए Add Event दबाएँ।
   </div>
   
+<!-- ===== 2D DEBUGGER & ERROR CONSOLE ===== -->
+
+<div id="debuggerPanel2d"
+  style="background:#111827;border:1px solid #334155;
+  border-radius:12px;padding:14px;margin:15px 0;">
+
+  <h3 style="color:#38bdf8;margin-top:0;">
+    🛠️ 2D Debugger & Error Console
+  </h3>
+
+  <div id="debuggerStatus2d"
+    style="padding:9px;background:#1e293b;
+    border-radius:7px;color:#4ade80;margin-bottom:12px;">
+    ● Debugger तैयार है
+  </div>
+
+  <div style="display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;">
+
+    <div style="background:#1e293b;padding:10px;border-radius:7px;">
+      <small>Player Position</small>
+      <div id="debugPlayerPosition2d">X: 0 | Y: 0</div>
+    </div>
+
+    <div style="background:#1e293b;padding:10px;border-radius:7px;">
+      <small>Player Health</small>
+      <div id="debugPlayerHealth2d">100</div>
+    </div>
+
+    <div style="background:#1e293b;padding:10px;border-radius:7px;">
+      <small>Game Score</small>
+      <div id="debugGameScore2d">0</div>
+    </div>
+
+    <div style="background:#1e293b;padding:10px;border-radius:7px;">
+      <small>Game Timer</small>
+      <div id="debugGameTimer2d">0 sec</div>
+    </div>
+
+    <div style="background:#1e293b;padding:10px;border-radius:7px;">
+      <small>Objects</small>
+      <div id="debugObjectCount2d">0</div>
+    </div>
+
+    <div style="background:#1e293b;padding:10px;border-radius:7px;">
+      <small>Events</small>
+      <div id="debugEventCount2d">0</div>
+    </div>
+
+  </div>
+
+  <hr style="border-color:#334155;margin:14px 0;">
+
+  <h4 style="margin:5px 0 10px;">📋 Console Messages</h4>
+
+  <select id="debugConsoleFilter2d"
+    style="width:100%;padding:10px;margin-bottom:10px;">
+    <option value="all">सभी Messages</option>
+    <option value="error">❌ Errors</option>
+    <option value="warning">⚠️ Warnings</option>
+    <option value="log">ℹ️ Logs</option>
+  </select>
+
+  <div style="display:flex;gap:8px;margin-bottom:10px;">
+
+    <button class="btn secondary"
+      id="clearDebugConsole2d"
+      type="button"
+      style="flex:1;">
+      🗑 Clear Console
+    </button>
+
+  </div>
+
+  <div id="debuggerConsole2d"
+    role="log"
+    aria-live="polite"
+    style="background:#020617;color:#cbd5e1;
+    padding:10px;border-radius:8px;
+    min-height:100px;max-height:250px;
+    overflow:auto;font-size:12px;
+    font-family:monospace;">
+
+    Debugger शुरू होने की प्रतीक्षा है...
+
+  </div>
+
+</div>
+
+<!-- ===== 2D DEBUGGER PANEL END ===== -->
+  
   </div>
 
 </div> 
