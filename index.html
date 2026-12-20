@@ -13344,13 +13344,18 @@ if (typeof enemy.animate === "function") {
         enemyHitCooldown2d = false;
       }, 1000);
 
-      if (health2d === 0) {
-        clearInterval(eventRunner2d);
-  
-        playAudio2d("gameover");
+  if (health2d === 0) {
 
-        document.getElementById("eventStatus2d").textContent =
-          "Game Over! Player की Health खत्म हो गई।";
+  player.style.left = checkpointX2d + "px";
+  player.style.top = checkpointY2d + "px";
+
+  health2d = 100;
+  healthDisplay.textContent = "Health: " + health2d;
+
+  playAudio2d("gameover");
+
+  document.getElementById("eventStatus2d").textContent =
+    "💚 Player Checkpoint से Respawn हो गया!";
       }
     }
   });
