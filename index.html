@@ -15504,7 +15504,183 @@ Phaser 2D Scene डेटा भी लौटाओ।`;
 
   document.getElementById("generateForm").requestSubmit();
 }  
-  
+
+// ===== GAME TEMPLATES LIBRARY SYSTEM 2D =====
+
+const gameTemplatesData2d = {
+
+  "platformer": {
+    name: "Platformer Game",
+    objects: [
+      ["Player", "🧍", "#2456a6", 80, 250],
+      ["Platform", "🟫", "#80552e", 80, 350],
+      ["Platform", "🟫", "#80552e", 220, 290],
+      ["Platform", "🟫", "#80552e", 360, 230],
+      ["Coin", "🪙", "#b18a18", 230, 245],
+      ["Enemy", "👾", "#a52d45", 400, 290],
+      ["Exit", "🏁", "#168b55", 500, 300]
+    ]
+  },
+
+  "adventure": {
+    name: "Adventure Game",
+    objects: [
+      ["Player", "🧍", "#2456a6", 60, 250],
+      ["Tree", "🌳", "#168b55", 180, 230],
+      ["Enemy", "👾", "#a52d45", 300, 250],
+      ["Coin", "🪙", "#b18a18", 390, 180],
+      ["Wall", "🧱", "#606b7a", 450, 250],
+      ["Exit", "🏁", "#168b55", 550, 250]
+    ]
+  },
+
+  "shooting": {
+    name: "Shooting Game",
+    objects: [
+      ["Player", "🧍", "#2456a6", 60, 250],
+      ["Enemy", "👾", "#a52d45", 220, 180],
+      ["Enemy", "👾", "#a52d45", 350, 250],
+      ["Boss", "👹", "#991b1b", 480, 180],
+      ["Weapon", "🔫", "#475569", 100, 320],
+      ["Health", "❤️", "#dc2626", 180, 320]
+    ]
+  },
+
+  "racing": {
+    name: "Racing Game",
+    objects: [
+      ["Car", "🚗", "#2563eb", 60, 250],
+      ["Road", "🛣️", "#4b5563", 180, 250],
+      ["Obstacle", "🚧", "#dc2626", 300, 180],
+      ["Checkpoint", "🚩", "#16a34a", 430, 250],
+      ["Coin", "🪙", "#b18a18", 520, 180]
+    ]
+  },
+
+  "survival": {
+    name: "Survival Game",
+    objects: [
+      ["Player", "🧍", "#2456a6", 60, 250],
+      ["Enemy", "👾", "#a52d45", 250, 200],
+      ["Enemy", "👾", "#a52d45", 400, 250],
+      ["Health", "❤️", "#dc2626", 150, 150],
+      ["Tree", "🌳", "#168b55", 500, 200]
+    ]
+  },
+
+  "puzzle": {
+    name: "Puzzle Game",
+    objects: [
+      ["Player", "🧍", "#2456a6", 60, 250],
+      ["Block", "🟦", "#2563eb", 200, 200],
+      ["Block", "🟩", "#16a34a", 300, 200],
+      ["Target", "🎯", "#ca8a04", 430, 250],
+      ["Coin", "🪙", "#b18a18", 500, 150]
+    ]
+  },
+
+  "sports": {
+    name: "Sports Game",
+    objects: [
+      ["Player", "🧍", "#2456a6", 80, 250],
+      ["Ball", "⚽", "#ffffff", 250, 250],
+      ["Goal", "🥅", "#16a34a", 500, 250],
+      ["Enemy", "🧍", "#a52d45", 400, 250]
+    ]
+  },
+
+  "endless-runner": {
+    name: "Endless Runner",
+    objects: [
+      ["Player", "🏃", "#2456a6", 60, 250],
+      ["Obstacle", "🚧", "#dc2626", 250, 280],
+      ["Coin", "🪙", "#b18a18", 180, 180],
+      ["Coin", "🪙", "#b18a18", 350, 180],
+      ["Platform", "🟫", "#80552e", 100, 350],
+      ["Platform", "🟫", "#80552e", 350, 350]
+    ]
+  }
+
+};
+
+document.querySelectorAll(".template-select2d").forEach(button => {
+
+  button.addEventListener("click", function() {
+
+    const template =
+      gameTemplatesData2d[this.dataset.templateId];
+
+    const status =
+      document.getElementById("gameTemplateStatus2d");
+
+    if (!template) {
+      status.textContent = "Template नहीं मिला।";
+      return;
+    }
+
+    if (objects2d.length > 0) {
+      if (!confirm(
+        "मौजूदा Scene के Objects हटाकर नया Template Load करें?"
+      )) {
+        return;
+      }
+    }
+
+    // पुराने Objects हटाएँ
+    objects2d.forEach(obj => obj.remove());
+    objects2d = [];
+    selectedObject2d = null;
+
+    // पुराने Tiles हटाएँ
+    world2d.querySelectorAll(
+      "[data-tile-cell2d]"
+    ).forEach(tile => tile.remove());
+
+    // नया Scene नाम
+    document.getElementById("sceneName2d").value =
+      template.name;
+
+    // Template Objects जोड़ें
+    template.objects.forEach(item => {
+
+      addObject2d(
+        item[0],
+        item[1],
+        item[2]
+      );
+
+      const obj = objects2d[objects2d.length - 1];
+
+      obj.style.left = item[3] + "px";
+      obj.style.top = item[4] + "px";
+
+      obj.dataset.name = item[0];
+    });
+
+    selectedObject2d = null;
+
+    updateLayerObjectList2d();
+    updateLayerObjects2d();
+
+    document.getElementById("selectedObject2d").textContent =
+      "कोई Object चुना नहीं गया।";
+
+    document.getElementById("sceneStatus2d").textContent =
+      template.name + " Template Scene में Load हो गया।";
+
+    status.textContent =
+      "✅ " + template.name +
+      " सफलतापूर्वक Load हो गया।";
+
+    // Scene Save करें
+    saveCurrentLevel2d();
+
+  });
+
+});
+
+// ===== END GAME TEMPLATES LIBRARY SYSTEM =====
+      
 </script>
 </body>
 </html>
