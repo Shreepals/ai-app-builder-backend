@@ -13110,6 +13110,30 @@ if (!healthDisplay) {
 
 healthDisplay.textContent = "Health: " + health2d;
   
+// ===== CHECKPOINT COLLISION =====
+objects2d.filter(obj =>
+  obj.dataset.type === "Checkpoint"
+).forEach(checkpoint => {
+
+  if (areSpriteHitboxesColliding2d(player, checkpoint)) {
+
+    if (activeCheckpoint2d !== checkpoint) {
+
+      checkpointX2d = checkpoint.offsetLeft;
+      checkpointY2d = Math.max(
+        0,
+        checkpoint.offsetTop - player.offsetHeight
+      );
+
+      activeCheckpoint2d = checkpoint;
+
+      document.getElementById("eventStatus2d").textContent =
+        "🚩 Checkpoint Save हो गया!";
+    }
+  }
+});
+// ===== CHECKPOINT COLLISION END =====  
+  
 // ===== GAME TIMER DISPLAY =====
 
 let gameTimerDisplay2d = document.getElementById("gameTimerDisplay2d");
