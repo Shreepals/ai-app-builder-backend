@@ -2983,133 +2983,22 @@ $("generateForm").addEventListener("submit", async event => {
 
     projects.unshift(currentApp);
     saveProjects();
+   
+// ===== AI 2D GAME PREVIEW FIRST =====
+if (
+  scene2d &&
+  Array.isArray(scene2d.objects) &&
+  html
+) {
+  status(
+    "generateStatus",
+    "AI का 2D Game तैयार है। Preview खोला जा रहा है..."
+  );
 
-    // ===== AI 2D SCENE IMPORT =====
-    if (
-      (engine === "phaser" || data.engine === "phaser") &&
-      scene2d &&
-      Array.isArray(scene2d.objects)
-    ) {
-      status("generateStatus", "AI का 2D Scene Editor में Import हो रहा है…");
-
-      await window.gameStorageMigrationReady2d;
-
-      // पहले वर्तमान Scene सुरक्षित करें
-      await saveCurrentLevel2d();
-
-      const scenes = getAllScenes2d();
-
-      // नया और अलग Scene नाम बनाएँ
-      const baseName =
-        String(scene2d.name || appName || "AI Game Scene").trim();
-
-      let sceneName = baseName;
-      let count = 2;
-
-      while (scenes[sceneName]) {
-        sceneName = baseName + " " + count;
-        count++;
-      }
-
-      const allowedTypes = [
-        "Player",
-        "Enemy",
-        "Platform",
-        "Coin",
-        "Exit",
-        "Wall"
-      ];
-
-      const validLayers =
-        Array.isArray(scene2d.layers) && scene2d.layers.length
-          ? scene2d.layers
-          : ["Background", "Gameplay", "Foreground", "UI"];
-
-      const importedObjects = scene2d.objects
-        .filter(item =>
-          item && allowedTypes.includes(item.type)
-        )
-        .map(item => ({
-          type: item.type,
-          emoji: String(item.emoji || "🟩"),
-          name: String(item.name || item.type),
-          layer: validLayers.includes(item.layer)
-            ? item.layer
-            : "Gameplay",
-          left: typeof item.left === "number"
-            ? item.left + "px"
-            : String(item.left || "0px"),
-          top: typeof item.top === "number"
-            ? item.top + "px"
-            : String(item.top || "0px"),
-          width: typeof item.width === "number"
-            ? item.width + "px"
-            : String(item.width || "40px"),
-          height: typeof item.height === "number"
-            ? item.height + "px"
-            : String(item.height || "40px"),
-          background: String(item.background || "")
-        }));
-
-      const allowedTiles = ["grass", "sand", "water", "stone"];
-
-      const importedTiles = (Array.isArray(scene2d.tiles)
-        ? scene2d.tiles
-        : []
-      )
-        .filter(tile =>
-          tile &&
-          allowedTiles.includes(tile.type) &&
-          Number.isFinite(Number(tile.x)) &&
-          Number.isFinite(Number(tile.y))
-        )
-        .map(tile => ({
-          x: Number(tile.x),
-          y: Number(tile.y),
-          type: tile.type,
-          layer: validLayers.includes(tile.layer)
-            ? tile.layer
-            : "Gameplay"
-        }));
-
-      scenes[sceneName] = {
-        name: sceneName,
-        objects: importedObjects,
-        tiles: importedTiles,
-        events: Array.isArray(scene2d.events)
-          ? scene2d.events
-          : [],
-        layers: validLayers,
-        currentLayer: validLayers.includes(scene2d.currentLayer)
-          ? scene2d.currentLayer
-          : "Gameplay",
-        hiddenLayers: Array.isArray(scene2d.hiddenLayers)
-          ? scene2d.hiddenLayers
-          : [],
-        lockedLayers: Array.isArray(scene2d.lockedLayers)
-          ? scene2d.lockedLayers
-          : [],
-        layerOpacities: scene2d.layerOpacities || {}
-      };
-
-      await saveScenesToIndexedDB2d(scenes);
-
-      openLevel2d(sceneName);
-      updateSceneList2d();
-
-      document.getElementById("sceneList2d").value = sceneName;
-
-      document.getElementById("sceneManagerStatus2d").textContent =
-        "AI Scene सफलतापूर्वक Import हो गया।";
-
-      status(
-        "generateStatus",
-        "AI का 2D Game Scene Editor में Import हो गया!"
-      );
-
-      navigate("editor2d");
-    }
-
+  renderPreview();
+  navigate("preview");
+}
+  
     // ===== AI 3D SCENE =====
     else if (
       Array.isArray(data.scene3d) &&
