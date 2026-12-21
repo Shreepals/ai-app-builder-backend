@@ -1153,7 +1153,67 @@ style="margin-top:15px;padding:12px;background:#10192c;border:1px solid #34445e;
   <button class="btn" id="saveSpriteLibrary2d">
     💾 Save Sprite to Library
   </button>
+  
+<!-- ===== COMPLETE ASSET LIBRARY ===== -->
 
+<div id="assetLibrary2d"
+style="margin-top:15px;padding:12px;background:#10192c;border-radius:10px;">
+
+  <h3 style="color:white;">📦 Asset Library</h3>
+
+  <p style="color:#9eacc5;">
+    Images, Backgrounds, Audio और 3D Models मैनेज करें।
+  </p>
+
+  <label style="color:white;">Asset का नाम</label>
+  <input type="text" id="assetName2d"
+  placeholder="Asset का नाम लिखें"
+  style="width:100%;padding:9px;margin:6px 0;">
+
+  <label style="color:white;">Asset Category</label>
+  <select id="assetCategory2d"
+  style="width:100%;padding:9px;margin:6px 0;">
+    <option value="image">🖼️ Images</option>
+    <option value="background">🌄 Backgrounds</option>
+    <option value="audio">🔊 Audio</option>
+    <option value="model3d">🧊 3D Models</option>
+  </select>
+
+  <input type="file" id="assetFile2d"
+  accept="image/*,audio/*,.glb,.gltf,.obj,.fbx"
+  style="width:100%;padding:10px;margin:8px 0;color:white;">
+
+  <button class="btn" id="addAsset2d">
+    ➕ Add Asset
+  </button>
+
+  <hr style="border-color:#34445d;margin:12px 0;">
+
+  <input type="text" id="assetSearch2d"
+  placeholder="🔍 Search Asset..."
+  style="width:100%;padding:10px;margin-bottom:8px;">
+
+  <select id="assetFilter2d"
+  style="width:100%;padding:9px;margin-bottom:10px;">
+    <option value="all">All Assets</option>
+    <option value="image">Images</option>
+    <option value="background">Backgrounds</option>
+    <option value="audio">Audio</option>
+    <option value="model3d">3D Models</option>
+  </select>
+
+  <div id="assetLibraryList2d"
+  style="max-height:400px;overflow-y:auto;">
+    <p style="color:#9eacc5;">अभी कोई Asset नहीं है।</p>
+  </div>
+
+  <p id="assetLibraryStatus2d"
+  style="color:#9eacc5;"></p>
+
+</div>
+
+<!-- ===== END ASSET LIBRARY ===== -->
+  
   <div id="spriteLibraryList2d"
     style="margin-top:12px;max-height:250px;overflow-y:auto;">
     <p style="color:#9eacc5;">
