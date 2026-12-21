@@ -10075,6 +10075,312 @@ deleteBtn.onclick = function() {
 
 renderSpriteLibrary2d();
 
+// ===== COMPLETE ASSET LIBRARY SYSTEM =====
+
+function getAssetLibrary2d() {
+  try {
+    return JSON.parse(
+      localStorage.getItem("assetLibrary2d") || "[]"
+    );
+  } catch (error) {
+    return [];
+  }
+}
+
+// SAVE ASSET
+document.getElementById("addAsset2d").onclick = function() {
+
+  const file = document.getElementById("assetFile2d").files[0];
+  const nameInput = document.getElementById("assetName2d");
+  const category = document.getElementById("assetCategory2d").value;
+  const status = document.getElementById("assetLibraryStatus2d");
+
+  if (!file) {
+    alert("पहले Asset File चुनें।");
+    return;
+  }
+
+  if (category === "model3d" &&
+      !file.name.toLowerCase().endsWith(".glb")) {
+    alert("अभी 3D Library में केवल GLB Model चुनें।");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(event) {
+
+    const library = getAssetLibrary2d();
+
+    const asset = {
+      id: Date.now().toString() + Math.random().toString(36).slice(2),
+      name: nameInput.value.trim() || file.name,
+      category: category,
+      fileName: file.name,
+      type: file.type,
+      data: event.target.result
+    };
+
+    try {
+      library.push(asset);
+
+      localStorage.setItem(
+        "assetLibrary2d",
+        JSON.stringify(library)
+      );
+
+      renderAssetLibrary2d();
+
+      status.textContent =
+        "✅ " + asset.name + " Library में Save हो गया!";
+
+      nameInput.value = "";
+      document.getElementById("assetFile2d").value = "";
+
+    } catch (error) {
+      alert("Storage भर गया है। कुछ पुराने Assets Delete करें या छोटी File चुनें।");
+    }
+  };
+
+  reader.onerror = function() {
+    status.textContent = "File पढ़ने में समस्या हुई।";
+  };
+
+  reader.readAsDataURL(file);
+};
+
+// RENDER ASSET LIBRARY
+function renderAssetLibrary2d() {
+
+  const list = document.getElementById("assetLibraryList2d");
+  const search = document.getElementById("assetSearch2d").value.toLowerCase();
+  const filter = document.getElementById("assetFilter2d").value;
+
+  const library = getAssetLibrary2d();
+
+  list.innerHTML = "";
+
+  const filtered = library.filter(asset => {
+
+    const matchesSearch =
+      asset.name.toLowerCase().includes(search) ||
+      asset.fileName.toLowerCase().includes(search);
+
+    const matchesCategory =
+      filter === "all" || asset.category === filter;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  if (filtered.length === 0) {
+    list.textContent = "कोई Asset नहीं मिला।";
+    return;
+  }
+
+  filtered.forEach(asset => {
+
+    const item = document.createElement("div");
+
+    item.style.cssText =
+      "padding:10px;margin:8px 0;background:#24344d;border-radius:8px;color:white;";
+
+    const name = document.createElement("p");
+    name.textContent = "📦 " + asset.name;
+    name.style.fontWeight = "bold";
+
+    const category = document.createElement("small");
+    category.textContent =
+      "Category: " + asset.category + " | " + asset.fileName;
+
+    item.appendChild(name);
+    item.appendChild(category);
+
+    // IMAGE PREVIEW
+    if (
+      asset.category === "image" ||
+      asset.category === "background"
+    ) {
+      const img = document.createElement("img");
+
+      img.src = asset.data;
+
+      img.style.cssText =
+        "width:100%;max-width:150px;height:100px;object-fit:contain;display:block;margin:10px 0;background:#17243a;border-radius:6px;";
+
+      item.appendChild(img);
+    }
+
+    // AUDIO PREVIEW
+    if (asset.category === "audio") {
+
+      const audio = document.createElement("audio");
+
+      audio.controls = true;
+      audio.src = asset.data;
+      audio.style.width = "100%";
+
+      item.appendChild(audio);
+    }
+
+    // 3D MODEL PREVIEW LABEL
+    if (asset.category === "model3d") {
+
+      const modelLabel = document.createElement("p");
+
+      modelLabel.textContent = "🧊 GLB 3D Model";
+      modelLabel.style.color = "#62c8ff";
+
+      item.appendChild(modelLabel);
+    }
+
+    // ADD TO SCENE / USE BUTTON
+    const addBtn = document.createElement("button");
+
+    addBtn.className = "btn";
+    addBtn.textContent =
+      asset.category === "audio" ? "▶ Play Audio" :
+      asset.category === "model3d" ? "🧊 Add to 3D Scene" :
+      asset.category === "background" ? "🌄 Apply Background" :
+      "➕ Add to 2D Scene";
+
+    addBtn.onclick = async function() {
+
+      if (asset.category === "audio") {
+
+        const audio = new Audio(asset.data);
+
+        audio.play().catch(() => {
+          alert("Audio Play नहीं हो पाया।");
+        });
+
+        return;
+      }
+
+      if (asset.category === "model3d") {
+
+        try {
+          const response = await fetch(asset.data);
+          const blob = await response.blob();
+
+          const modelFile = new File(
+            [blob],
+            asset.fileName,
+            { type: "model/gltf-binary" }
+          );
+
+          if (typeof importModel3d === "function") {
+            importModel3d(modelFile);
+          } else {
+            alert("3D Model Import System नहीं मिला।");
+          }
+
+        } catch (error) {
+          alert("3D Model Import नहीं हो पाया।");
+        }
+
+        return;
+      }
+
+      if (asset.category === "background") {
+
+        world2d.style.backgroundImage =
+          'url("' + asset.data + '")';
+
+        world2d.style.backgroundSize = "cover";
+        world2d.style.backgroundPosition = "center";
+        world2d.style.backgroundRepeat = "no-repeat";
+
+        document.getElementById("assetLibraryStatus2d").textContent =
+          "🌄 Background Apply हो गया!";
+
+        return;
+      }
+
+      // ADD IMAGE TO 2D SCENE
+      const obj = document.createElement("div");
+
+      obj.dataset.type = "Sprite";
+      obj.dataset.name = asset.name;
+      obj.dataset.layer = currentLayer2d;
+      obj.dataset.emoji = "";
+
+      obj.style.cssText = `
+        position:absolute;
+        left:100px;
+        top:100px;
+        width:80px;
+        height:80px;
+        background-image:url("${asset.data}");
+        background-size:contain;
+        background-position:center;
+        background-repeat:no-repeat;
+        cursor:grab;
+        touch-action:none;
+      `;
+
+      world2d.appendChild(obj);
+      objects2d.push(obj);
+
+      updateLayerZOrder2d();
+      updateLayerObjectList2d();
+
+      document.getElementById("assetLibraryStatus2d").textContent =
+        "✅ Image 2D Scene में जोड़ दी गई!";
+    };
+
+    // DELETE ASSET
+    const deleteBtn = document.createElement("button");
+
+    deleteBtn.className = "btn";
+    deleteBtn.style.marginLeft = "8px";
+    deleteBtn.textContent = "🗑️ Delete";
+
+    deleteBtn.onclick = function() {
+
+      if (!confirm("क्या आप यह Asset Delete करना चाहते हैं?")) {
+        return;
+      }
+
+      const saved = getAssetLibrary2d();
+
+      const updated = saved.filter(a => a.id !== asset.id);
+
+      localStorage.setItem(
+        "assetLibrary2d",
+        JSON.stringify(updated)
+      );
+
+      renderAssetLibrary2d();
+
+      document.getElementById("assetLibraryStatus2d").textContent =
+        "Asset Delete हो गया।";
+    };
+
+    item.appendChild(document.createElement("br"));
+    item.appendChild(addBtn);
+    item.appendChild(deleteBtn);
+
+    list.appendChild(item);
+  });
+}
+
+// SEARCH
+document.getElementById("assetSearch2d").addEventListener(
+  "input",
+  renderAssetLibrary2d
+);
+
+// CATEGORY FILTER
+document.getElementById("assetFilter2d").addEventListener(
+  "change",
+  renderAssetLibrary2d
+);
+
+// INITIAL LOAD
+renderAssetLibrary2d();
+
+// ===== END ASSET LIBRARY SYSTEM =====
+  
 // ===== TILEMAP EDITOR SYSTEM =====
 
 let selectedTile2d = "grass";
