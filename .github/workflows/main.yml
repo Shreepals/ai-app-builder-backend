@@ -64,6 +64,11 @@ jobs:
           name = os.environ.get("APP_NAME", "My App").strip() or "My App"
           idea = os.environ.get("APP_IDEA", "").strip()
           encoded = os.environ.get("APP_HTML_GZIP_B64", "").strip()
+          game_file = Path("generated/index.html")
+          if game_file.is_file():
+              encoded = base64.b64encode(
+                  gzip.compress(game_file.read_bytes())
+              ).decode("ascii")
           key = os.environ.get("GEMINI_API_KEY", "")
           model = os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite")
 
@@ -154,7 +159,7 @@ jobs:
               print("Prepared Gemini request for:", name)
           PY
 
-          if [ -z "$APP_HTML_GZIP_B64" ]; then
+          if [ ! -f generated/index.html ] && [ -z "$APP_HTML_GZIP_B64" ]; then
             success=0
 
             for attempt in 1 2 3; do
