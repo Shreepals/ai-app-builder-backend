@@ -1543,208 +1543,157 @@ if (!isCompleteHtml(html)) {
 if (actualEngine === "phaser") {
   let check = validateGeneratedGame(html, idea);
 
-  // कोई फीचर गायब हो तो AI से एक बार ठीक करवाएँ
-  if (!check.valid) {
-    console.log("Missing game features:", check.missing);
-     
- const repairPrompt = `
-You are an expert Phaser 3 game developer and game repair engineer.
+// Missing Features को अधिकतम 3 बार Repair करें
+if (!check.valid) {
+  console.log("INITIAL MISSING FEATURES:", check.missing);
 
-Your task is to repair the EXISTING game HTML.
-Do not create an unrelated game or replace the game with a demo.
+  for (
+    let repairAttempt = 1;
+    repairAttempt <= 3 && !check.valid;
+    repairAttempt++
+  ) {
+    const previousMissing = [...check.missing];
+
+    console.log(
+      `GAME REPAIR ATTEMPT ${repairAttempt}/3:`,
+      previousMissing
+    );
+
+    const repairPrompt = `
+You are an expert Phaser 3 game repair engineer.
+
+Your task is to repair the EXISTING game.
+Do not create an unrelated game or replace it with a demo.
 
 USER GAME REQUEST:
 ${idea}
 
-MISSING FEATURES:
-${check.missing.join(", ")}
+ONLY THESE FEATURES ARE MISSING:
+${previousMissing.join(", ")}
 
-IMPORTANT RULES:
-- Fix every feature listed in MISSING FEATURES.
-- Preserve all existing working gameplay.
-- Preserve the existing Player, controls, physics and game layout.
-- Do not remove existing working features.
-- Do not create duplicate Player characters.
-- Use Phaser 3 APIs correctly.
-- Add real executable JavaScript code, not comments or descriptions.
-- Put all new game logic inside the correct Phaser scene methods.
-- Return the complete updated standalone HTML document.
+IMPORTANT:
+1. Fix every feature listed above.
+2. Preserve all existing working gameplay.
+3. Do not remove existing Player, Enemy, physics or controls.
+4. Do not create duplicate Player characters.
+5. Do not create duplicate physics bodies.
+6. Use valid Phaser 3 APIs.
+7. Add actual executable JavaScript, not comments.
+8. Keep all existing levels and game layout.
+9. Return one complete HTML document.
+10. Do not use external image URLs for essential assets.
 
-${check.missing.some((item) => item.includes("Texture")) ? `
-PHASER TEXTURE FIX (REQUIRED):
-
-- Inspect every texture key used by add.sprite(), add.image()
-  and physics.add.sprite().
-- Define every texture before using it.
-- Use direct string keys in texture definitions.
-- Do not use variable names as texture keys.
-- For example:
-  this.load.image('player', playerDataUri);
-  this.load.image('jungle_tree_1', treeDataUri);
-  this.load.image('jungle_bush_1', bushDataUri);
-- Use valid embedded SVG data URIs for illustrated assets.
-- Every used texture key must have a matching definition.
-- Do not use external image URLs or placeholder URLs.
-- Do not use undefined texture keys.
-- Keep existing valid textures and gameplay intact.
-- Return complete working HTML.
+${previousMissing.includes("Jungle Environment") ? `
+JUNGLE ENVIRONMENT REPAIR:
+- Create detailed jungle trees and plant artwork.
+- Define separate SVG assets for:
+  jungle_tree_1, jungle_tree_2,
+  jungle_bush_1, jungle_grass_1,
+  jungle_vine_1 and jungle_rock_1.
+- Create at least 5 visible trees.
+- Create at least 3 visible plant decorations.
+- Load the assets using Phaser this.load.image().
+- Display them using this.add.image().
+- Place plants and trees at different positions.
+- Include leaves, branches, grass and natural details.
+- Use embedded SVG data URIs.
+- Do not use plain rectangles, circles or emojis.
+- Make sure the assets actually appear in the game.
 ` : ""}
 
-${check.missing.includes("Jungle Environment") ? `
-JUNGLE ENVIRONMENT FIX (REQUIRED):
-
-- Create genuine illustrated 2D jungle artwork using SVG assets.
-- Do not draw trees, bushes or plants using primitive Canvas shapes.
-- Create separate detailed SVG image assets for:
-  jungle_tree_1, jungle_tree_2, jungle_bush_1,
-  jungle_grass_1, jungle_vine_1 and jungle_rock_1.
-
-- Every SVG must contain detailed artwork with:
-  layered leaves, visible branches, roots, natural textures,
-  highlights, shadows, gradients and clean outlines.
-
-- Create a beautiful multi-layer jungle background containing:
-  distant mountains, dense jungle trees, vines,
-  bushes, grass, rocks and foreground plants.
-
-- Create at least 5 visible jungle trees.
-- Create at least 3 different visible plant decorations.
-- Place trees and plants at different positions and depths.
-- Add parallax scrolling to background layers where appropriate.
-
-- Store SVG artwork as self-contained SVG strings.
-- Convert each SVG string into a valid data URI using
-  encodeURIComponent(svgString).
-- Load each image through Phaser's asset loader using
-  this.load.image(key, dataUri) inside preload().
-- Use the loaded texture keys in create() with this.add.image().
-- Ensure all assets are loaded before creating game objects.
-- Use unique texture keys and prevent duplicate loading.
-
-- Keep all essential graphics embedded locally.
-- Do not use external image URLs.
-- Do not use emojis, plain rectangles or circles as final artwork.
-- Do not replace illustrated graphics with basic Canvas drawings.
-- Actually display every required asset in the game scene.
-- Keep existing Player, Enemy, physics and gameplay intact.
-- Return complete working HTML.
+${previousMissing.includes("Mobile Controls") ? `
+MOBILE CONTROLS REPAIR:
+- Create visible LEFT, RIGHT and JUMP buttons.
+- Add ATTACK if the game requires attacking.
+- Use pointerdown and pointerup events.
+- Also handle pointercancel and pointerleave.
+- Hold movement continuously while a button is pressed.
+- Release movement immediately when the button is released.
+- Keep keyboard controls working on desktop.
+- Prevent page scrolling during gameplay.
+- Make buttons usable on Android screens.
 ` : ""}
 
-${check.missing.includes("Enemy System") || check.missing.includes("Enemy Chase AI") ? `
-ENEMY SYSTEM FIX (REQUIRED):
-
-- Create at least one visible Enemy separate from the Player.
-- Create the Enemy using a valid Phaser texture.
-- Add the Enemy to the correct Phaser physics group or physics body.
-- Give the Enemy its own x and y position.
-- Implement automatic patrol movement.
-- Make the Enemy turn around at patrol boundaries.
-- If the requested game requires chasing, make the Enemy follow the Player.
-- Use actual distance or position calculations for chase behavior.
-- Add collision between Enemy and platforms or ground.
-- Keep Enemy inside the playable game world.
-- Prevent duplicate Enemy creation.
-- Do not use the Player object as the Enemy.
-- Add real Enemy movement code inside the scene update() function.
-- Ensure the Enemy is visible and moving during gameplay.
-` : ""}
-
-${check.missing.includes("Health and Damage") ? `
-HEALTH AND DAMAGE FIX (REQUIRED):
-
-- Add a real Player health variable, for example playerHealth.
-- Set a sensible starting health value, such as 100.
-- Create a visible health display on the game screen.
-- Detect actual collision or overlap between Player and Enemy.
-- Apply damage when the Player touches an Enemy.
-- Create a takeDamage() function or equivalent working logic.
-- Prevent damage from being applied every frame during one continuous contact.
-- Use a short damage cooldown or invulnerability timer.
-- Update the health display whenever health changes.
-- Do not allow health to go below zero.
-- When health reaches zero, trigger a real Game Over state.
-- Stop or disable Player movement after Game Over.
-- Make sure the health system works during actual gameplay.
-` : ""}
-
-${check.missing.includes("Working Coin Collection System") ? `
-COIN COLLECTION FIX (REQUIRED):
-
-- Create visible Coin collectibles in the game.
-- Use valid Phaser textures for every Coin.
-- Add Coins to a Phaser physics group or equivalent.
-- Create real Player-Coin overlap detection using physics.add.overlap().
-- When Player touches a Coin, call a collectCoin() function.
-- Increase the score by 10 for each collected Coin.
-- Update the visible score display immediately.
-- Remove the collected Coin using coin.destroy().
-- Prevent the same Coin from increasing the score more than once.
-- Keep uncollected Coins visible.
-- Make sure Coin collection works during actual gameplay.
-` : ""}
-
-${check.missing.includes("Score System") ? `
-SCORE SYSTEM FIX (REQUIRED):
-
-- Create a working score variable.
-- Display the score on the game screen.
-- Update the score when the Player completes the relevant action.
-- Make sure the displayed score always matches the actual score.
-` : ""}
-
-${check.missing.includes("Player Movement") ? `
-PLAYER MOVEMENT FIX (REQUIRED):
-
-- Ensure exactly one playable Player exists.
-- Add working left and right movement.
-- Add keyboard controls.
-- Add working mobile touch controls.
-- Use Phaser physics velocity or suitable movement logic.
-- Keep the Player inside the game world.
-` : ""}
-
-${check.missing.includes("Jump System") ? `
-JUMP SYSTEM FIX (REQUIRED):
-
-- Add a working jump action.
-- Allow jumping only when the Player is on the ground.
-- Use Phaser Arcade Physics velocity.
-- Ensure gravity and ground collision work correctly.
-` : ""}
-
-${check.missing.includes("Exit / Level Complete") ? `
-EXIT AND LEVEL COMPLETE FIX (REQUIRED):
-
-- Add a visible Exit or Goal object.
+${previousMissing.includes("Exit / Level Complete") ? `
+EXIT AND LEVEL COMPLETE REPAIR:
+- Create a visible Exit or Goal object.
+- Use actual Player-Exit collision or overlap detection.
 - Detect when the Player reaches the Exit.
-- Display a Level Complete or Victory message.
+- Display a visible Level Complete message.
 - Stop normal gameplay after winning.
+- Add a working Next Level button if multiple levels exist.
+- Do not merely add the word exit in a comment.
+` : ""}
+
+${previousMissing.includes("Game Over / Restart") ? `
+GAME OVER AND RESTART REPAIR:
+- Create a real gameOver state.
+- Trigger Game Over when Player health reaches zero
+  or the actual game-over condition occurs.
+- Display a visible Game Over screen.
+- Add a working Restart button.
+- Implement a real restartGame() function.
+- Restart the Phaser scene using the correct scene API.
+- Reset health, score and gameplay state appropriately.
+- Do not merely display a decorative Restart button.
+` : ""}
+
+${previousMissing.includes("Boss Enemy") ||
+  previousMissing.includes("Boss Health System") ||
+  previousMissing.includes("Boss Damage System") ? `
+BOSS SYSTEM REPAIR:
+- Create a separate visible Boss enemy.
+- Give the Boss its own physics body.
+- Create a real bossHealth variable.
+- Display a visible Boss Health bar.
+- Implement a real damageBoss() function.
+- Connect Player attacks or projectiles to Boss damage.
+- Reduce bossHealth when the Boss is actually hit.
+- Update the Boss Health bar immediately.
+- Prevent damage when the Boss is already defeated.
+- Trigger victory when Boss health reaches zero.
+- Do not use fake health or decorative damage effects.
+` : ""}
+
+${previousMissing.some(item => item.includes("Texture")) ? `
+TEXTURE REPAIR:
+- Define every texture before using it.
+- Use valid embedded image or SVG data URIs.
+- Use matching texture keys in Phaser.
+- Never use undefined texture keys.
+- Do not use invalid placeholder URLs.
+` : ""}
+
+${previousMissing.includes("Enemy System") ||
+  previousMissing.includes("Enemy Chase AI") ? `
+ENEMY REPAIR:
+- Create a separate visible Enemy.
+- Add real patrol or chase movement.
+- Add proper platform and ground collision.
+- Keep Enemy inside the game world.
+` : ""}
+
+${previousMissing.includes("Health and Damage") ? `
+PLAYER HEALTH REPAIR:
+- Create a real Player health variable.
+- Detect actual Enemy collision.
+- Reduce Player health on damage.
+- Update the visible health display.
+- Prevent repeated damage every frame.
+- Trigger Game Over when health reaches zero.
 ` : ""}
 
 EXISTING GAME HTML:
 ${html}
 
-REPAIR INSTRUCTIONS:
-
-1. Read the entire existing HTML and JavaScript carefully.
-2. Find the actual missing game features.
-3. Implement every requested repair using working Phaser code.
-4. Reuse existing Player, Enemy, Coin and game objects when possible.
-5. Do not create duplicate event handlers or physics bodies.
-6. Keep all existing mobile and keyboard controls working.
-7. Keep existing game levels and gameplay intact.
-8. Do not use external image URLs for essential game objects.
-9. Do not use fake placeholder features.
-10. Return one complete HTML document, not code snippets.
-
-FINAL CHECK:
-- Jungle graphics must actually render.
-- Enemy must actually appear and move.
-- Player health must decrease after Enemy damage.
-- Coins must disappear after collection.
-- Score must increase after collecting Coins.
-- All repaired features must work in the actual Phaser game.
-- The HTML must contain complete opening and closing html tags.
+FINAL REQUIREMENTS:
+- Read the entire existing HTML before editing.
+- Repair only the missing features.
+- Preserve working features and existing controls.
+- Make all repaired features actually functional.
+- Do not add duplicate event handlers.
+- Check texture definitions and usage.
+- Return complete standalone HTML.
 
 Return ONLY valid JSON:
 {
@@ -1754,69 +1703,88 @@ Return ONLY valid JSON:
   "html": "COMPLETE UPDATED HTML HERE"
 }
 `;
-      
+
     try {
       const repaired = await callGemini(repairPrompt);
-    
-if (repaired && repaired.html) {
-const repairedHtml = cleanHtml(repaired.html);
 
-if (!isCompleteHtml(repairedHtml)) {
-throw new Error("Gemini repair returned incomplete HTML.");
-}
+      if (!repaired || !repaired.html) {
+        console.warn(
+          "REPAIR ATTEMPT RETURNED NO HTML:",
+          repairAttempt
+        );
+        continue;
+      }
 
-// पुराने गेम के फीचर और नए गेम के फीचर की तुलना
-const repairedCheck = validateGeneratedGame(
-repairedHtml,
-idea
-);
+      const repairedHtml = cleanHtml(repaired.html);
 
-const lostFeatures = repairedCheck.missing.filter(
-feature => !check.missing.includes(feature)
-);
+      if (!isCompleteHtml(repairedHtml)) {
+        console.warn(
+          "REPAIR ATTEMPT RETURNED INCOMPLETE HTML:",
+          repairAttempt
+        );
+        continue;
+      }
 
-if (lostFeatures.length > 0) {
-console.warn(
-"REPAIR REJECTED - EXISTING FEATURES LOST:",
-lostFeatures
-);
+      const repairedCheck = validateGeneratedGame(
+        repairedHtml,
+        idea
+      );
 
-// पुराने HTML को सुरक्षित रखें
-} else {
-generated = {
-...generated,
-...repaired
-};
+      // पहले से पहचाने गए सही फीचर गायब नहीं होने चाहिए
+      const lostFeatures = repairedCheck.missing.filter(
+        feature => !previousMissing.includes(feature)
+      );
 
-html = repairedHtml;
-check = repairedCheck;
+      if (lostFeatures.length > 0) {
+        console.warn(
+          "REPAIR REJECTED - EXISTING FEATURES LOST:",
+          lostFeatures
+        );
+        continue;
+      }
 
-console.log("GAME REPAIR ACCEPTED:", check.missing);
-}
-}
+      // नया HTML स्वीकार करें
+      generated = {
+        ...generated,
+        ...repaired
+      };
 
-// दोबारा जाँच
-check = validateGeneratedGame(html, idea);
+      html = repairedHtml;
+      check = repairedCheck;
 
-console.log(
-"FINAL MISSING FEATURES AFTER REPAIR:",
-check.missing
-);
-  
+      console.log(
+        `REPAIR ATTEMPT ${repairAttempt} RESULT:`,
+        check.missing
+      );
+
+      if (check.valid) {
+        console.log("ALL GAME FEATURES VALIDATED SUCCESSFULLY.");
+        break;
+      }
+
     } catch (repairError) {
-      console.error("GAME REPAIR ERROR:", repairError);
-    }
-
-    // अभी भी फीचर गायब हैं तो अधूरे गेम को सफल न दिखाएँ
-    if (!check.valid) {
-      return res.status(502).json({
-        ok: false,
-        error:
-          "AI could not implement all required game features. Please try generating again.",
-        missingFeatures: check.missing
-      });
+      console.error(
+        `GAME REPAIR ATTEMPT ${repairAttempt} ERROR:`,
+        repairError
+      );
     }
   }
+
+  console.log(
+    "FINAL MISSING FEATURES AFTER REPAIR:",
+    check.missing
+  );
+
+  // तीन प्रयासों के बाद भी फीचर गायब हों तो Error दें
+  if (!check.valid) {
+    return res.status(502).json({
+      ok: false,
+      error:
+        "AI could not implement all required game features after 3 repair attempts.",
+      missingFeatures: check.missing
+    });
+  }
+ }
 }
     
     if (actualEngine === "phaser") {
