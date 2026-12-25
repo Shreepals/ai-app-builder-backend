@@ -1791,6 +1791,10 @@ Return ONLY valid JSON:
     }
   }
 }
+    
+    if (actualEngine === "phaser") {
+  html = embedLocalPhaser(html);
+    }
 
     return res.json({
       ok: true,
