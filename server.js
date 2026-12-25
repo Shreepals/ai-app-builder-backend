@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import { gzipSync } from "node:zlib";
+import { readFileSync } from "node:fs";
 
 const app = express();
 
