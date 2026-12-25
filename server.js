@@ -48,6 +48,22 @@ const PHASER_LOCAL_CODE = readFileSync(
   "utf8"
 );
 
+function embedLocalPhaser(html) {
+  const phaserTag = /<script\b[^>]*\bsrc\s*=\s*["'][^"']*phaser[^"']*["'][^>]*>\s*<\/script>/i;
+
+  if (!phaserTag.test(html)) return html;
+
+  const safeCode = PHASER_LOCAL_CODE.replace(
+    /<\/script/gi,
+    "<\\/script"
+  );
+
+  return html.replace(
+    phaserTag,
+    () => "<script>" + safeCode + "</script>"
+  );
+}
+
 function cleanHtml(value) {
   let html = String(value || "").trim();
 
