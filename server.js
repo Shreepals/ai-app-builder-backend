@@ -43,6 +43,11 @@ const ENGINE_CATALOG = {
   unreal: "Explain Unreal compatibility honestly; this pipeline builds HTML WebView apps."
 };
 
+const PHASER_LOCAL_CODE = readFileSync(
+  new URL("./vendor/phaser.min.js", import.meta.url),
+  "utf8"
+);
+
 function cleanHtml(value) {
   let html = String(value || "").trim();
 
