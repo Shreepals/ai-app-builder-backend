@@ -1757,25 +1757,52 @@ Return ONLY valid JSON:
       
     try {
       const repaired = await callGemini(repairPrompt);
+    
+if (repaired && repaired.html) {
+const repairedHtml = cleanHtml(repaired.html);
 
-      if (repaired && repaired.html) {
-        generated = {
-          ...generated,
-          ...repaired
-        };
+if (!isCompleteHtml(repairedHtml)) {
+throw new Error("Gemini repair returned incomplete HTML.");
+}
 
-        html = cleanHtml(repaired.html);
-        
-        if (!isCompleteHtml(html)) {
-          throw new Error("Gemini repair returned incomplete HTML.");
-        }
-      }
+// पुराने गेम के फीचर और नए गेम के फीचर की तुलना
+const repairedCheck = validateGeneratedGame(
+repairedHtml,
+idea
+);
 
-      // दोबारा जाँच
-      check = validateGeneratedGame(html, idea);
-      
-      console.log("FINAL MISSING FEATURES AFTER REPAIR:", check.missing);
+const lostFeatures = repairedCheck.missing.filter(
+feature => !check.missing.includes(feature)
+);
 
+if (lostFeatures.length > 0) {
+console.warn(
+"REPAIR REJECTED - EXISTING FEATURES LOST:",
+lostFeatures
+);
+
+// पुराने HTML को सुरक्षित रखें
+} else {
+generated = {
+...generated,
+...repaired
+};
+
+html = repairedHtml;
+check = repairedCheck;
+
+console.log("GAME REPAIR ACCEPTED:", check.missing);
+}
+}
+
+// दोबारा जाँच
+check = validateGeneratedGame(html, idea);
+
+console.log(
+"FINAL MISSING FEATURES AFTER REPAIR:",
+check.missing
+);
+  
     } catch (repairError) {
       console.error("GAME REPAIR ERROR:", repairError);
     }
