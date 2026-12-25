@@ -1957,8 +1957,7 @@ app.post("/api/build", async (req, res) => {
           ref: "main",
           inputs: {
             idea,
-            app_name: appName,
-            app_html_gzip_b64: appHtmlGzipB64
+            app_name: appName
           }
         })
       }
