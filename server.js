@@ -1729,19 +1729,29 @@ Return ONLY valid JSON:
         repairedHtml,
         idea
       );
+     
+// अगर Repair में पुराने फीचर गायब हुए हैं,
+// तो उन्हें भी अगली Repair कोशिश में शामिल करें।
+const lostFeatures = repairedCheck.missing.filter(
+  feature => !previousMissing.includes(feature)
+);
 
-      // पहले से पहचाने गए सही फीचर गायब नहीं होने चाहिए
-      const lostFeatures = repairedCheck.missing.filter(
-        feature => !previousMissing.includes(feature)
-      );
+if (lostFeatures.length > 0) {
+  console.warn(
+    "REPAIR FOUND NEW MISSING FEATURES:",
+    lostFeatures
+  );
 
-      if (lostFeatures.length > 0) {
-        console.warn(
-          "REPAIR REJECTED - EXISTING FEATURES LOST:",
-          lostFeatures
-        );
-        continue;
-      }
+  check.missing = [
+    ...new Set([
+      ...previousMissing,
+      ...lostFeatures
+    ])
+  ];
+
+  check.valid = false;
+  continue;
+}
 
       // नया HTML स्वीकार करें
       generated = {
